@@ -13,11 +13,11 @@ execute as @a[tag=br.pool] run function bwr:identity
 execute store result score #size br.calc if entity @a[tag=br.pool]
 scoreboard players operation #teams br.calc = bw.team.n board
 scoreboard players operation #teams br.calc < #size br.calc
-scoreboard players operation #typical br.calc = #size br.calc
-scoreboard players operation #typical br.calc /= #teams br.calc
-scoreboard players set #lowest br.calc 2147483647
-scoreboard players set #tries br.calc 18
-function bwr:balance/trial
+scoreboard players reset @a[tag=br.pool] br.best
+scoreboard players set #assigned br.calc 0
+execute store result storage bwr:tmp balance.teams int 1 run scoreboard players get #teams br.calc
+execute store result score #assigned br.calc run function bwr:balance/solve with storage bwr:tmp balance
+execute unless score #assigned br.calc = #size br.calc run function bwr:balance/fallback
 team join bw.red @a[tag=br.pool,scores={br.best=1}]
 team join bw.blue @a[tag=br.pool,scores={br.best=2}]
 team join bw.yellow @a[tag=br.pool,scores={br.best=3}]

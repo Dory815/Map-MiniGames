@@ -15,6 +15,9 @@ abstract class RatingCommandMixin {
     private void registerContributionCommands(CallbackInfo ci) {
         ((Commands)(Object)this).getDispatcher().register(Commands.literal("bwrating")
             .requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
+            .then(Commands.literal("brake").executes(c -> bedwars.stats.TeamCommands.brake(c.getSource())))
+            .then(Commands.literal("balance").then(Commands.argument("teams",IntegerArgumentType.integer(1,8))
+                .executes(c -> bedwars.stats.TeamCommands.balance(c.getSource(),IntegerArgumentType.getInteger(c,"teams")))))
             .then(Commands.literal("bed").then(Commands.argument("team", IntegerArgumentType.integer(1, 8))
                 .executes(c -> BedCredit.record(c.getSource(), IntegerArgumentType.getInteger(c, "team")))))
             .then(Commands.literal("median").executes(c ->

@@ -1,4 +1,4 @@
-# 起床战争 V11 · 远古之城、决胜缩圈、绩点显示与零和结算
+# 起床战争 V12 · 资源刷新、商店、救援平台及分队调整
 
 **本仓库是修改版。** 原地图及基础数据包由 [wifi-left 等作者](https://github.com/wifi-left/Map-MiniGames) 制作。Dory815 基于 [Minecraft Java 26.3 快照](https://github.com/wifi-left/Map-MiniGames/tree/f8be3426f81bf8ef2dcb6622deb2210b4d9e3f08) 修改了起床战争的分队、统计、商店及对局规则。沿用 [CC BY-NC-SA 4.0 及附加许可协议](LISENCE)，禁止商用。免费分享修改版时请保留原作者信息和许可，并明确注明修改。
 
@@ -6,13 +6,14 @@
 
 使用 Java 25 和 Fabric 服务端。新开服时把本仓库的版本快照解压为地图存档，确保 level.dat 位于存档根目录。存档已经包含起床数据包，请将配套的服务端模组放入服务器 mods 目录。
 
-[安装与构建说明](bedwars/README.md) · [数据包](datapacks/BedWars-Balance-26.3.zip) · [服务端模组](bedwars/mods/bedwars-stats-2.8.1.jar) · [发行页](https://github.com/Dory815/Map-MiniGames/releases)
+[安装与构建说明](bedwars/README.md) · [数据包](datapacks/BedWars-Balance-26.3.zip) · [服务端模组](bedwars/mods/bedwars-stats-2.9.0.jar) · [发行页](https://github.com/Dory815/Map-MiniGames/releases)
 
 ## 版本记录
 
 | 版本 | 主要改动 |
 | --- | --- |
-| V11 | 远古之城、决胜缩圈、绩点显示与零和结算 |
+| V12 | 资源刷新、商店、救援平台及分队调整 |
+| [V11](https://github.com/Dory815/Map-MiniGames/tree/afbd91a6fe4a5d077419dee363a599a6c231ae43) | 远古之城、决胜缩圈、绩点显示与零和结算 |
 | [V10](https://github.com/Dory815/Map-MiniGames/tree/69772b761de26b0ef2ab6eaf39232c36bb34a770) | 分队与胜负分调整、新增 52 张地图 |
 | [V9](https://github.com/Dory815/Map-MiniGames/tree/dde09660fa9c97073ff6973201b1630d1b698e9d) | 终末地中岛潜影贝和火焰弹调整 |
 | [V8](https://github.com/Dory815/Map-MiniGames/tree/94ba3eed1cc5cc6e2016af97fcdeb9ea329fb494) | 终末地与等待房间排行榜 |

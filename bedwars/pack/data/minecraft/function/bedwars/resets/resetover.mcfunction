@@ -166,8 +166,8 @@ scoreboard players operation bw.event.time tick -= bw.event.countdown board
 execute store result bossbar minigames:bedwars value run scoreboard players get bw.event.time tick
 
 # 地图级生成器的基础速度（后面的升级事件会在此基础上加快）
-scoreboard players set bw.set.em board 1800
-scoreboard players set bw.set.dm board 1200
+scoreboard players set bw.set.em board 1500
+scoreboard players set bw.set.dm board 900
 
 # 双倍资源（mode 4）：所有生成器间隔减半（含每队的铁/金）
 scoreboard players set bw.half board 2

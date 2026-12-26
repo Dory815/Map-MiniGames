@@ -206,10 +206,7 @@ execute as @s if score @s bw.board matches 1.. run tag @s add bw.buy.-49
 execute as @s store success score @s bw.board run clear @s paper[custom_data~{shop:-50}]
 execute as @s if score @s bw.board matches 1.. run tag @s add bw.buy.-50
 
-# 附魔金苹果
 
-execute as @s store success score @s bw.board run clear @s enchanted_golden_apple[custom_data~{shop:-51}]
-execute as @s if score @s bw.board matches 1.. run tag @s add bw.buy.-51
 
 # 铁傀儡守卫
 
@@ -475,11 +472,6 @@ execute if score bw.shopmode board matches 0 as @s[tag=bw.buy.-50] run function 
 execute if score bw.shopmode board matches 1 as @s[tag=bw.buy.-50] run function minecraft:bedwars/shop_xp/buyf50
 tag @s remove bw.buy.-50
 
-# 附魔金苹果
-execute as @s[tag=bw.buy.-51] at @s run playsound minecraft:block.note_block.pling player @s ~ ~ ~ 1 2 1
-execute if score bw.shopmode board matches 0 as @s[tag=bw.buy.-51] run function minecraft:bedwars/shop/buy51
-execute if score bw.shopmode board matches 1 as @s[tag=bw.buy.-51] run function minecraft:bedwars/shop_xp/buy51
-tag @s remove bw.buy.-51
 
 # 铁傀儡守卫
 execute as @s[tag=bw.buy.-52] at @s run playsound minecraft:block.note_block.pling player @s ~ ~ ~ 1 2 1

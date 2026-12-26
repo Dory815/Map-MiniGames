@@ -1,3 +1,12 @@
+scoreboard objectives add bw.tmp.dm dummy
+scoreboard objectives add bw.tmp.gd dummy
+scoreboard objectives add bw.tmp.ir dummy
+scoreboard objectives add bw.tmp.em dummy
+scoreboard objectives add bw.pf.t dummy
+scoreboard objectives add bw.tmp.x dummy
+scoreboard objectives add bw.tmp.y dummy
+scoreboard objectives add bw.tmp.z dummy
+scoreboard objectives add bw.tmp.ok dummy
 scoreboard objectives add br.lootD dummy
 scoreboard objectives add br.lootE dummy
 scoreboard objectives add br.lootX dummy
@@ -27,5 +36,5 @@ execute unless data storage bwr:history matches run data modify storage bwr:hist
 execute if score #active br.calc matches 1 unless data storage bwr:live match{schema:2} run function bwr:round/upgrade_abort
 bwrating migrate
 execute as @a run function bwr:identity
-data modify storage bwr:live packVersion set value "V11"
+data modify storage bwr:live packVersion set value "V12"
 function minecraft:bedwars/maps/config
