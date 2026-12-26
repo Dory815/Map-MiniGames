@@ -1,3 +1,23 @@
+# 起床战争 V2 · 均衡分队、自然资源和战斗统计
+
+**本仓库是修改版。** 原地图及基础数据包由 [wifi-left 等作者](https://github.com/wifi-left/Map-MiniGames) 制作。Dory815 基于 [Minecraft Java 26.3 快照](https://github.com/wifi-left/Map-MiniGames/tree/f8be3426f81bf8ef2dcb6622deb2210b4d9e3f08) 修改了起床战争的分队、统计、商店及对局规则。沿用 [CC BY-NC-SA 4.0 及附加许可协议](LISENCE)，禁止商用。免费分享修改版时请保留原作者信息和许可，并明确注明修改。
+
+## 安装与下载
+
+使用 Java 25 和 Fabric 服务端。新开服时把本仓库的版本快照解压为地图存档，确保 level.dat 位于存档根目录。存档已经包含起床数据包，请将配套的服务端模组放入服务器 mods 目录。
+
+[安装与构建说明](bedwars/README.md) · [数据包](datapacks/BedWars-Balance-26.3.zip) · [服务端模组](bedwars/mods/bedwars-stats-2.0.0.jar) · [发行页](https://github.com/Dory815/Map-MiniGames/releases)
+
+## 版本记录
+
+| 版本 | 主要改动 |
+| --- | --- |
+| V2 | 均衡分队、自然资源和战斗统计 |
+
+---
+
+下方保留原项目说明和贡献者名单。起床战争修改版的安装步骤请以上方链接为准。
+
 # wifi-left's MiniGames
 如果您想要使用此地图，请遵守：
 1. 请不要删除任何原作者信息

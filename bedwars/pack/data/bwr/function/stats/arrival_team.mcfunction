@@ -1,0 +1,2 @@
+$execute unless data storage bwr:live match.teams."$(t)".emerald if entity @e[type=marker,tag=emerald,distance=..4,limit=1] store result storage bwr:live match.teams."$(t)".emerald int 1 run scoreboard players get #clock br.calc
+$execute unless data storage bwr:live match.teams."$(t)".diamond if entity @e[type=marker,tag=diamond,distance=..4,limit=1] store result storage bwr:live match.teams."$(t)".diamond int 1 run scoreboard players get #clock br.calc
