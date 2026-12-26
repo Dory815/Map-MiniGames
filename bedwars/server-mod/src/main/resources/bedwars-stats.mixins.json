@@ -14,7 +14,10 @@
     "EndGuardMixin",
     "EndBulletMixin",
     "FireballMixin",
-    "EmptyHandMixin"
+    "EmptyHandMixin",
+    "ArenaPlayerMixin",
+    "ArenaMenuMixin",
+    "SpectateMixin"
   ],
   "injectors": {
     "defaultRequire": 1

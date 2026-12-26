@@ -74,6 +74,7 @@ public final class MatchRules {
         if (!server.tickRateManager().runsNormally()) return;
         var level=server.overworld();
         boolean active=EndGuard.active(level);
+        ArenaRules.refresh(level);
         for (ServerPlayer p:server.getPlayerList().getPlayers()) {
             predict(p,active && p.level()==level && EndGuard.player(p));
         }
@@ -98,6 +99,10 @@ public final class MatchRules {
         String phase=size<=20 ? "§6最终安全区" : elapsed>=600 && elapsed%600<200
                 ? "§6正在缩圈" : "§e"+((600-elapsed%600+19)/20)+" 秒后缩圈";
         for (var p:level.players()) {
+            if (ArenaRules.observer(p)) {
+                if(elapsed%10==0) ArenaRules.outline(p,cx,cz,half);
+                continue;
+            }
             if (!EndGuard.player(p)) continue;
             boolean outside=p.getX()<cx-half || p.getX()>=cx+half || p.getZ()<cz-half || p.getZ()>=cz+half;
             wall(p,true,cz-half,cx,half);
@@ -116,4 +121,3 @@ public final class MatchRules {
         }
     }
 }
-

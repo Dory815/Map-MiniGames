@@ -21,6 +21,10 @@ abstract class FireballMixin {
         if (source != null && ((source instanceof LargeFireball && source.entityTags().contains("bw.fb"))
                 || source.entityTags().contains("cmd.tnt.creeper"))) {
             result.setReturnValue(new java.util.ArrayList<>());
+        } else if (bedwars.stats.EndGuard.active(blast.level()) && bedwars.stats.ArenaRules.inArena(blast.level(),blast.center())) {
+            var keep=new java.util.ArrayList<>(result.getReturnValue());
+            keep.removeIf(block -> bedwars.stats.ArenaRules.blocked(blast.level(),blast.center(),block));
+            result.setReturnValue(keep);
         }
     }
 }

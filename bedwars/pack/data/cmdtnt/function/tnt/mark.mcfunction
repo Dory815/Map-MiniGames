@@ -1,4 +1,8 @@
 execute if entity @s[tag=cmd.tnt.small] unless block ~ ~ ~ #minecraft:wool run return 0
+# Check the exact segment to the center before creating a destruction marker.
+scoreboard players set #shield br.calc 0
+execute as @e[type=marker,tag=cmd.tnt.spawn,limit=1] store result score #shield br.calc run bwrating shield
+execute if score #shield br.calc matches 1 run return 0
 ##
 ## Datapack Upgrader v1.0.2 by wifi_left
 ## If you encounter a problem, make an issue on https://github.com/wifi-left/Datapack-Upgrader

@@ -15,6 +15,7 @@ abstract class RatingCommandMixin {
     private void registerContributionCommands(CallbackInfo ci) {
         ((Commands)(Object)this).getDispatcher().register(Commands.literal("bwrating")
             .requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
+            .then(Commands.literal("shield").executes(c -> bedwars.stats.ArenaRules.shield(c.getSource())))
             .then(Commands.literal("brake").executes(c -> bedwars.stats.TeamCommands.brake(c.getSource())))
             .then(Commands.literal("balance").then(Commands.argument("teams",IntegerArgumentType.integer(1,8))
                 .executes(c -> bedwars.stats.TeamCommands.balance(c.getSource(),IntegerArgumentType.getInteger(c,"teams")))))
