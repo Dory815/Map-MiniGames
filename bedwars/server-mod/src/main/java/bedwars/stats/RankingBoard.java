@@ -1,6 +1,9 @@
 package bedwars.stats;
 
 import java.math.BigDecimal;
+import java.math.RoundingMode;
+import net.minecraft.ChatFormatting;
+import net.minecraft.network.chat.MutableComponent;
 import java.util.*;
 import net.minecraft.core.UUIDUtil;
 import net.minecraft.nbt.CompoundTag;
@@ -23,11 +26,57 @@ import net.minecraft.world.scores.criteria.ObjectiveCriteria;
 public final class RankingBoard {
     public static final String OBJECTIVE = "bwr.top10";
     private static final Identifier DB = Identifier.parse("bwr:db");
-    private record Row(UUID id, String name, int rating, Integer delta) {
-        String line() { return name + "   " + points(rating) + "   " + (delta == null ? "—" : signed(delta)); }
+    private record Row(UUID id, String name, int rating, Integer delta) {}
+    private record View(List<Row> rows, DisplaySlot slot, String packVersion) {}
+    private static final Identifier LIVE = Identifier.parse("bwr:live");
+    private static final String MOD_VERSION = "2.5.0";
+    private static final ChatFormatting GOLD = ChatFormatting.GOLD;
+    private static final ChatFormatting WHITE = ChatFormatting.WHITE;
+    private static final ChatFormatting AQUA = ChatFormatting.AQUA;
+    private static final ChatFormatting GREEN = ChatFormatting.GREEN;
+    // Advances from the 26.3 default ASCII atlas, and full-width CJK from unifont.
+    static int width(String s) {
+        return s.codePoints().map(c -> switch (c) {
+            case 'i', '.' -> 2;
+            case 'l' -> 3;
+            case 'I', 't', ' ' -> 4;
+            case 'k', 'f' -> 5;
+            default -> c >= 0x2e80 ? 9 : 6;
+        }).sum();
     }
-    // A reconnect must receive the objective again, even for the same UUID.
-    private record View(List<Row> rows, DisplaySlot slot) {}
+    // Every gap >=12 is representable with regular (4px) and bold (5px) spaces.
+    static void pad(MutableComponent out, int pixels) {
+        int bold = pixels % 4;
+        int plain = (pixels - bold * 5) / 4;
+        if (plain > 0) out.append(Component.literal(" ".repeat(plain)));
+        if (bold > 0) out.append(Component.literal(" ".repeat(bold)).withStyle(ChatFormatting.BOLD));
+    }
+    private static Component line(String[] cells, int[] advances, boolean header) {
+        var out = Component.empty();
+        for (int i=0;i<cells.length;i++) {
+            var color = header ? GOLD : (i==0 ? GREEN : i==1 ? WHITE : AQUA);
+            out.append(Component.literal(cells[i]).withStyle(color));
+            if (i<3) pad(out,advances[i]-width(cells[i]));
+        }
+        return out;
+    }
+    private static List<Component> layout(List<Row> top, String packVersion) {
+        List<String[]> cells = new ArrayList<>();
+        cells.add(new String[]{"排名","玩家名称","分数","上局增减"});
+        for (Row row: top)
+            cells.add(new String[]{Integer.toString(cells.size()),row.name(),points(row.rating()),
+                row.delta()==null ? "—" : signed(row.delta())});
+        int[] advances = new int[3];
+        for (var row: cells)
+            for (int i=0;i<3;i++) advances[i]=Math.max(advances[i],width(row[i])+12);
+        List<Component> lines=new ArrayList<>();
+        for (var row: cells) lines.add(line(row,advances,lines.isEmpty()));
+        lines.add(Component.literal("数据包版本  " + packVersion).withStyle(WHITE));
+        var footer=Component.literal("模组版本").withStyle(WHITE);
+        pad(footer,17);
+        lines.add(footer.append(Component.literal(MOD_VERSION).withStyle(WHITE)));
+        return lines;
+    }
     private final Map<ServerGamePacketListenerImpl,View> sent = new WeakHashMap<>();
 
     private static DisplaySlot slotFor(ServerPlayer player) {
@@ -39,9 +88,9 @@ public final class RankingBoard {
         p.connection.send(new ClientboundSetDisplayObjectivePacket(slot, p.level().getScoreboard().getDisplayObjective(slot)));
     }
     private static String points(int milli) {
-        return BigDecimal.valueOf(milli, 3).stripTrailingZeros().toPlainString();
+        return BigDecimal.valueOf(milli, 3).setScale(2,RoundingMode.HALF_UP).toPlainString();
     }
-    private static String signed(int milli) { return (milli >= 0 ? "+" : "") + points(milli); }
+    private static String signed(int milli) { return (milli < 0 ? "-" : "+") + BigDecimal.valueOf(milli,3).abs().setScale(2,RoundingMode.HALF_UP).toPlainString(); }
     private static String key(UUID id) {
         int[] a = UUIDUtil.uuidToIntArray(id);
         return a[0]+"_"+a[1]+"_"+a[2]+"_"+a[3];
@@ -62,7 +111,7 @@ public final class RankingBoard {
         boolean dirty = false;
         List<ServerPlayer> viewers = new ArrayList<>();
         Objective objective = new Objective(server.getScoreboard(), OBJECTIVE, ObjectiveCriteria.DUMMY,
-            Component.literal("起床战争前十 · 评分 / 上局"), ObjectiveCriteria.RenderType.INTEGER, false, BlankFormat.INSTANCE);
+            Component.literal("========= 起床战争 =========").withStyle(ChatFormatting.RED), ObjectiveCriteria.RenderType.INTEGER, false, BlankFormat.INSTANCE);
         var board = server.getScoreboard();
         var state = board.getObjective("state");
         var phase = state == null ? null : board.getPlayerScoreInfo(ScoreHolder.forNameOnly("bw.state"), state);
@@ -111,24 +160,25 @@ public final class RankingBoard {
         for (var p : viewers) rows.putIfAbsent(p.getUUID(),new Row(p.getUUID(),p.getGameProfile().name(),newcomerRating,null));
         List<Row> top = rows.values().stream().sorted(Comparator.comparingInt(Row::rating).reversed()
             .thenComparing(Row::name).thenComparing(Row::id)).limit(10).toList();
+        String packVersion=storage.get(LIVE).getStringOr("packVersion","未知");
+        List<Component> lines=layout(top,packVersion);
         for (var p : viewers) {
             DisplaySlot slot = slotFor(p);
-            View previous = sent.put(p.connection, new View(top, slot));
-            List<Row> oldRows = previous == null ? List.of() : previous.rows();
+            View previous = sent.put(p.connection, new View(top, slot, packVersion));
+
             if (previous == null) {
                 p.connection.send(new ClientboundSetObjectivePacket(objective, ClientboundSetObjectivePacket.METHOD_ADD));
             } else if (previous.slot() != slot) {
                 restore(p, previous.slot());
             }
-            for (int i = 0; i < top.size(); i++) {
-                Row row = top.get(i);
-                if (i < oldRows.size() && row.equals(oldRows.get(i))) continue;
-                int rank = i + 1;
-                p.connection.send(new ClientboundSetScorePacket("rank"+rank, OBJECTIVE, 11-rank,
-                    Optional.of(Component.literal(rank+". "+row.line())), Optional.empty()));
+            if (previous == null || !top.equals(previous.rows()) || !packVersion.equals(previous.packVersion())) {
+                // One changed name can move every column. Resend the whole table on layout changes.
+                for(int i=0;i<lines.size();i++)
+                    p.connection.send(new ClientboundSetScorePacket("bwrow"+i, OBJECTIVE, 15-i,
+                        Optional.of(lines.get(i)), Optional.empty()));
+                if (previous != null) for(int i=lines.size();i<previous.rows().size()+3;i++)
+                    p.connection.send(new ClientboundResetScorePacket("bwrow"+i, OBJECTIVE));
             }
-            for (int i = top.size(); i < oldRows.size(); i++)
-                p.connection.send(new ClientboundResetScorePacket("rank"+(i+1), OBJECTIVE));
             // Reassert the private slot if another minigame changed its global assignment.
             p.connection.send(new ClientboundSetDisplayObjectivePacket(slot, objective));
         }

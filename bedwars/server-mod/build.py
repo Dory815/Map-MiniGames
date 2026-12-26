@@ -18,7 +18,7 @@ for group in ["com/google/code/gson/gson", "com/mojang/datafixerupper", "com/moj
               "io/netty/netty-common", "it/unimi/dsi/fastutil", "org/joml/joml"]:
     jars.extend(sorted((args.libraries / group).glob("*/*.jar"), reverse=True))
 loader = sorted(args.libraries.glob("net/fabricmc/fabric-loader/0.20*/*.jar"))[-1]
-out = root / "build/bedwars-stats-2.4.0.jar"
+out = root / "build/bedwars-stats-2.5.0.jar"
 out.parent.mkdir(exist_ok=True)
 with tempfile.TemporaryDirectory(dir=out.parent) as tmp:
     tmp = Path(tmp)

@@ -8,6 +8,7 @@ data modify storage bwr:live match set value {schema:2,ratingVersion:6,players:[
 execute store result storage bwr:live match.id int 1 run scoreboard players get #round br.calc
 execute store result storage bwr:live match.mode int 1 run scoreboard players get bw.mode state
 execute store result storage bwr:live match.map int 1 run scoreboard players get bw.map board
+execute if data storage bedwars:maps current{id:"zhongmodi"} run data modify storage bwr:live match.mapName set value "终末地"
 execute store result storage bwr:live match.custom int 1 run scoreboard players get bw.custom_team board
 execute store result storage bwr:live match.teamSlots int 1 run scoreboard players get bw.team.n board
 execute store result storage bwr:live match.delayedEmerald int 1 run scoreboard players get #delay br.calc
