@@ -1,3 +1,4 @@
+function bwr:end/clear
 execute if score #active br.calc matches 1 run function bwr:round/abort
 ##
 ## Datapack Upgrader v1.0.2 by wifi_left

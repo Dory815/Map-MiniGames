@@ -225,3 +225,5 @@ xp set @a[tag=bw.player] 0 points
 
 # 补货：商店每秒补货现在只在 bw.state = 1.. 时执行，开局这里立即填充一次，避免开局瞬间空商店
 function minecraft:bedwars/shop/resetshop
+
+execute if data storage bedwars:maps current{id:"zhongmodi"} run function bwr:end/guard

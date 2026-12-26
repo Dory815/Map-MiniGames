@@ -9,7 +9,10 @@
     "DamageMixin",
     "IronGolemMixin",
     "ItemEntityMixin",
-    "StorageMixin"
+    "StorageMixin",
+    "EndGuardMixin",
+    "EndBulletMixin",
+    "FireballMixin"
   ],
   "injectors": {
     "defaultRequire": 1

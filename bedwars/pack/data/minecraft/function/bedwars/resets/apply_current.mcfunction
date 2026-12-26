@@ -5,6 +5,6 @@ execute if data storage bedwars:maps current{id:"zhongmodi"} run function bwr:en
 $data modify storage bedwars:points current set from storage bedwars:points maps.$(id)
 # 修正旧地图玻璃世界蓝队的商店一高度。
 execute if data storage bedwars:maps current{id:"glassworld"} if data storage bedwars:points current.shops[{x:-305,y:302.5d,z:1785,tag:"shop"}] run data modify storage bedwars:points current.shops[{x:-305,y:302.5d,z:1785,tag:"shop"}].y set value 31.5d
+execute if data storage bedwars:maps current{id:"zhongmodi"} if score bw.mode state matches 3 run function bwr:end/xp
 $data modify storage bedwars:points current.maxteams set value $(teams)
 $function utils:reset/start {map:"$(id)"}
-

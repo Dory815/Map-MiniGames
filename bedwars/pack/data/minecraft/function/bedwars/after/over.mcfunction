@@ -1,3 +1,4 @@
+function bwr:end/clear
 execute if score #active br.calc matches 1 run function bwr:round/abort
 # 游戏结束：如果还有没跑完的地图复制，立即终止
 function utils:reset/cancel
