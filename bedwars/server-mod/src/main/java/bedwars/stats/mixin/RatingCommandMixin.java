@@ -1,6 +1,8 @@
 package bedwars.stats.mixin;
 
 import bedwars.stats.ContributionRating;
+import bedwars.stats.BedCredit;
+import com.mojang.brigadier.arguments.IntegerArgumentType;
 import net.minecraft.commands.Commands;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
@@ -13,6 +15,8 @@ abstract class RatingCommandMixin {
     private void registerContributionCommands(CallbackInfo ci) {
         ((Commands)(Object)this).getDispatcher().register(Commands.literal("bwrating")
             .requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
+            .then(Commands.literal("bed").then(Commands.argument("team", IntegerArgumentType.integer(1, 8))
+                .executes(c -> BedCredit.record(c.getSource(), IntegerArgumentType.getInteger(c, "team")))))
             .then(Commands.literal("migrate").executes(c ->
                 ContributionRating.migrate(c.getSource().getServer().getCommandStorage())))
             .then(Commands.literal("settle").executes(c ->

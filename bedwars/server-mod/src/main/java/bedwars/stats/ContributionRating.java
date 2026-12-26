@@ -1,7 +1,7 @@
 package bedwars.stats;
 
 import java.math.BigDecimal;
-import java.math.BigInteger;
+
 import java.math.RoundingMode;
 import java.util.HashMap;
 import java.util.Map;
@@ -13,7 +13,7 @@ import net.minecraft.world.level.storage.CommandStorage;
 public final class ContributionRating {
     private static final Identifier DB = Identifier.parse("bwr:db");
     private static final Identifier HISTORY = Identifier.parse("bwr:history");
-    private static final int VERSION = 4;
+    private static final int VERSION = 5;
     private static final int INITIAL = 200_000;
     private static final int FLOOR = 50_000;
 
@@ -35,42 +35,25 @@ public final class ContributionRating {
         return p.getIntOr(stat, 0);
     }
 
-    // The resource/kill terms are integral hundredths. Group beds by roster size
-    // so a 1/3 bed share never loses precision between matches or restarts.
-    private static void record(CompoundTag profile, CompoundTag p, int rosterSize) {
-        long cents = 400L * (count(p, "kills") - (long)count(p, "deaths"))
-            + 100L * count(p, "naturalDiamonds") + 150L * count(p, "killLootDiamonds")
-            + 200L * count(p, "naturalEmeralds") + 300L * count(p, "killLootEmeralds")
-            + count(p, "killLootXp");
-        profile.putLong("contributionCents", profile.getLongOr("contributionCents", 0) + cents);
+    // Units of 1/1200 point keep XP (1/120 point) and all item coefficients exact.
+    private static void record(CompoundTag profile, CompoundTag p, int bedKills) {
+        long units = 3600L * ((long) count(p, "kills") + bedKills - count(p, "deaths"))
+            + 900L * count(p, "naturalDiamonds") + 1800L * count(p, "killLootDiamonds")
+            + 1200L * count(p, "naturalEmeralds") + 3000L * count(p, "killLootEmeralds")
+            + 10L * count(p, "killLootXp");
+        BigDecimal value = new BigDecimal(profile.getStringOr("contributionUnits", "0"))
+            .add(BigDecimal.valueOf(units))
+            .add(BigDecimal.valueOf(p.getDoubleOr("damageBeforeArmor", 0)).multiply(BigDecimal.valueOf(60)));
+        profile.putString("contributionUnits", value.toPlainString());
         profile.putInt("contributionGames", profile.getIntOr("contributionGames", 0) + 1);
-        int beds = count(p, "beds");
-        if (beds != 0) {
-            CompoundTag bySize = profile.getCompoundOrEmpty("bedsByRosterSize");
-            String size = Integer.toString(rosterSize);
-            bySize.putLong(size, bySize.getLongOr(size, 0) + beds);
-            profile.put("bedsByRosterSize", bySize);
-        }
     }
 
     private static int averageMilli(CompoundTag profile) {
         int games = profile.getIntOr("contributionGames", 0);
         if (games == 0) return 0;
-        BigInteger numerator = BigInteger.valueOf(profile.getLongOr("contributionCents", 0))
-            .multiply(BigInteger.TEN);
-        BigInteger denominator = BigInteger.ONE;
-        CompoundTag beds = profile.getCompoundOrEmpty("bedsByRosterSize");
-        for (String size : beds.keySet()) {
-            BigInteger n = new BigInteger(size);
-            BigInteger factor = n.divide(n.gcd(denominator));
-            denominator = denominator.multiply(factor);
-            BigInteger term = BigInteger.valueOf(beds.getLongOr(size, 0))
-                .multiply(BigInteger.valueOf(30_000)).multiply(denominator.divide(n));
-            numerator = numerator.multiply(factor).add(term);
-        }
-        return new BigDecimal(numerator).divide(
-            new BigDecimal(denominator.multiply(BigInteger.valueOf(games))), 0,
-            RoundingMode.HALF_UP).intValueExact();
+        return new BigDecimal(profile.getStringOr("contributionUnits", "0"))
+            .multiply(BigDecimal.valueOf(1000))
+            .divide(BigDecimal.valueOf(1200L * games), 0, RoundingMode.HALF_UP).intValueExact();
     }
 
     private static int clamped(long score) {
@@ -84,30 +67,45 @@ public final class ContributionRating {
         CompoundTag players = db.getCompoundOrEmpty("players");
         Map<String, CompoundTag> profiles = new HashMap<>();
         Map<String, Long> oldBonuses = new HashMap<>();
+        boolean useTeamSize = "teamSize".equals(System.getProperty("bedwars.legacyBeds", "preserve"));
         ListTag history = storage.get(HISTORY).getListOrEmpty("matches");
         for (int i = 0; i < history.size(); i++) {
             CompoundTag match = history.getCompoundOrEmpty(i);
             if (!"finished".equals(match.getStringOr("status", ""))) continue;
             ListTag roster = match.getListOrEmpty("players");
+            String fingerprint = useTeamSize ? LegacyBeds.fingerprint(roster) : "";
             for (int slot = 0; slot < roster.size(); slot++) {
                 CompoundTag p = roster.getCompoundOrEmpty(slot);
                 String key = key(p);
                 CompoundTag profile = profiles.computeIfAbsent(key, ignored -> new CompoundTag());
-                record(profile, p, roster.size());
+                record(profile, p, useTeamSize ? LegacyBeds.credit(p, roster, fingerprint) : 0);
                 oldBonuses.merge(key, Math.round(1000 * p.getDoubleOr("performanceDelta", 0)), Long::sum);
                 double after = p.getDoubleOr("after", 1000);
                 if (match.getIntOr("ratingVersion", 0) < 3) after -= 800;
                 profile.putInt("milli", Math.toIntExact(Math.round(1000 * after)));
+                profile.putInt("lastDelta", Math.toIntExact(Math.round(1000 *
+                    (p.getDoubleOr("after", 0) - p.getDoubleOr("before", 0)))));
             }
         }
         profiles.forEach((key, profile) -> {
-            int avg = averageMilli(profile);
             int current = rating(players, key, profile.getIntOr("milli", INITIAL));
-            profile.putInt("milli", clamped(current - oldBonuses.get(key) + avg));
+            // Version 4 already replaced the full legacy bonus with its latest average.
+            long included = saved.getIntOr("contributionVersion", 0) >= 4
+                ? players.getCompoundOrEmpty(key).getIntOr("contributionMilli", 0) : oldBonuses.get(key);
+            if (!useTeamSize) {
+                // Seed the historical mean with precisely the personal points already
+                // embedded in the active profile. The old final rating stays intact.
+                BigDecimal units = BigDecimal.valueOf(included)
+                    .multiply(BigDecimal.valueOf(1.2)).multiply(BigDecimal.valueOf(profile.getIntOr("contributionGames", 0)));
+                profile.putString("contributionUnits", units.toPlainString());
+            }
+            int avg = averageMilli(profile);
+            profile.putInt("milli", clamped(current - included + avg));
             profile.putInt("contributionMilli", avg);
             players.put(key, profile);
         });
         db.put("players", players);
+        db.putString("legacyBedPolicy", useTeamSize ? "teamSize" : "preserve");
         db.putInt("contributionVersion", VERSION);
         storage.set(DB, db);
         return 1;
@@ -129,11 +127,13 @@ public final class ContributionRating {
             CompoundTag profile = players.getCompoundOrEmpty(key);
             int before = rating(players, key, INITIAL);
             int prior = profile.getIntOr("contributionMilli", 0);
-            record(profile, p, roster.size());
+            record(profile, p, count(p, "bedKillCredit"));
             int avg = averageMilli(profile);
             int delta = Math.subtractExact(avg, prior);
             int after = clamped((long)before + 1000L * p.getIntOr("resultDelta", 0) + delta);
             profile.putInt("milli", after);
+            profile.putInt("lastDelta", after - before);
+            profile.putBoolean("pendingNotice", true);
             profile.putInt("contributionMilli", avg);
             players.put(key, profile);
             p.putInt("beforeMilli", before);

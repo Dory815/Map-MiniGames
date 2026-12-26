@@ -27,12 +27,14 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 abstract class ArchiveMixin {
     @Unique private static final Identifier BWR_HISTORY = Identifier.fromNamespaceAndPath("bwr", "history");
     @Unique private static final Gson BWR_JSON = new GsonBuilder().setPrettyPrinting().create();
+    @Unique private final bedwars.stats.RankingBoard bwr$ranking = new bedwars.stats.RankingBoard();
     @Unique private int bwr$written;
     @Unique private long bwr$retryTick;
 
     @Inject(method = "tickServer", at = @At("TAIL"))
     private void bwr$archiveOnTick(BooleanSupplier hasTime, CallbackInfo ci) {
         MinecraftServer server = (MinecraftServer)(Object)this;
+        if (server.getTickCount() % 20 == 0) bwr$ranking.tick(server);
         if (server.getTickCount() % 20 == 0 && server.getTickCount() >= bwr$retryTick) bwr$archive(server, 8);
     }
 

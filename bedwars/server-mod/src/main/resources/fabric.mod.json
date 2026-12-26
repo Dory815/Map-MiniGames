@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
   "id": "bedwars_stats",
-  "version": "2.2.0",
+  "version": "2.3.0",
   "name": "Bed Wars Match Stats",
-  "environment": "server",
+  "environment": "*",
   "mixins": [
     "bedwars-stats.mixins.json"
   ],

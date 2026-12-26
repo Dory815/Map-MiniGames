@@ -1,4 +1,4 @@
-execute if score #active br.calc matches 1 unless entity @a[team=bw.orange,scores={pickorange=1..}] as @a[tag=bw.play,team=!bw.orange,scores={pickorange=1..}] if score @s br.round = #round br.calc run scoreboard players add @s br.beds 1
+execute if score #active br.calc matches 1 unless entity @a[team=bw.orange,scores={pickorange=1..}] as @a[tag=bw.play,team=!bw.orange,scores={pickorange=1..}] if score @s br.round = #round br.calc run bwrating bed 5
 ##
 ## Datapack Upgrader v1.0.2 by wifi_left
 ## If you encounter a problem, make an issue on https://github.com/wifi-left/Datapack-Upgrader

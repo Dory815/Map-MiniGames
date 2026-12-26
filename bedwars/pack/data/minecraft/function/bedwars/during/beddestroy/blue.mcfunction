@@ -1,4 +1,4 @@
-execute if score #active br.calc matches 1 unless entity @a[team=bw.blue,scores={pickblue=1..}] as @a[tag=bw.play,team=!bw.blue,scores={pickblue=1..}] if score @s br.round = #round br.calc run scoreboard players add @s br.beds 1
+execute if score #active br.calc matches 1 unless entity @a[team=bw.blue,scores={pickblue=1..}] as @a[tag=bw.play,team=!bw.blue,scores={pickblue=1..}] if score @s br.round = #round br.calc run bwrating bed 2
 scoreboard players set bd.blue state 0
 execute as @a[scores={pickblue=1..},team=bw.blue] run tellraw @s ["§c你不能破坏自己的床！"]
 execute as @a[scores={pickblue=1..},team=bw.blue] run function minecraft:bedwars/resets/beds/blue

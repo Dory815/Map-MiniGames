@@ -24,7 +24,7 @@ public final class MatchStats {
         }
     }
 
-    private static CompoundTag member(CompoundTag match, ServerPlayer player) {
+    static CompoundTag member(CompoundTag match, ServerPlayer player) {
         if (match.getIntOr("schema", 0) != 2 || !"playing".equals(match.getStringOr("status", ""))
                 || player.isSpectator() || !player.entityTags().contains("bw.play")
                 || player.entityTags().contains("GLOBAL.SPEC")) return null;
