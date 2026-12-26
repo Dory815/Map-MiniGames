@@ -4,7 +4,7 @@ scoreboard players set #active br.calc 1
 scoreboard players set #clock br.calc 0
 scoreboard players set #size br.calc 0
 scoreboard players set #teams br.calc 0
-data modify storage bwr:live match set value {schema:2,ratingVersion:3,players:[],teams:{},mode:0,map:0,custom:0,delayedEmerald:0,winner:0,status:'playing'}
+data modify storage bwr:live match set value {schema:2,ratingVersion:4,players:[],teams:{},mode:0,map:0,custom:0,delayedEmerald:0,winner:0,status:'playing'}
 execute store result storage bwr:live match.id int 1 run scoreboard players get #round br.calc
 execute store result storage bwr:live match.mode int 1 run scoreboard players get bw.mode state
 execute store result storage bwr:live match.map int 1 run scoreboard players get bw.map board
