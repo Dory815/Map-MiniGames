@@ -1,0 +1,19 @@
+place template bwr:arenas/arena_lectus/p0 -359 23 1653 none none 1 0 strict
+place template bwr:arenas/arena_lectus/p1 -368 24 1700 none none 1 0 strict
+place template bwr:arenas/arena_lectus/p2 -361 23 1745 none none 1 0 strict
+place template bwr:arenas/arena_lectus/p3 -362 40 1651 none none 1 0 strict
+place template bwr:arenas/arena_lectus/p4 -366 40 1701 none none 1 0 strict
+place template bwr:arenas/arena_lectus/p5 -363 40 1747 none none 1 0 strict
+place template bwr:arenas/arena_lectus/p6 -314 24 1646 none none 1 0 strict
+place template bwr:arenas/arena_lectus/p7 -326 17 1688 none none 1 0 strict
+place template bwr:arenas/arena_lectus/p8 -314 24 1755 none none 1 0 strict
+place template bwr:arenas/arena_lectus/p9 -313 40 1648 none none 1 0 strict
+place template bwr:arenas/arena_lectus/p10 -323 40 1691 none none 1 0 strict
+place template bwr:arenas/arena_lectus/p11 -313 40 1764 none none 1 0 strict
+place template bwr:arenas/arena_lectus/p12 -268 23 1655 none none 1 0 strict
+place template bwr:arenas/arena_lectus/p13 -259 24 1700 none none 1 0 strict
+place template bwr:arenas/arena_lectus/p14 -269 23 1746 none none 1 0 strict
+place template bwr:arenas/arena_lectus/p15 -266 40 1652 none none 1 0 strict
+place template bwr:arenas/arena_lectus/p16 -250 40 1701 none none 1 0 strict
+place template bwr:arenas/arena_lectus/p17 -267 40 1748 none none 1 0 strict
+function minecraft:bedwars/resets/points/build

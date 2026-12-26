@@ -74,8 +74,9 @@ public final class MatchRules {
         if (!server.tickRateManager().runsNormally()) return;
         var level=server.overworld();
         boolean active=EndGuard.active(level);
-        for (ServerPlayer p:server.getPlayerList().getPlayers())
+        for (ServerPlayer p:server.getPlayerList().getPlayers()) {
             predict(p,active && p.level()==level && EndGuard.player(p));
+        }
         int elapsed=score(level,"br.calc","#zone");
         if (elapsed<=0) return;
         var board=level.getScoreboard();
