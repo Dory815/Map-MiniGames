@@ -1,5 +1,4 @@
-# Skip only fireball rays at this block. Do not alter attenuation, mining or sheep rays.
-execute if entity @s[tag=cmd.tnt.small] if block ~ ~ ~ minecraft:cut_sandstone run return 0
+execute if entity @s[tag=cmd.tnt.small] unless block ~ ~ ~ #minecraft:wool run return 0
 ##
 ## Datapack Upgrader v1.0.2 by wifi_left
 ## If you encounter a problem, make an issue on https://github.com/wifi-left/Datapack-Upgrader

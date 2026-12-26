@@ -29,7 +29,7 @@ public final class RankingBoard {
     private record Row(UUID id, String name, int rating, Integer delta) {}
     private record View(List<Row> rows, DisplaySlot slot, String packVersion) {}
     private static final Identifier LIVE = Identifier.parse("bwr:live");
-    private static final String MOD_VERSION = "2.7.0";
+    private static final String MOD_VERSION = "2.8.1";
     private static final ChatFormatting GOLD = ChatFormatting.GOLD;
     private static final ChatFormatting WHITE = ChatFormatting.WHITE;
     private static final ChatFormatting AQUA = ChatFormatting.AQUA;
@@ -56,19 +56,21 @@ public final class RankingBoard {
         for (int i=0;i<cells.length;i++) {
             var color = header ? GOLD : (i==0 ? GREEN : i==1 ? WHITE : AQUA);
             out.append(Component.literal(cells[i]).withStyle(color));
-            if (i<3) pad(out,advances[i]-width(cells[i]));
+            if (i<advances.length) pad(out,advances[i]-width(cells[i]));
         }
         return out;
     }
     private static List<Component> layout(List<Row> top, String packVersion) {
         List<String[]> cells = new ArrayList<>();
-        cells.add(new String[]{"排名","玩家名称","分数","上局增减"});
-        for (Row row: top)
-            cells.add(new String[]{Integer.toString(cells.size()),row.name(),points(row.rating()),
-                row.delta()==null ? "—" : signed(row.delta())});
-        int[] advances = new int[3];
+        cells.add(new String[]{"排名","玩家名称","GPA","上局增减","等级"});
+        for (Row row: top) {
+            int gpa = LobbyGpa.hundredths(row.rating());
+            cells.add(new String[]{Integer.toString(cells.size()), row.name(), LobbyGpa.format(gpa),
+                LobbyGpa.change(row.rating(),row.delta()), LobbyGpa.grade(gpa)});
+        }
+        int[] advances = new int[cells.getFirst().length - 1];
         for (var row: cells)
-            for (int i=0;i<3;i++) advances[i]=Math.max(advances[i],width(row[i])+12);
+            for (int i=0;i<advances.length;i++) advances[i]=Math.max(advances[i],width(row[i])+12);
         List<Component> lines=new ArrayList<>();
         for (var row: cells) lines.add(line(row,advances,lines.isEmpty()));
         lines.add(Component.literal("数据包版本  " + packVersion).withStyle(WHITE));

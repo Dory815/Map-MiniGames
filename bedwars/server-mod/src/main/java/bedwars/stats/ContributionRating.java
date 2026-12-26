@@ -153,8 +153,14 @@ public final class ContributionRating {
         CompoundTag db = storage.get(DB).copy();
         CompoundTag players = db.getCompoundOrEmpty("players");
         ListTag roster = match.getListOrEmpty("players");
+        int n = roster.size();
+        int[] balances = new int[n];
+        long[] raw = new long[n];
+        String[] ids = new String[n];
+        var seen = new java.util.HashSet<String>();
         boolean v10 = match.getIntOr("ratingVersion", 0) == 7;
         if (v10) {
+            if (n == 0) return 0;
             int[] sizes = new int[9], ends = new int[9];
             long[] sums = new long[9];
             CompoundTag teams = match.getCompoundOrEmpty("teams");
@@ -182,6 +188,8 @@ public final class ContributionRating {
             CompoundTag p = roster.getCompoundOrEmpty(i);
             if (!p.contains("resultDelta")) return 0;
             String key = key(p);
+            if (!seen.add(key)) return 0;
+            ids[i] = key;
             CompoundTag profile = players.getCompoundOrEmpty(key);
             int before = rating(players, key, p.getIntOr("beforeMilli", INITIAL));
             int delta;
@@ -199,7 +207,38 @@ public final class ContributionRating {
                 p.putInt("contributionGames", profile.getIntOr("contributionGames", 0));
             }
             long result = v10 ? p.getIntOr("resultDeltaMilli", 0) : 1000L * p.getIntOr("resultDelta", 0);
-            int after = clamped((long)before + result + delta);
+            balances[i] = before;
+            raw[i] = result + delta;
+            p.putDouble("performanceDelta", delta / 1000.0);
+            players.put(key, profile);
+        }
+
+        // Version 7 remains the placement formula. Store the extra correction
+        // separately so older records and the original performance parts stay intact.
+        int[] changes = null;
+        if (v10) {
+            changes = ZeroSum.settle(balances, raw, ids, match.getIntOr("id", 0), FLOOR);
+            long total = java.util.Arrays.stream(raw).sum();
+            match.putBoolean("zeroSum", true);
+            match.putLong("rawDeltaTotalMilli", total);
+            match.putDouble("meanRawDelta", total / (1000.0 * n));
+        }
+        for (int i = 0; i < n; i++) {
+            CompoundTag p = roster.getCompoundOrEmpty(i);
+            String key = ids[i];
+            CompoundTag profile = players.getCompoundOrEmpty(key);
+            int before = balances[i];
+            int after;
+            if (v10) {
+                after = Math.addExact(before, changes[i]);
+                long adjustment = changes[i] - raw[i];
+                p.putLong("balanceDeltaMilli", adjustment);
+                p.putDouble("balanceDelta", adjustment / 1000.0);
+                p.putInt("deltaMilli", changes[i]);
+                p.putInt("afterMilli", after);
+            } else {
+                after = clamped((long)before + raw[i]);
+            }
             profile.putInt("milli", after);
             profile.putInt("lastDelta", after - before);
             profile.putBoolean("pendingNotice", true);
@@ -207,7 +246,6 @@ public final class ContributionRating {
             p.putInt("beforeMilli", before);
             p.putDouble("before", before / 1000.0);
             p.putDouble("after", after / 1000.0);
-            p.putDouble("performanceDelta", delta / 1000.0);
         }
         match.putBoolean("contributionSettled", true);
         db.put("players", players);

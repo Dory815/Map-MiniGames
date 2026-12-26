@@ -1,3 +1,4 @@
+scoreboard players set #zone br.calc 0
 function bwr:end/clear
 execute if score #active br.calc matches 1 run function bwr:round/abort
 ##

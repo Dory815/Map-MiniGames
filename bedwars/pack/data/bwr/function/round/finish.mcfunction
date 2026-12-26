@@ -1,3 +1,4 @@
+scoreboard players set #zone br.calc 0
 execute unless score #active br.calc matches 1 run return 0
 function bwr:observe
 $data modify storage bwr:live match.winner set value $(winner)

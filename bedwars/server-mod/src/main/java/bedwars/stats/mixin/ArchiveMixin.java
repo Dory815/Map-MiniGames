@@ -34,6 +34,7 @@ abstract class ArchiveMixin {
     @Inject(method = "tickServer", at = @At("TAIL"))
     private void bwr$archiveOnTick(BooleanSupplier hasTime, CallbackInfo ci) {
         MinecraftServer server = (MinecraftServer)(Object)this;
+        bedwars.stats.MatchRules.tick(server);
         if (server.getTickCount() % 20 == 0) bwr$ranking.tick(server);
         if (server.getTickCount() % 20 == 0 && server.getTickCount() >= bwr$retryTick) bwr$archive(server, 8);
     }

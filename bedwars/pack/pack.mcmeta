@@ -1,1 +1,13 @@
-{"pack":{"min_format":[121,0],"max_format":[121,0],"description":"起床战争 V10 · 方案 B · 52 张新增地图 · 基于 wifi-left 的地图修改"}}
+{
+  "pack": {
+    "min_format": [
+      121,
+      0
+    ],
+    "max_format": [
+      121,
+      0
+    ],
+    "description": "起床战争 V11 · 远古之城 · 决胜缩圈 · 基于 wifi-left 的地图修改"
+  }
+}
