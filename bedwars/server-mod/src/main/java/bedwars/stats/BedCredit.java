@@ -10,6 +10,10 @@ import net.minecraft.world.scores.Objective;
 public final class BedCredit {
     private BedCredit() {}
 
+    static int pointsMilli(int defenders, int size) {
+        return Math.multiplyExact(500, Math.max(3 * defenders, size));
+    }
+
     // The map invokes the break function at the same bed marker as the base trap.
     public static int record(CommandSourceStack source, int target) {
         if (!(source.getEntity() instanceof ServerPlayer breaker)) return 0;
@@ -33,7 +37,6 @@ public final class BedCredit {
         String teamKey = Integer.toString(target);
         var events = match.getCompoundOrEmpty("bedBreaks");
         if (events.contains(teamKey)) return 0;
-        int credit = Math.max(defenders * 3, size * 3 / 2);
         var scores = breaker.level().getScoreboard();
         Objective beds = scores.getObjective("br.beds");
         if (beds == null) return 0;
@@ -41,10 +44,17 @@ public final class BedCredit {
         event.store("breaker", UUIDUtil.CODEC, breaker.getUUID());
         event.putInt("defenders", defenders);
         event.putInt("teamSize", size);
-        event.putInt("credit", credit);
+        if (match.getIntOr("ratingVersion", 0) >= 6) {
+            int points = pointsMilli(defenders, size);
+            event.putInt("bedScoreMilli", points);
+            entry.putInt("bedScoreMilli", Math.addExact(entry.getIntOr("bedScoreMilli", 0), points));
+        } else {
+            int credit = Math.max(defenders * 3, size * 3 / 2);
+            event.putInt("credit", credit);
+            entry.putInt("bedKillCredit", entry.getIntOr("bedKillCredit", 0) + credit);
+        }
         events.put(teamKey, event);
         match.put("bedBreaks", events);
-        entry.putInt("bedKillCredit", entry.getIntOr("bedKillCredit", 0) + credit);
         scores.getOrCreatePlayerScore(breaker, beds).add(1);
         // Persist even if the breaker disconnects before the next datapack sync.
         entry.putInt("beds", entry.getIntOr("beds", 0) + 1);

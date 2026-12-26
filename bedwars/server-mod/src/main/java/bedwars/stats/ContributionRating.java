@@ -31,6 +31,30 @@ public final class ContributionRating {
             .orElseGet(() -> (players.getIntOr(key, 1000) - 800) * 1000);
     }
 
+    public static int median(CompoundTag players) {
+        int[] values = players.keySet().stream().mapToInt(k -> rating(players, k, INITIAL)).sorted().toArray();
+        if (values.length == 0) return INITIAL;
+        int middle = values.length / 2;
+        return (int)(((long)values[(values.length-1)/2] + values[middle] + 1) / 2);
+    }
+
+    private static int roundContribution(CompoundTag p) {
+        var parts = new CompoundTag();
+        parts.putLong("kills", 300L * count(p, "kills"));
+        parts.putLong("deaths", -300L * count(p, "deaths"));
+        parts.putLong("naturalDiamonds", 100L * count(p, "naturalDiamonds"));
+        parts.putLong("killLootDiamonds", 200L * count(p, "killLootDiamonds"));
+        parts.putLong("naturalEmeralds", 150L * count(p, "naturalEmeralds"));
+        parts.putLong("killLootEmeralds", 300L * count(p, "killLootEmeralds"));
+        parts.putLong("killLootXp", count(p, "killLootXp"));
+        parts.putLong("beds", count(p, "bedScoreMilli"));
+        long subtotal = parts.keySet().stream().mapToLong(k -> parts.getLongOr(k, 0)).sum();
+        BigDecimal damage = BigDecimal.valueOf(p.getDoubleOr("damageBeforeArmor", 0)).multiply(BigDecimal.valueOf(5));
+        parts.putDouble("damage", damage.doubleValue());
+        p.put("performancePartsMilli", parts);
+        return BigDecimal.valueOf(subtotal).add(damage).setScale(0, RoundingMode.HALF_UP).intValueExact();
+    }
+
     private static int count(CompoundTag p, String stat) {
         return p.getIntOr(stat, 0);
     }
@@ -61,6 +85,15 @@ public final class ContributionRating {
     }
 
     public static int migrate(CommandStorage storage) {
+        if (storage.get(DB).getIntOr("contributionVersion", 0) >= 6) return 1;
+        migrateLegacyProfiles(storage);
+        CompoundTag db = storage.get(DB).copy();
+        db.putInt("contributionVersion", 6);
+        storage.set(DB, db);
+        return 1;
+    }
+
+    private static int migrateLegacyProfiles(CommandStorage storage) {
         CompoundTag saved = storage.get(DB);
         if (saved.getIntOr("contributionVersion", 0) >= VERSION) return 1;
         CompoundTag db = saved.copy();
@@ -125,23 +158,29 @@ public final class ContributionRating {
             if (!p.contains("resultDelta")) return 0;
             String key = key(p);
             CompoundTag profile = players.getCompoundOrEmpty(key);
-            int before = rating(players, key, INITIAL);
-            int prior = profile.getIntOr("contributionMilli", 0);
-            record(profile, p, count(p, "bedKillCredit"));
-            int avg = averageMilli(profile);
-            int delta = Math.subtractExact(avg, prior);
+            int before = rating(players, key, p.getIntOr("beforeMilli", INITIAL));
+            int delta;
+            if (match.getIntOr("ratingVersion", 0) >= 6) {
+                delta = roundContribution(p);
+            } else {
+                // Finish rounds opened before the upgrade with their recorded rule.
+                int prior = profile.getIntOr("contributionMilli", 0);
+                record(profile, p, count(p, "bedKillCredit"));
+                int avg = averageMilli(profile);
+                delta = Math.subtractExact(avg, prior);
+                profile.putInt("contributionMilli", avg);
+                p.putDouble("contributionBefore", prior / 1000.0);
+                p.putDouble("contributionAfter", avg / 1000.0);
+                p.putInt("contributionGames", profile.getIntOr("contributionGames", 0));
+            }
             int after = clamped((long)before + 1000L * p.getIntOr("resultDelta", 0) + delta);
             profile.putInt("milli", after);
             profile.putInt("lastDelta", after - before);
             profile.putBoolean("pendingNotice", true);
-            profile.putInt("contributionMilli", avg);
             players.put(key, profile);
             p.putInt("beforeMilli", before);
             p.putDouble("before", before / 1000.0);
             p.putDouble("after", after / 1000.0);
-            p.putDouble("contributionBefore", prior / 1000.0);
-            p.putDouble("contributionAfter", avg / 1000.0);
-            p.putInt("contributionGames", profile.getIntOr("contributionGames", 0));
             p.putDouble("performanceDelta", delta / 1000.0);
         }
         match.putBoolean("contributionSettled", true);

@@ -10,7 +10,7 @@ scoreboard players add #size br.calc 1
 scoreboard players set @s br.beds 0
 scoreboard players set @s br.kills 0
 scoreboard players set @s br.deaths 0
-data modify storage bwr:tmp player set value {bedKillCredit:0,beds:0,kills:0,deaths:0,killLootDiamonds:0,killLootEmeralds:0,killLootXp:0,killGrantDiamonds:0,killGrantEmeralds:0}
+data modify storage bwr:tmp player set value {bedScoreMilli:0,beds:0,kills:0,deaths:0,killLootDiamonds:0,killLootEmeralds:0,killLootXp:0,killGrantDiamonds:0,killGrantEmeralds:0}
 execute if data storage bwr:live match{collector:2} run data modify storage bwr:tmp player.naturalDiamonds set value 0
 execute if data storage bwr:live match{collector:2} run data modify storage bwr:tmp player.naturalEmeralds set value 0
 execute if data storage bwr:live match{collector:2} run data modify storage bwr:tmp player.damageBeforeArmor set value 0.0d

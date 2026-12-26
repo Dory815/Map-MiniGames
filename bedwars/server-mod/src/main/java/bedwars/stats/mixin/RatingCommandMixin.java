@@ -17,6 +17,9 @@ abstract class RatingCommandMixin {
             .requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
             .then(Commands.literal("bed").then(Commands.argument("team", IntegerArgumentType.integer(1, 8))
                 .executes(c -> BedCredit.record(c.getSource(), IntegerArgumentType.getInteger(c, "team")))))
+            .then(Commands.literal("median").executes(c ->
+                ContributionRating.median(c.getSource().getServer().getCommandStorage().get(
+                    net.minecraft.resources.Identifier.parse("bwr:db")).getCompoundOrEmpty("players"))))
             .then(Commands.literal("migrate").executes(c ->
                 ContributionRating.migrate(c.getSource().getServer().getCommandStorage())))
             .then(Commands.literal("settle").executes(c ->
