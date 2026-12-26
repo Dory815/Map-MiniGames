@@ -153,6 +153,31 @@ public final class ContributionRating {
         CompoundTag db = storage.get(DB).copy();
         CompoundTag players = db.getCompoundOrEmpty("players");
         ListTag roster = match.getListOrEmpty("players");
+        boolean v10 = match.getIntOr("ratingVersion", 0) == 7;
+        if (v10) {
+            int[] sizes = new int[9], ends = new int[9];
+            long[] sums = new long[9];
+            CompoundTag teams = match.getCompoundOrEmpty("teams");
+            for (int i = 0; i < roster.size(); i++) {
+                CompoundTag p = roster.getCompoundOrEmpty(i);
+                int t = p.getIntOr("team", 0);
+                if (t < 1 || t > 8 || !p.contains("beforeMilli")) return 0;
+                sums[t] += p.getIntOr("beforeMilli", 0);
+                sizes[t]++;
+            }
+            for (int t = 1; t <= 8; t++) if (sizes[t] > 0) {
+                CompoundTag team = teams.getCompoundOrEmpty(Integer.toString(t));
+                if (team.getIntOr("size", -1) != sizes[t]) return 0;
+                ends[t] = team.getIntOr("eliminated", Integer.MAX_VALUE);
+            }
+            int[] scores = Placement.scores(sums, sizes, ends);
+            for (int i = 0; i < roster.size(); i++) {
+                CompoundTag p = roster.getCompoundOrEmpty(i);
+                int score = scores[p.getIntOr("team", 0)];
+                p.putInt("resultDeltaMilli", score);
+                p.putDouble("resultDelta", score / 1000.0);
+            }
+        }
         for (int i = 0; i < roster.size(); i++) {
             CompoundTag p = roster.getCompoundOrEmpty(i);
             if (!p.contains("resultDelta")) return 0;
@@ -173,7 +198,8 @@ public final class ContributionRating {
                 p.putDouble("contributionAfter", avg / 1000.0);
                 p.putInt("contributionGames", profile.getIntOr("contributionGames", 0));
             }
-            int after = clamped((long)before + 1000L * p.getIntOr("resultDelta", 0) + delta);
+            long result = v10 ? p.getIntOr("resultDeltaMilli", 0) : 1000L * p.getIntOr("resultDelta", 0);
+            int after = clamped((long)before + result + delta);
             profile.putInt("milli", after);
             profile.putInt("lastDelta", after - before);
             profile.putBoolean("pendingNotice", true);

@@ -29,7 +29,7 @@ public final class RankingBoard {
     private record Row(UUID id, String name, int rating, Integer delta) {}
     private record View(List<Row> rows, DisplaySlot slot, String packVersion) {}
     private static final Identifier LIVE = Identifier.parse("bwr:live");
-    private static final String MOD_VERSION = "2.6.0";
+    private static final String MOD_VERSION = "2.7.0";
     private static final ChatFormatting GOLD = ChatFormatting.GOLD;
     private static final ChatFormatting WHITE = ChatFormatting.WHITE;
     private static final ChatFormatting AQUA = ChatFormatting.AQUA;

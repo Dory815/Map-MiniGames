@@ -27,7 +27,8 @@ execute unless data storage bwr:history matches run data modify storage bwr:hist
 execute if score #active br.calc matches 1 unless data storage bwr:live match{schema:2} run function bwr:round/upgrade_abort
 bwrating migrate
 execute as @a run function bwr:identity
-# V9
-data modify storage bwr:live packVersion set value "V9"
+# V10
+data modify storage bwr:live packVersion set value "V10"
 execute if score bw.map.count board matches 1.. run function bwr:end/register
+execute if score bw.map.count board matches 1.. run function bwr:arenas/register
 execute if score bw.map.count board matches 1.. run function minecraft:bedwars/maps/rebuild

@@ -1,0 +1,23 @@
+place template bwr:arenas/arena_orchid/p0 -371 24 1648 none none 1 0 strict
+place template bwr:arenas/arena_orchid/p1 -368 22 1690 none none 1 0 strict
+place template bwr:arenas/arena_orchid/p2 -371 24 1748 none none 1 0 strict
+place template bwr:arenas/arena_orchid/p3 -369 35 1646 none none 1 0 strict
+place template bwr:arenas/arena_orchid/p4 -369 35 1699 none none 1 0 strict
+place template bwr:arenas/arena_orchid/p5 -369 35 1752 none none 1 0 strict
+place template bwr:arenas/arena_orchid/p6 -317 23 1621 none none 1 0 strict
+place template bwr:arenas/arena_orchid/p7 -313 22 1638 none none 1 0 strict
+place template bwr:arenas/arena_orchid/p8 -328 19 1686 none none 1 0 strict
+place template bwr:arenas/arena_orchid/p9 -313 22 1734 none none 1 0 strict
+place template bwr:arenas/arena_orchid/p10 -317 23 1782 none none 1 0 strict
+place template bwr:arenas/arena_orchid/p11 -316 35 1622 none none 1 0 strict
+place template bwr:arenas/arena_orchid/p12 -314 35 1638 none none 1 0 strict
+place template bwr:arenas/arena_orchid/p13 -328 35 1687 none none 1 0 strict
+place template bwr:arenas/arena_orchid/p14 -314 35 1742 none none 1 0 strict
+place template bwr:arenas/arena_orchid/p15 -316 35 1782 none none 1 0 strict
+place template bwr:arenas/arena_orchid/p16 -268 24 1648 none none 1 0 strict
+place template bwr:arenas/arena_orchid/p17 -280 22 1690 none none 1 0 strict
+place template bwr:arenas/arena_orchid/p18 -268 24 1748 none none 1 0 strict
+place template bwr:arenas/arena_orchid/p19 -255 35 1646 none none 1 0 strict
+place template bwr:arenas/arena_orchid/p20 -280 35 1699 none none 1 0 strict
+place template bwr:arenas/arena_orchid/p21 -255 35 1752 none none 1 0 strict
+function minecraft:bedwars/resets/points/build

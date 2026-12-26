@@ -1,0 +1,27 @@
+place template bwr:arenas/arena_extinction/p0 -388 14 1697 none none 1 0 strict
+place template bwr:arenas/arena_extinction/p1 -389 44 1697 none none 1 0 strict
+place template bwr:arenas/arena_extinction/p2 -365 26 1649 none none 1 0 strict
+place template bwr:arenas/arena_extinction/p3 -376 5 1692 none none 1 0 strict
+place template bwr:arenas/arena_extinction/p4 -365 26 1739 none none 1 0 strict
+place template bwr:arenas/arena_extinction/p5 -366 44 1648 none none 1 0 strict
+place template bwr:arenas/arena_extinction/p6 -376 44 1697 none none 1 0 strict
+place template bwr:arenas/arena_extinction/p7 -366 44 1745 none none 1 0 strict
+place template bwr:arenas/arena_extinction/p8 -317 14 1626 none none 1 0 strict
+place template bwr:arenas/arena_extinction/p9 -322 5 1638 none none 1 0 strict
+place template bwr:arenas/arena_extinction/p10 -328 10 1686 none none 1 0 strict
+place template bwr:arenas/arena_extinction/p11 -323 5 1734 none none 1 0 strict
+place template bwr:arenas/arena_extinction/p12 -317 14 1782 none none 1 0 strict
+place template bwr:arenas/arena_extinction/p13 -317 44 1625 none none 1 0 strict
+place template bwr:arenas/arena_extinction/p14 -317 44 1638 none none 1 0 strict
+place template bwr:arenas/arena_extinction/p15 -321 44 1692 none none 1 0 strict
+place template bwr:arenas/arena_extinction/p16 -317 44 1777 none none 1 0 strict
+place template bwr:arenas/arena_extinction/p17 -317 44 1782 none none 1 0 strict
+place template bwr:arenas/arena_extinction/p18 -275 26 1649 none none 1 0 strict
+place template bwr:arenas/arena_extinction/p19 -280 5 1691 none none 1 0 strict
+place template bwr:arenas/arena_extinction/p20 -275 26 1739 none none 1 0 strict
+place template bwr:arenas/arena_extinction/p21 -269 44 1648 none none 1 0 strict
+place template bwr:arenas/arena_extinction/p22 -237 44 1697 none none 1 0 strict
+place template bwr:arenas/arena_extinction/p23 -269 44 1745 none none 1 0 strict
+place template bwr:arenas/arena_extinction/p24 -232 14 1697 none none 1 0 strict
+place template bwr:arenas/arena_extinction/p25 -232 44 1697 none none 1 0 strict
+function minecraft:bedwars/resets/points/build

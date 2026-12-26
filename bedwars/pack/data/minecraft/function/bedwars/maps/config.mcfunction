@@ -6,4 +6,5 @@
 data modify storage bedwars:maps list set value [ {id:"mogu",name:"§c蘑菇岛",teams:4}, {id:"unnamed",name:"§b混乱纪元",teams:4}, {id:"space",name:"§2奇怪的环保太空船",teams:4}, {id:"special1",name:"§d迷途岛",teams:4}, {id:"glassworld",name:"§f玻璃世界",teams:4}, {id:"siheyuan",name:"§a四合院",teams:4}, {id:"shenjing",name:"§d樱花木船",teams:4}, {id:"dappled_forest",name:"§a斑驳森林",teams:8} ]
 
 function bwr:end/register
+function bwr:arenas/register
 function bedwars/maps/rebuild

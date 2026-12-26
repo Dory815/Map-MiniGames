@@ -1,0 +1,27 @@
+place template bwr:arenas/arena_swashbuckle/p0 -399 22 1696 none none 1 0 strict
+place template bwr:arenas/arena_swashbuckle/p1 -399 42 1702 none none 1 0 strict
+place template bwr:arenas/arena_swashbuckle/p2 -351 25 1663 none none 1 0 strict
+place template bwr:arenas/arena_swashbuckle/p3 -376 23 1697 none none 1 0 strict
+place template bwr:arenas/arena_swashbuckle/p4 -351 25 1737 none none 1 0 strict
+place template bwr:arenas/arena_swashbuckle/p5 -349 42 1665 none none 1 0 strict
+place template bwr:arenas/arena_swashbuckle/p6 -376 42 1703 none none 1 0 strict
+place template bwr:arenas/arena_swashbuckle/p7 -349 42 1742 none none 1 0 strict
+place template bwr:arenas/arena_swashbuckle/p8 -318 22 1615 none none 1 0 strict
+place template bwr:arenas/arena_swashbuckle/p9 -317 23 1638 none none 1 0 strict
+place template bwr:arenas/arena_swashbuckle/p10 -328 27 1686 none none 1 0 strict
+place template bwr:arenas/arena_swashbuckle/p11 -317 23 1734 none none 1 0 strict
+place template bwr:arenas/arena_swashbuckle/p12 -318 22 1782 none none 1 0 strict
+place template bwr:arenas/arena_swashbuckle/p13 -312 42 1615 none none 1 0 strict
+place template bwr:arenas/arena_swashbuckle/p14 -311 42 1638 none none 1 0 strict
+place template bwr:arenas/arena_swashbuckle/p15 -323 42 1691 none none 1 0 strict
+place template bwr:arenas/arena_swashbuckle/p16 -309 42 1779 none none 1 0 strict
+place template bwr:arenas/arena_swashbuckle/p17 -312 42 1782 none none 1 0 strict
+place template bwr:arenas/arena_swashbuckle/p18 -277 25 1663 none none 1 0 strict
+place template bwr:arenas/arena_swashbuckle/p19 -280 23 1697 none none 1 0 strict
+place template bwr:arenas/arena_swashbuckle/p20 -277 25 1737 none none 1 0 strict
+place template bwr:arenas/arena_swashbuckle/p21 -273 42 1665 none none 1 0 strict
+place template bwr:arenas/arena_swashbuckle/p22 -235 42 1705 none none 1 0 strict
+place template bwr:arenas/arena_swashbuckle/p23 -272 42 1741 none none 1 0 strict
+place template bwr:arenas/arena_swashbuckle/p24 -232 22 1696 none none 1 0 strict
+place template bwr:arenas/arena_swashbuckle/p25 -232 42 1702 none none 1 0 strict
+function minecraft:bedwars/resets/points/build

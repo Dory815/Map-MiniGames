@@ -1,0 +1,27 @@
+place template bwr:arenas/arena_catalyst/p0 -405 18 1697 none none 1 0 strict
+place template bwr:arenas/arena_catalyst/p1 -409 27 1695 none none 1 0 strict
+place template bwr:arenas/arena_catalyst/p2 -351 22 1663 none none 1 0 strict
+place template bwr:arenas/arena_catalyst/p3 -370 16 1690 none none 1 0 strict
+place template bwr:arenas/arena_catalyst/p4 -351 22 1740 none none 1 0 strict
+place template bwr:arenas/arena_catalyst/p5 -359 27 1655 none none 1 0 strict
+place template bwr:arenas/arena_catalyst/p6 -372 27 1688 none none 1 0 strict
+place template bwr:arenas/arena_catalyst/p7 -359 27 1735 none none 1 0 strict
+place template bwr:arenas/arena_catalyst/p8 -317 18 1609 none none 1 0 strict
+place template bwr:arenas/arena_catalyst/p9 -325 14 1644 none none 1 0 strict
+place template bwr:arenas/arena_catalyst/p10 -328 7 1686 none none 1 0 strict
+place template bwr:arenas/arena_catalyst/p11 -324 14 1734 none none 1 0 strict
+place template bwr:arenas/arena_catalyst/p12 -317 18 1784 none none 1 0 strict
+place template bwr:arenas/arena_catalyst/p13 -319 27 1605 none none 1 0 strict
+place template bwr:arenas/arena_catalyst/p14 -326 27 1642 none none 1 0 strict
+place template bwr:arenas/arena_catalyst/p15 -328 27 1686 none none 1 0 strict
+place template bwr:arenas/arena_catalyst/p16 -326 27 1734 none none 1 0 strict
+place template bwr:arenas/arena_catalyst/p17 -319 27 1783 none none 1 0 strict
+place template bwr:arenas/arena_catalyst/p18 -274 22 1663 none none 1 0 strict
+place template bwr:arenas/arena_catalyst/p19 -280 15 1689 none none 1 0 strict
+place template bwr:arenas/arena_catalyst/p20 -274 22 1740 none none 1 0 strict
+place template bwr:arenas/arena_catalyst/p21 -279 27 1655 none none 1 0 strict
+place template bwr:arenas/arena_catalyst/p22 -280 27 1688 none none 1 0 strict
+place template bwr:arenas/arena_catalyst/p23 -279 27 1735 none none 1 0 strict
+place template bwr:arenas/arena_catalyst/p24 -230 18 1697 none none 1 0 strict
+place template bwr:arenas/arena_catalyst/p25 -231 27 1695 none none 1 0 strict
+function minecraft:bedwars/resets/points/build

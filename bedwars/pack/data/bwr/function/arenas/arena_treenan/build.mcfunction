@@ -1,0 +1,27 @@
+place template bwr:arenas/arena_treenan/p0 -391 26 1698 none none 1 0 strict
+place template bwr:arenas/arena_treenan/p1 -391 40 1696 none none 1 0 strict
+place template bwr:arenas/arena_treenan/p2 -347 29 1669 none none 1 0 strict
+place template bwr:arenas/arena_treenan/p3 -376 25 1686 none none 1 0 strict
+place template bwr:arenas/arena_treenan/p4 -345 29 1735 none none 1 0 strict
+place template bwr:arenas/arena_treenan/p5 -344 40 1671 none none 1 0 strict
+place template bwr:arenas/arena_treenan/p6 -376 40 1717 none none 1 0 strict
+place template bwr:arenas/arena_treenan/p7 -343 40 1740 none none 1 0 strict
+place template bwr:arenas/arena_treenan/p8 -315 26 1623 none none 1 0 strict
+place template bwr:arenas/arena_treenan/p9 -316 25 1638 none none 1 0 strict
+place template bwr:arenas/arena_treenan/p10 -325 19 1688 none none 1 0 strict
+place template bwr:arenas/arena_treenan/p11 -328 25 1740 none none 1 0 strict
+place template bwr:arenas/arena_treenan/p12 -316 26 1782 none none 1 0 strict
+place template bwr:arenas/arena_treenan/p13 -314 40 1623 none none 1 0 strict
+place template bwr:arenas/arena_treenan/p14 -315 40 1638 none none 1 0 strict
+place template bwr:arenas/arena_treenan/p15 -325 40 1692 none none 1 0 strict
+place template bwr:arenas/arena_treenan/p16 -297 40 1778 none none 1 0 strict
+place template bwr:arenas/arena_treenan/p17 -318 40 1782 none none 1 0 strict
+place template bwr:arenas/arena_treenan/p18 -280 29 1667 none none 1 0 strict
+place template bwr:arenas/arena_treenan/p19 -272 25 1698 none none 1 0 strict
+place template bwr:arenas/arena_treenan/p20 -279 29 1734 none none 1 0 strict
+place template bwr:arenas/arena_treenan/p21 -276 40 1670 none none 1 0 strict
+place template bwr:arenas/arena_treenan/p22 -236 40 1699 none none 1 0 strict
+place template bwr:arenas/arena_treenan/p23 -274 40 1738 none none 1 0 strict
+place template bwr:arenas/arena_treenan/p24 -232 26 1699 none none 1 0 strict
+place template bwr:arenas/arena_treenan/p25 -232 40 1699 none none 1 0 strict
+function minecraft:bedwars/resets/points/build

@@ -1,0 +1,23 @@
+place template bwr:arenas/arena_chained/p0 -393 25 1699 none none 1 0 strict
+place template bwr:arenas/arena_chained/p1 -393 42 1702 none none 1 0 strict
+place template bwr:arenas/arena_chained/p2 -354 25 1664 none none 1 0 strict
+place template bwr:arenas/arena_chained/p3 -376 25 1686 none none 1 0 strict
+place template bwr:arenas/arena_chained/p4 -350 25 1740 none none 1 0 strict
+place template bwr:arenas/arena_chained/p5 -352 42 1665 none none 1 0 strict
+place template bwr:arenas/arena_chained/p6 -349 42 1746 none none 1 0 strict
+place template bwr:arenas/arena_chained/p7 -316 25 1621 none none 1 0 strict
+place template bwr:arenas/arena_chained/p8 -318 25 1638 none none 1 0 strict
+place template bwr:arenas/arena_chained/p9 -328 17 1686 none none 1 0 strict
+place template bwr:arenas/arena_chained/p10 -328 24 1734 none none 1 0 strict
+place template bwr:arenas/arena_chained/p11 -315 25 1782 none none 1 0 strict
+place template bwr:arenas/arena_chained/p12 -312 42 1621 none none 1 0 strict
+place template bwr:arenas/arena_chained/p13 -320 42 1701 none none 1 0 strict
+place template bwr:arenas/arena_chained/p14 -312 42 1785 none none 1 0 strict
+place template bwr:arenas/arena_chained/p15 -280 25 1660 none none 1 0 strict
+place template bwr:arenas/arena_chained/p16 -280 26 1695 none none 1 0 strict
+place template bwr:arenas/arena_chained/p17 -274 25 1734 none none 1 0 strict
+place template bwr:arenas/arena_chained/p18 -275 42 1662 none none 1 0 strict
+place template bwr:arenas/arena_chained/p19 -268 42 1739 none none 1 0 strict
+place template bwr:arenas/arena_chained/p20 -232 25 1698 none none 1 0 strict
+place template bwr:arenas/arena_chained/p21 -229 42 1702 none none 1 0 strict
+function minecraft:bedwars/resets/points/build

@@ -1,0 +1,19 @@
+place template bwr:arenas/arena_cryptic/p0 -378 26 1706 none none 1 0 strict
+place template bwr:arenas/arena_cryptic/p1 -379 36 1702 none none 1 0 strict
+place template bwr:arenas/arena_cryptic/p2 -376 18 1695 none none 1 0 strict
+place template bwr:arenas/arena_cryptic/p3 -376 36 1692 none none 1 0 strict
+place template bwr:arenas/arena_cryptic/p4 -316 25 1620 none none 1 0 strict
+place template bwr:arenas/arena_cryptic/p5 -314 20 1638 none none 1 0 strict
+place template bwr:arenas/arena_cryptic/p6 -328 5 1686 none none 1 0 strict
+place template bwr:arenas/arena_cryptic/p7 -315 20 1734 none none 1 0 strict
+place template bwr:arenas/arena_cryptic/p8 -316 25 1782 none none 1 0 strict
+place template bwr:arenas/arena_cryptic/p9 -316 36 1615 none none 1 0 strict
+place template bwr:arenas/arena_cryptic/p10 -315 36 1638 none none 1 0 strict
+place template bwr:arenas/arena_cryptic/p11 -328 36 1686 none none 1 0 strict
+place template bwr:arenas/arena_cryptic/p12 -316 36 1734 none none 1 0 strict
+place template bwr:arenas/arena_cryptic/p13 -316 36 1782 none none 1 0 strict
+place template bwr:arenas/arena_cryptic/p14 -280 13 1695 none none 1 0 strict
+place template bwr:arenas/arena_cryptic/p15 -280 36 1699 none none 1 0 strict
+place template bwr:arenas/arena_cryptic/p16 -232 19 1699 none none 1 0 strict
+place template bwr:arenas/arena_cryptic/p17 -232 36 1702 none none 1 0 strict
+function minecraft:bedwars/resets/points/build

@@ -4,11 +4,12 @@ scoreboard players set #active br.calc 1
 scoreboard players set #clock br.calc 0
 scoreboard players set #size br.calc 0
 scoreboard players set #teams br.calc 0
-data modify storage bwr:live match set value {schema:2,ratingVersion:6,players:[],teams:{},mode:0,map:0,custom:0,delayedEmerald:0,winner:0,status:'playing'}
+data modify storage bwr:live match set value {schema:2,ratingVersion:7,players:[],teams:{},mode:0,map:0,custom:0,delayedEmerald:0,winner:0,status:'playing'}
 execute store result storage bwr:live match.id int 1 run scoreboard players get #round br.calc
 execute store result storage bwr:live match.mode int 1 run scoreboard players get bw.mode state
 execute store result storage bwr:live match.map int 1 run scoreboard players get bw.map board
 execute if data storage bedwars:maps current{id:"zhongmodi"} run data modify storage bwr:live match.mapName set value "终末地"
+execute if data storage bedwars:maps current.title run data modify storage bwr:live match.mapName set from storage bedwars:maps current.title
 execute store result storage bwr:live match.custom int 1 run scoreboard players get bw.custom_team board
 execute store result storage bwr:live match.teamSlots int 1 run scoreboard players get bw.team.n board
 execute store result storage bwr:live match.delayedEmerald int 1 run scoreboard players get #delay br.calc

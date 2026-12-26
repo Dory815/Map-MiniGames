@@ -1,0 +1,27 @@
+place template bwr:arenas/arena_obelisk/p0 -397 20 1698 none none 1 0 strict
+place template bwr:arenas/arena_obelisk/p1 -399 32 1698 none none 1 0 strict
+place template bwr:arenas/arena_obelisk/p2 -356 24 1657 none none 1 0 strict
+place template bwr:arenas/arena_obelisk/p3 -376 26 1686 none none 1 0 strict
+place template bwr:arenas/arena_obelisk/p4 -357 24 1735 none none 1 0 strict
+place template bwr:arenas/arena_obelisk/p5 -357 32 1657 none none 1 0 strict
+place template bwr:arenas/arena_obelisk/p6 -376 32 1686 none none 1 0 strict
+place template bwr:arenas/arena_obelisk/p7 -357 32 1735 none none 1 0 strict
+place template bwr:arenas/arena_obelisk/p8 -315 20 1617 none none 1 0 strict
+place template bwr:arenas/arena_obelisk/p9 -326 26 1638 none none 1 0 strict
+place template bwr:arenas/arena_obelisk/p10 -328 15 1686 none none 1 0 strict
+place template bwr:arenas/arena_obelisk/p11 -328 27 1734 none none 1 0 strict
+place template bwr:arenas/arena_obelisk/p12 -316 20 1782 none none 1 0 strict
+place template bwr:arenas/arena_obelisk/p13 -315 32 1615 none none 1 0 strict
+place template bwr:arenas/arena_obelisk/p14 -326 32 1638 none none 1 0 strict
+place template bwr:arenas/arena_obelisk/p15 -328 32 1686 none none 1 0 strict
+place template bwr:arenas/arena_obelisk/p16 -328 32 1734 none none 1 0 strict
+place template bwr:arenas/arena_obelisk/p17 -316 32 1782 none none 1 0 strict
+place template bwr:arenas/arena_obelisk/p18 -280 24 1658 none none 1 0 strict
+place template bwr:arenas/arena_obelisk/p19 -280 27 1688 none none 1 0 strict
+place template bwr:arenas/arena_obelisk/p20 -279 24 1734 none none 1 0 strict
+place template bwr:arenas/arena_obelisk/p21 -280 32 1657 none none 1 0 strict
+place template bwr:arenas/arena_obelisk/p22 -280 32 1688 none none 1 0 strict
+place template bwr:arenas/arena_obelisk/p23 -279 32 1734 none none 1 0 strict
+place template bwr:arenas/arena_obelisk/p24 -232 20 1699 none none 1 0 strict
+place template bwr:arenas/arena_obelisk/p25 -232 32 1699 none none 1 0 strict
+function minecraft:bedwars/resets/points/build

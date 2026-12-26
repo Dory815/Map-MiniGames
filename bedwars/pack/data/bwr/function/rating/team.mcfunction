@@ -1,5 +1,6 @@
 $execute store result storage bwr:live match.teams."$(t)".size int 1 run scoreboard players get #n$(t) br.calc
 $execute if score #end$(t) br.calc matches ..2147483646 store result storage bwr:live match.teams."$(t)".eliminated int 1 run scoreboard players get #end$(t) br.calc
+execute if data storage bwr:live match{ratingVersion:7} run return 1
 $scoreboard players set #self br.calc $(t)
 scoreboard players set #total br.calc 0
 $execute unless score #self br.calc matches 1 if score #n1 br.calc matches 1.. run function bwr:rating/pair {a:$(t),b:1}

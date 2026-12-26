@@ -1,0 +1,27 @@
+place template bwr:arenas/arena_build_site/p0 -403 28 1695 none none 1 0 strict
+place template bwr:arenas/arena_build_site/p1 -401 38 1698 none none 1 0 strict
+place template bwr:arenas/arena_build_site/p2 -365 24 1649 none none 1 0 strict
+place template bwr:arenas/arena_build_site/p3 -376 24 1686 none none 1 0 strict
+place template bwr:arenas/arena_build_site/p4 -365 24 1734 none none 1 0 strict
+place template bwr:arenas/arena_build_site/p5 -361 38 1653 none none 1 0 strict
+place template bwr:arenas/arena_build_site/p6 -362 38 1709 none none 1 0 strict
+place template bwr:arenas/arena_build_site/p7 -361 38 1755 none none 1 0 strict
+place template bwr:arenas/arena_build_site/p8 -319 28 1611 none none 1 0 strict
+place template bwr:arenas/arena_build_site/p9 -328 24 1638 none none 1 0 strict
+place template bwr:arenas/arena_build_site/p10 -328 24 1686 none none 1 0 strict
+place template bwr:arenas/arena_build_site/p11 -328 24 1734 none none 1 0 strict
+place template bwr:arenas/arena_build_site/p12 -319 28 1782 none none 1 0 strict
+place template bwr:arenas/arena_build_site/p13 -318 38 1613 none none 1 0 strict
+place template bwr:arenas/arena_build_site/p14 -305 38 1652 none none 1 0 strict
+place template bwr:arenas/arena_build_site/p15 -328 38 1686 none none 1 0 strict
+place template bwr:arenas/arena_build_site/p16 -306 38 1734 none none 1 0 strict
+place template bwr:arenas/arena_build_site/p17 -316 38 1786 none none 1 0 strict
+place template bwr:arenas/arena_build_site/p18 -280 24 1649 none none 1 0 strict
+place template bwr:arenas/arena_build_site/p19 -280 24 1686 none none 1 0 strict
+place template bwr:arenas/arena_build_site/p20 -280 24 1734 none none 1 0 strict
+place template bwr:arenas/arena_build_site/p21 -259 38 1653 none none 1 0 strict
+place template bwr:arenas/arena_build_site/p22 -280 38 1708 none none 1 0 strict
+place template bwr:arenas/arena_build_site/p23 -259 38 1755 none none 1 0 strict
+place template bwr:arenas/arena_build_site/p24 -232 28 1695 none none 1 0 strict
+place template bwr:arenas/arena_build_site/p25 -228 38 1696 none none 1 0 strict
+function minecraft:bedwars/resets/points/build

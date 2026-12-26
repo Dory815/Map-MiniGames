@@ -1,0 +1,27 @@
+place template bwr:arenas/arena_jurassic/p0 -390 24 1687 none none 1 0 strict
+place template bwr:arenas/arena_jurassic/p1 -390 38 1687 none none 1 0 strict
+place template bwr:arenas/arena_jurassic/p2 -346 20 1669 none none 1 0 strict
+place template bwr:arenas/arena_jurassic/p3 -376 21 1686 none none 1 0 strict
+place template bwr:arenas/arena_jurassic/p4 -345 20 1734 none none 1 0 strict
+place template bwr:arenas/arena_jurassic/p5 -348 38 1666 none none 1 0 strict
+place template bwr:arenas/arena_jurassic/p6 -376 38 1686 none none 1 0 strict
+place template bwr:arenas/arena_jurassic/p7 -348 38 1734 none none 1 0 strict
+place template bwr:arenas/arena_jurassic/p8 -303 24 1624 none none 1 0 strict
+place template bwr:arenas/arena_jurassic/p9 -328 21 1638 none none 1 0 strict
+place template bwr:arenas/arena_jurassic/p10 -328 21 1686 none none 1 0 strict
+place template bwr:arenas/arena_jurassic/p11 -328 21 1734 none none 1 0 strict
+place template bwr:arenas/arena_jurassic/p12 -327 23 1782 none none 1 0 strict
+place template bwr:arenas/arena_jurassic/p13 -311 38 1624 none none 1 0 strict
+place template bwr:arenas/arena_jurassic/p14 -328 38 1638 none none 1 0 strict
+place template bwr:arenas/arena_jurassic/p15 -328 38 1686 none none 1 0 strict
+place template bwr:arenas/arena_jurassic/p16 -328 38 1734 none none 1 0 strict
+place template bwr:arenas/arena_jurassic/p17 -327 38 1782 none none 1 0 strict
+place template bwr:arenas/arena_jurassic/p18 -280 20 1668 none none 1 0 strict
+place template bwr:arenas/arena_jurassic/p19 -280 21 1686 none none 1 0 strict
+place template bwr:arenas/arena_jurassic/p20 -280 20 1734 none none 1 0 strict
+place template bwr:arenas/arena_jurassic/p21 -280 38 1666 none none 1 0 strict
+place template bwr:arenas/arena_jurassic/p22 -280 38 1686 none none 1 0 strict
+place template bwr:arenas/arena_jurassic/p23 -280 38 1734 none none 1 0 strict
+place template bwr:arenas/arena_jurassic/p24 -232 23 1710 none none 1 0 strict
+place template bwr:arenas/arena_jurassic/p25 -232 38 1703 none none 1 0 strict
+function minecraft:bedwars/resets/points/build
