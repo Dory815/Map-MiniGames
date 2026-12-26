@@ -1,8 +1,7 @@
 scoreboard players operation #i br.calc %= #teams br.calc
 scoreboard players add #i br.calc 1
 scoreboard players operation @s br.work = #i br.calc
-scoreboard players operation #strength br.calc = @s br.rating
-scoreboard players remove #strength br.calc 800
+scoreboard players operation #strength br.calc = @s br.milli
 execute if score #i br.calc matches 1 run scoreboard players operation #red br.calc += #strength br.calc
 execute if score #i br.calc matches 2 run scoreboard players operation #blue br.calc += #strength br.calc
 execute if score #i br.calc matches 3 run scoreboard players operation #yellow br.calc += #strength br.calc

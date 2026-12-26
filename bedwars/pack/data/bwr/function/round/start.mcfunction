@@ -4,7 +4,7 @@ scoreboard players set #active br.calc 1
 scoreboard players set #clock br.calc 0
 scoreboard players set #size br.calc 0
 scoreboard players set #teams br.calc 0
-data modify storage bwr:live match set value {schema:2,players:[],teams:{},mode:0,map:0,custom:0,delayedEmerald:0,winner:0,status:'playing'}
+data modify storage bwr:live match set value {schema:2,ratingVersion:3,players:[],teams:{},mode:0,map:0,custom:0,delayedEmerald:0,winner:0,status:'playing'}
 execute store result storage bwr:live match.id int 1 run scoreboard players get #round br.calc
 execute store result storage bwr:live match.mode int 1 run scoreboard players get bw.mode state
 execute store result storage bwr:live match.map int 1 run scoreboard players get bw.map board
@@ -63,10 +63,18 @@ execute if score #size br.calc matches 0 run return run function bwr:round/abort
 scoreboard players operation #typical br.calc = #size br.calc
 scoreboard players operation #typical br.calc /= #teams br.calc
 scoreboard players operation #power1 br.calc /= #typical br.calc
+scoreboard players operation #power1 br.calc /= #thousand br.calc
 scoreboard players operation #power2 br.calc /= #typical br.calc
+scoreboard players operation #power2 br.calc /= #thousand br.calc
 scoreboard players operation #power3 br.calc /= #typical br.calc
+scoreboard players operation #power3 br.calc /= #thousand br.calc
 scoreboard players operation #power4 br.calc /= #typical br.calc
+scoreboard players operation #power4 br.calc /= #thousand br.calc
 scoreboard players operation #power5 br.calc /= #typical br.calc
+scoreboard players operation #power5 br.calc /= #thousand br.calc
 scoreboard players operation #power6 br.calc /= #typical br.calc
+scoreboard players operation #power6 br.calc /= #thousand br.calc
 scoreboard players operation #power7 br.calc /= #typical br.calc
+scoreboard players operation #power7 br.calc /= #thousand br.calc
 scoreboard players operation #power8 br.calc /= #typical br.calc
+scoreboard players operation #power8 br.calc /= #thousand br.calc

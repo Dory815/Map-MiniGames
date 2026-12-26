@@ -1,4 +1,4 @@
-# 起床战争 V2 · 均衡分队、自然资源和战斗统计
+# 起床战争 V3 · 胜负分与逐局个人表现分
 
 **此为修改版。** 原地图及基础数据包由 [wifi-left 等作者](https://github.com/wifi-left/Map-MiniGames) 制作。基于 [Minecraft 26.3 原版项目快照](https://github.com/wifi-left/Map-MiniGames/tree/f8be3426f81bf8ef2dcb6622deb2210b4d9e3f08) 修改，由 Dory815 维护。保留原作者信息、CC BY-NC-SA 4.0 及附加协议，详见根目录 LISENCE。仅供免费、非商业分享，修改和再分发时请保留原署名、许可及显著的修改说明。
 

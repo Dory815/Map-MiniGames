@@ -33,7 +33,8 @@ scoreboard players operation #max br.calc -= #min br.calc
 scoreboard players operation #max br.calc /= #typical br.calc
 execute store result score #noise br.calc run random value 0..24
 execute if score #repeats br.calc matches 9.. run scoreboard players set #repeats br.calc 8
-scoreboard players operation #max br.calc += #repeats br.calc
+scoreboard players operation #noise br.calc += #repeats br.calc
+scoreboard players operation #noise br.calc *= #thousand br.calc
 scoreboard players operation #max br.calc += #noise br.calc
 execute if score #max br.calc < #lowest br.calc as @a[tag=br.pool] run scoreboard players operation @s br.best = @s br.work
 scoreboard players operation #lowest br.calc < #max br.calc

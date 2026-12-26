@@ -17,10 +17,10 @@ execute if data storage bwr:live match{collector:2} run data modify storage bwr:
 data modify storage bwr:tmp player.key set from storage bwr:tmp key
 data modify storage bwr:tmp player.uuid set from entity @s UUID
 execute store result storage bwr:tmp player.team int 1 run scoreboard players get @s br.team
-execute store result storage bwr:tmp player.before int 1 run scoreboard players get @s br.rating
+execute store result storage bwr:tmp player.before double 0.001 run scoreboard players get @s br.milli
+execute store result storage bwr:tmp player.beforeMilli int 1 run scoreboard players get @s br.milli
 data modify storage bwr:live match.players append from storage bwr:tmp player
-scoreboard players operation #strength br.calc = @s br.rating
-scoreboard players remove #strength br.calc 800
+scoreboard players operation #strength br.calc = @s br.milli
 execute if score @s br.team matches 1 run scoreboard players operation #power1 br.calc += #strength br.calc
 execute if score @s br.team matches 1 run scoreboard players add #n1 br.calc 1
 execute if score @s br.team matches 2 run scoreboard players operation #power2 br.calc += #strength br.calc

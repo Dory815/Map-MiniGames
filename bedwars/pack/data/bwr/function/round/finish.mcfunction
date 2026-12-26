@@ -1,4 +1,6 @@
+execute unless score #active br.calc matches 1 run return 0
 function bwr:observe
+data modify storage bwr:live match.ratingVersion set value 3
 $data modify storage bwr:live match.winner set value $(winner)
 data modify storage bwr:live match.status set value 'finished'
 execute store result storage bwr:live match.ticks int 1 run scoreboard players get #clock br.calc

@@ -1,4 +1,4 @@
-# 起床战争 V2 · 均衡分队、自然资源和战斗统计
+# 起床战争 V3 · 胜负分与逐局个人表现分
 
 **本仓库是修改版。** 原地图及基础数据包由 [wifi-left 等作者](https://github.com/wifi-left/Map-MiniGames) 制作。Dory815 基于 [Minecraft Java 26.3 快照](https://github.com/wifi-left/Map-MiniGames/tree/f8be3426f81bf8ef2dcb6622deb2210b4d9e3f08) 修改了起床战争的分队、统计、商店及对局规则。沿用 [CC BY-NC-SA 4.0 及附加许可协议](LISENCE)，禁止商用。免费分享修改版时请保留原作者信息和许可，并明确注明修改。
 
@@ -12,7 +12,8 @@
 
 | 版本 | 主要改动 |
 | --- | --- |
-| V2 | 均衡分队、自然资源和战斗统计 |
+| V3 | 胜负分与逐局个人表现分 |
+| [V2](https://github.com/Dory815/Map-MiniGames/tree/9e2cba0c629c152c9d8b9b7909dfa05a4e906b5b) | 均衡分队、自然资源和战斗统计 |
 
 ---
 

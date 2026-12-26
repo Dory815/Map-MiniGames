@@ -64,8 +64,9 @@ def replay(matches, model=None):
         mode = game['mode']
         typical = len(game['players']) // len(teams)
         strength, attack, ranks, members = {}, {}, {}, {}
+        offset = 0 if game.get('ratingVersion', 0) >= 3 else 800
         for team, players in teams.items():
-            strength[team] = sum(p['before'] - 800 for p in players) // typical
+            strength[team] = sum(p['before'] - offset for p in players) // typical
             attack[team] = 0.0
             for p in players:
                 key = tuple(p['uuid'])
