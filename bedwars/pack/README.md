@@ -1,11 +1,11 @@
-# 起床战争 · 26.3 · 第三版
+# 起床战争 · 26.3 · 第四版
 
 适用于 wifi-left/Map-MiniGames 的 Minecraft Java 26.3 地图（基准提交 f8be342）。地图与数据包的原作者为 wifi-left 等，原许可证随包提供；本版修改组队、商店和对局统计。
 
 ## 安装
 
 1. 在大厅停服，将 BedWars-Balance-26.3.zip 原样放入地图的 datapacks 目录，替换上一版同名文件。
-2. 将 bedwars-stats-2.0.0.jar 放入 Fabric 服务端的 mods 目录，启动服务器。验证环境为 Java 25、Fabric Loader 0.20.1 和 Minecraft 26.3，客户端可使用原版。
+2. 将原 bedwars-stats-2.0.0.jar 移出 mods，再将 bedwars-stats-2.1.0.jar 放入 Fabric 服务端的 mods 目录，启动服务器。验证环境为 Java 25、Fabric Loader 0.20.1 和 Minecraft 26.3，客户端可使用原版。
 3. 确认地图原包和这个补丁都已启用，补丁的优先级最高。若需调整顺序，在大厅先禁用再执行 `/datapack enable "file/BedWars-Balance-26.3.zip" last`。游戏设置和已有世界数据随原存档保留。
 
 ## 自然资源、伤害与存档
@@ -50,3 +50,7 @@ minecraft:wooden_spear[minecraft:damage=59,minecraft:enchantments={"lunge":3},mi
 击杀掠夺按实际进包的物品和实际获得的经验等级计入。按经验商店 300 级换 1 颗绿宝石折算，零头也计分。赛后评分为赛前分加两项变动之和，最低 50 分。长期评分按千分之一分保存，中断局和全程旁观者不结算。无统计模组时，自然拾取项按 0 结算。
 
 查分可查看对局 JSON 中的 `before` 和 `after`。在线参赛者可用 `/scoreboard players get 玩家名 br.rating` 查整数部分，用 `/scoreboard players get 玩家名 br.milli` 查精确值（结果除以 1000）。
+
+## 第四版商店与铁傀儡
+
+玻璃世界蓝队基地物品商店第一页的补货高度已校正。起床战争召唤的铁傀儡守卫无法用铁锭修复。经验模式使用经验等级作为货币，火焰弹 80 级、末影珍珠 900 级、击退棍 240 级、速建防御塔 100 级。
