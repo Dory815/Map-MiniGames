@@ -11,7 +11,7 @@ from pathlib import Path
 
 HERE=Path(__file__).resolve().parent
 DIST=HERE/'build'
-VERSION="2.1.0"
+VERSION="2.1.1"
 
 
 def compile_mod(server, jdk, check):

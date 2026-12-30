@@ -1,4 +1,4 @@
-# 起床战争 2.1.0 · Fabric 服务端
+# 起床战争 2.1.1 · Fabric 服务端
 
 基于 [Map-MiniGames 的 V15 版本](https://github.com/Dory815/Map-MiniGames/tree/6a533723f33405c0b576c5ba8071a89811455bf3) 改编。保留起床战争和等待房间，移除综合大厅与其他小游戏。使用 Minecraft Java 版 26.3 的原版客户端即可加入。
 
@@ -6,9 +6,9 @@
 
 1. 准备独立目录、JDK 25、Minecraft 26.3 和 Fabric Loader 0.20.1。服务器管理员须自行阅读并同意 Minecraft EULA。使用新目录保留旧服作为回退。
 2. **第一次启动前**将本项目的 `server.properties` 放在服务端根目录，确保使用全新的虚空超平坦世界。默认世界目录为 `world`。模组会改写比赛区域，启动时会检查生成器。已有普通世界的目录不能直接使用。
-3. 把 `bedwars-server-2.1.0.jar` 与 Fabric API 0.169.0+26.3 放入服务端 `mods`。本地部署压缩包已附带这两个文件。使用 GitHub 源码包时需另装 Fabric API。移除旧小游戏数据包和旧 bedwars_stats 模组。无需 Carpet、客户端模组或额外资源包。
+3. 把 `bedwars-server-2.1.1.jar` 与 Fabric API 0.169.0+26.3 放入服务端 `mods`。本地部署压缩包已附带这两个文件。使用 GitHub 源码包时需另装 Fabric API。移除旧小游戏数据包和旧 bedwars_stats 模组。无需 Carpet、客户端模组或额外资源包。
 4. 按部署环境核对端口、白名单和认证方式，保留原服的 UUID 来源。示例配置开启正版验证，视距 6，模拟距离 5，人数上限 24。通过 Fabric 启动器启动，例如 `java -Xms1G -Xmx4G -jar fabric-server-launch.jar nogui`。
-5. 确认启动日志中的 `[BedWars] 2.1.0 ready, 17 arenas`、存档数量与下一局编号。进服后应直接出现在等待房间。中途加入的玩家默认旁观，原参赛者按重连规则处理。
+5. 确认启动日志中的 `[BedWars] 2.1.1 ready, 17 arenas`、存档数量与下一局编号。进服后应直接出现在等待房间。中途加入的玩家默认旁观，原参赛者按重连规则处理。
 
 ## 等待房间
 
@@ -43,7 +43,7 @@
 
 例如 `/bw score set Alex 450` 会将 Alex 的原始评分调整到 450。等待房间的绩点采用既有换算规则。管理员改分会清空该玩家的上局变动提示，保留历史数据。
 
-## 2.1.0 对局变化
+## 2.1.1 对局变化
 
 - 恢复旧服头顶和 Tab 列表的原版血量显示。局内侧边栏隐藏用于排序的红色数字。对局中冒险模式玩家进入旧服虚空判定区域时立即死亡，旁观者返回 Y = -64。击杀归属、资源转移和有床重生沿用原流程。
 - 地图生成期间登记原始方块。冒险和生存玩家无法挖掉原生羊毛、砂岩等地形，爆炸也会保留它们。玩家搭建部分仍按原有工具及爆炸规则处理。床按原拆床规则处理，创造模式保留编辑能力。
@@ -77,7 +77,7 @@ python migrate.py /backup/data/bwr/command_storage.dat --world /srv/bedwars/worl
 python build.py /path/to/initialized-fabric-server --test
 ```
 
-构建输出为 `build/bedwars-server-2.1.0.jar`。测试覆盖分队、历史筛选、商店目录、装备、拆床分数、所有地图的地形标记和存档迁移。地图模板及物品目录已随源码提供。发行版附带的模组可用 `sha256sum -c SHA256SUMS` 核对。
+构建输出为 `build/bedwars-server-2.1.1.jar`。测试覆盖分队、历史筛选、商店目录、装备、拆床分数、所有地图的地形标记和存档迁移。地图模板及物品目录已随源码提供。发行版附带的模组可用 `sha256sum -c SHA256SUMS` 核对。
 
 ## 署名和许可
 
