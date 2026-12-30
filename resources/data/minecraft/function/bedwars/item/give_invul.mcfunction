@@ -1,0 +1,1 @@
+give @s paper[item_name="无敌卷轴",lore=["§7使用后 3 秒内免疫伤害与击退"],consumable={consume_seconds:0,animation:"none",has_consume_particles:false,on_consume_effects:[],sound:"item.book.page_turn"},custom_data={bw_invul:true}] 1

@@ -1,0 +1,2 @@
+give @s recovery_compass[max_stack_size=1,item_name=[{text:"追踪指南针",color:"aqua",italic:false},{text:" - 右键选择追踪对象",color:"gray",italic:false}],lore=["§7右键选择要追踪的队伍","§7选中后变成对应队伍的追踪指南针"],consumable={consume_seconds:0,animation:"none",has_consume_particles:false,on_consume_effects:[],sound:"minecraft:item.book.page_turn"},custom_data={bw_track_select:true}] 1
+scoreboard players enable @s bw.track.pick

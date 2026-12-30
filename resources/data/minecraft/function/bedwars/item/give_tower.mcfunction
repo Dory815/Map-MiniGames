@@ -1,0 +1,1 @@
+give @s zombie_spawn_egg[item_model="chest",can_place_on=[{blocks:"#minecraft:bwplace"}],tooltip_display={hidden_components:["minecraft:can_place_on","minecraft:can_break"]},can_break=[{blocks:"#minecraft:bedblocks"}],entity_data={id:"minecraft:marker",Tags:["bw.tower.spawn","bw.tower.noface"]},item_name="速建防御塔",lore=["§7放下后 1 秒内搭起一座 5×5 的 7 层防御塔","§7羊毛按你的队伍染色，不会替换已有方块"]] 1

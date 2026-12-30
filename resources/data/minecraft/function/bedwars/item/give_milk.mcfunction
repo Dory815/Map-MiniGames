@@ -1,0 +1,1 @@
+give @s minecraft:potion[item_model="milk_bucket",item_name="魔法牛奶",lore=["§7喝下后 60 秒内不会触发敌方陷阱"],consumable={consume_seconds:0,animation:"none",has_consume_particles:false,on_consume_effects:[],sound:"entity.generic.drink"},potion_contents={custom_color:16777215},custom_data={bw_milk:true}] 1

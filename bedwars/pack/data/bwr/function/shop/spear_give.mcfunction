@@ -1,1 +1,0 @@
-give @s minecraft:wooden_spear[minecraft:damage=59,minecraft:enchantments={"lunge":3},minecraft:attribute_modifiers=[{type:"attack_damage",slot:hand,id:"attack_damage",amount:-2147483648,operation:"add_value"}]] 1

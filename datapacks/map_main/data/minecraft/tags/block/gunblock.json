@@ -1,8 +1,0 @@
-{
-  "replace": false,
-  "values": [
-    "#minecraft:block_behavior/solid",
-    "#minecraft:bwstones",
-    "#minecraft:snowmineable"
-  ]
-}

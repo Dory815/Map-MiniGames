@@ -1,1 +1,0 @@
-execute in overworld run tp @s -302 125 1710

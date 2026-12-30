@@ -1,0 +1,1 @@
+$bwround end $(winner)

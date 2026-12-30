@@ -1,0 +1,13 @@
+{
+  "required": true,
+  "package": "bedwars.runtime.mixin",
+  "compatibilityLevel": "JAVA_25",
+  "mixins": [
+    "CommandsMixin",
+    "GeneratorText",
+    "ServerLoop"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

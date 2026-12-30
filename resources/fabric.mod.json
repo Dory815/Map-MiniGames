@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "id": "bedwars_server",
+  "version": "2.0.0",
+  "name": "Bed Wars Server",
+  "environment": "server",
+  "license": "LicenseRef-Map-MiniGames",
+  "authors": [
+    "wifi-left and contributors",
+    "Dory815"
+  ],
+  "mixins": [
+    "bedwars-stats.mixins.json",
+    "bedwars-runtime.mixins.json"
+  ],
+  "depends": {
+    "java": ">=25",
+    "minecraft": "26.3",
+    "fabricloader": ">=0.20.1",
+    "fabric-api": "*"
+  },
+  "breaks": {
+    "bedwars_stats": "*"
+  }
+}

@@ -1,0 +1,6 @@
+function minecraft:bedwars/totalpeople
+execute unless score bw.yellow state matches 1 run return 0
+execute if score bd.yellow state matches 1 run return 0
+execute store result storage minecraft:temp info_count int 1 run scoreboard players get bw.yellow tick
+data merge storage minecraft:temp {info_message:"§e黄§8 §r黄队: §a",info_from:"bw.yellow"}
+function minecraft:bedwars/during/updateinfo/connect_info with storage minecraft:temp

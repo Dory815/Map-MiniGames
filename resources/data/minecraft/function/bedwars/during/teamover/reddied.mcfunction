@@ -1,0 +1,6 @@
+execute if score #active br.calc matches 1 run scoreboard players operation #end1 br.calc = #clock br.calc
+scoreboard players display name bw.red bw.info "§c红§8 §r红队: §c§l✗"
+tellraw @a[tag=bw.player] ["\n§r§l团灭 > §c红队§c已被淘汰！\n"]
+scoreboard players reset bw.red state
+scoreboard players reset bd.red state
+execute if data storage bedwars:points current.beds.red run function bedwars/resets/beds/remove with storage bedwars:points current.beds.red

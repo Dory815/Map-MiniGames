@@ -1,0 +1,7 @@
+tellraw @a[team=bw.wait] ["",{"text":"▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬","color":"green"},{"text":"\n\n                              "},{"text":"起床战争","bold":true,"color":"yellow"},{"text":"\n\n     保护你的床并摧毁敌人的床。收集铁锭，金锭，绿宝石和钻石\n                来升级，使自身和队伍变得更强。\n\n"},{"text":"▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬\n\n§a您可以使用 §e/tm <信息> §a进行队伍内聊天。","color":"green"}]
+scoreboard players add globle globle.game 1
+scoreboard players operation bw globle.game = globle globle.game
+scoreboard players operation bw.mode board = bw.map board
+tag @a[team=bw.wait] add bw.player
+execute as @a[team=bw.wait] at @s run playsound entity.ender_dragon.growl player @s
+function minecraft:bedwars/reset
