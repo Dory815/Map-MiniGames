@@ -12,7 +12,7 @@ import net.minecraft.core.HolderLookup;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.component.CustomData;
 
-/** Unmodified V15 component strings are parsed by the server once, after registry load. */
+/** Shop component strings are parsed by the server once, after registry load. */
 final class ItemCatalog {
     record Product(String action, int tier, int iron, int gold, int emerald, int diamond, int levels,
                    String message, String failure, String[] gifts, int[] costs, int[] eight) {}

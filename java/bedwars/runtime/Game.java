@@ -28,7 +28,7 @@ public final class Game {
     private final Map<String,ScoreHolder> holders=new HashMap<>();
     private final RankingBoard ranking=new RankingBoard();
     private final Set<Object> online=Collections.newSetFromMap(new WeakHashMap<>());
-    private final Arena arena;
+    final Arena arena;
     private final Archive archive;
     final Battle battle;
     final Rounds rounds;
@@ -36,6 +36,9 @@ public final class Game {
     private final ServerPlayer.RespawnConfig respawn;
     private final Timing timing=new Timing();
     private int elapsed;
+    private boolean waiting;
+    private int eventDepth;
+    boolean internalEvent() { return eventDepth>0; }
     private String building;
     private boolean initialized;
     private static final Identifier MAPS=Identifier.parse("bedwars:maps");
@@ -74,7 +77,10 @@ public final class Game {
     void at(String id,Vec3 pos) { execute(id,server.getFunctions().getGameLoopSender().withLevel(level).withPosition(pos)); }
     private void execute(String id,CommandSourceStack source) {
         var functions=server.getFunctions();
-        functions.execute(functions.get(Identifier.parse(id)).orElseThrow(()->new IllegalStateException("Missing event "+id)),source);
+        eventDepth++;
+        try {
+            functions.execute(functions.get(Identifier.parse(id)).orElseThrow(()->new IllegalStateException("Missing event "+id)),source);
+        } finally {eventDepth--;}
     }
     void event(String id,Entity e) { run(BW+id,e); }
     void event(String id) { event(id,null); }
@@ -118,8 +124,9 @@ public final class Game {
         arena.waiting();
         for(int i=0;i<list.size();i++) arena.prepare(list.getCompoundOrEmpty(i).getStringOr("id",""));
         run("bwr:waiting",null);
+        Lobby.setup(this);
         initialized=true;
-        LogUtils.getLogger().info("[BedWars] 2.0.0 ready, {} arenas, {} archived games, next id {}",list.size(),matches.size(),last+1);
+        LogUtils.getLogger().info("[BedWars] 2.1.0 ready, {} arenas, {} archived games, next id {}",list.size(),matches.size(),last+1);
     }
     private void join(ServerPlayer p,int state) {
         rounds.identity(p);
@@ -136,7 +143,7 @@ public final class Game {
             p.removeTag("bw.fhing");
             p.removeTag("bw.scrolling");
             event("message/join",p);
-            if(state>0 || p.entityTags().contains("GLOBAL.SPEC")) p.setGameMode(GameType.SPECTATOR);
+            if(state>0 || state==-1) p.setGameMode(GameType.SPECTATOR);
         }
         p.sendSystemMessage(Component.literal("§6起床战争 §f/bw start §7开始游戏，§f/bw spec §7切换旁观。"));
     }
@@ -147,13 +154,14 @@ public final class Game {
             p.sendSystemMessage(Component.literal("§a你将参加下一局。"));
         } else {
             p.addTag("GLOBAL.SPEC");
-            p.setGameMode(GameType.SPECTATOR);
-            p.sendSystemMessage(Component.literal("§b旁观模式已开启。再次使用 /bw spec 恢复参赛。"));
+            var team= p.level().getScoreboard().getObjective("bw.team");
+            if(team!=null) p.level().getScoreboard().resetSinglePlayerScore(p,team);
+            p.sendSystemMessage(Component.literal("§b下一局将旁观。再次右键或使用 /bw spec 恢复参赛。"));
         }
     }
     private void player(ServerPlayer p,int state) {
         if(online.add(p.connection)) join(p,state);
-        if(state==0 && p.entityTags().contains("GLOBAL.SPEC") && !p.isSpectator()) p.setGameMode(GameType.SPECTATOR);
+        if(state==0 && p.isSpectator()) p.setGameMode(GameType.ADVENTURE);
         if(elapsed%20==8) p.addEffect(new MobEffectInstance(MobEffects.SATURATION,20,25,false,false));
         if(elapsed%80==0 && !p.entityTags().contains("no_health"))
             p.addEffect(new MobEffectInstance(MobEffects.REGENERATION,40,1,false,false));
@@ -161,6 +169,7 @@ public final class Game {
             var spec=board.getOrCreatePlayerScore(p,board.getObjective("spec"));
             if(spec.get()!=0) { spectate(p);spec.set(0); }
             spec.unlock();
+            Lobby.tick(this,p);
             if(p.getY()<120 || p.distanceToSqr(-302,125,1710)>40*40) {
                 p.teleportTo(-302.5,125,1710.5);
             }
@@ -200,6 +209,7 @@ public final class Game {
             case 2 -> { run("bwr:prepare_teams",null);return; }
             default -> event("resets/resetover");
         }
+        arena.terrain.seal();
         LogUtils.getLogger().info("[BedWars] {} started, {} players, mode {}",building,score("#size","br.calc"),score("bw.mode","state"));
         building=null;
         timing.reset();
@@ -208,6 +218,8 @@ public final class Game {
         if(!initialized) bootstrap();
         elapsed++;
         int phase=score("bw.state","state");
+        if(phase!=0 && waiting) for(var p:level.players()) Lobby.leave(this,p);
+        waiting=phase==0;
         if(!level.players().isEmpty()) arena.warmup();
         else if(phase==0 && elapsed%200==0) arena.release();
         for(var p:level.players()) player(p,phase);
@@ -229,5 +241,11 @@ public final class Game {
         }
         if(score("bw.state","state")==1) timing.record(System.nanoTime()-start,level.players().size());
     }
-    public void close() { if(initialized) { arena.release();archive.close(); } }
+    public void close() {
+        if(initialized) {
+            if(waiting) for(var p:level.players()) Lobby.leave(this,p);
+            arena.release();
+            archive.close();
+        }
+    }
 }

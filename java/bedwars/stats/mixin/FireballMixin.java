@@ -1,6 +1,6 @@
 package bedwars.stats.mixin;
 
-
+import bedwars.runtime.Terrain;
 import java.util.List;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.ServerExplosion;
@@ -21,9 +21,11 @@ abstract class FireballMixin {
         if (source != null && ((source instanceof LargeFireball && source.entityTags().contains("bw.fb"))
                 || source.entityTags().contains("cmd.tnt.creeper"))) {
             result.setReturnValue(new java.util.ArrayList<>());
-        } else if (bedwars.stats.EndGuard.active(blast.level()) && bedwars.stats.ArenaRules.inArena(blast.level(),blast.center())) {
+        } else if (bedwars.stats.EndGuard.active(blast.level())) {
+            boolean inArena = bedwars.stats.ArenaRules.inArena(blast.level(),blast.center());
             var keep=new java.util.ArrayList<>(result.getReturnValue());
-            keep.removeIf(block -> bedwars.stats.ArenaRules.blocked(blast.level(),blast.center(),block));
+            keep.removeIf(block -> Terrain.original(blast.level(),block)
+                    || inArena && bedwars.stats.ArenaRules.blocked(blast.level(),blast.center(),block));
             result.setReturnValue(keep);
         }
     }

@@ -20,6 +20,13 @@ final class Arena {
     private static final int FLAGS = Block.UPDATE_CLIENTS | Block.UPDATE_SKIP_ALL_SIDEEFFECTS;
     private static final int MIN_X=-492, MAX_X=-116, MIN_Z=1521, MAX_Z=1899;
     private final ServerLevel level;
+    final Terrain terrain = new Terrain();
+
+    static boolean contains(BlockPos p) {
+        return p.getX()>=MIN_X && p.getX()<=MAX_X && p.getZ()>=MIN_Z && p.getZ()<=MAX_Z
+                && p.getY()>=-64 && p.getY()<=120;
+    }
+
     private final Map<String,Template> maps = new HashMap<>();
     private final List<ChunkPos> chunks = new ArrayList<>();
     private int requested, ready, section, index, cell;
@@ -135,6 +142,7 @@ final class Arena {
     void begin(String id) {
         prepare(id);
         current=maps.get(id);
+        terrain.begin();
         section=index=cell=biomeIndex=0;
         mapId=id;
     }

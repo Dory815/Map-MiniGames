@@ -59,6 +59,22 @@ class MigrationTest(unittest.TestCase):
         self.contents = fixture()
         self.match = self.contents["live"]["match"]
 
+    def test_practice_does_not_require_profiles(self):
+        self.match["ranked"] = 0
+        self.match.pop("zeroSum")
+        self.contents["db"]["players"].clear()
+        for player in self.match["players"]:
+            player.update(afterMilli=200000, after=200.0, deltaMilli=0)
+        self.save()
+        report = migrate(self.source)
+        self.assertEqual(report["练习局"], 1)
+        self.assertEqual(report["已结算"], 0)
+        self.assertEqual(report["已中止"], 1)
+        self.match["players"][0]["deltaMilli"] = 1
+        self.save()
+        with self.assertRaises(ValueError):
+            migrate(self.source)
+
     def save(self):
         root = {"DataVersion": 5023, "data": {"contents": self.contents}}
         blob = gzip.compress(b"\x0a\0\0" + encode(root)[1], mtime=0)

@@ -69,7 +69,8 @@ public final class Blasts {
                 if(medium) budget-=10;
                 if(soft) budget-=3;
                 if((small ? state.is(BlockTags.WOOL) && (soft||medium) : hard||medium||soft)
-                        && !targets.contains(cursor) && !ArenaRules.blocked(level,center,cursor))
+                        && !targets.contains(cursor) && !Terrain.original(level,cursor)
+                        && !ArenaRules.blocked(level,center,cursor))
                     targets.add(cursor.immutable());
             }
         }

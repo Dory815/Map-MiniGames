@@ -1,5 +1,6 @@
 package bedwars.stats.mixin;
 
+import bedwars.runtime.Terrain;
 import bedwars.stats.MatchRules;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerPlayer;
@@ -15,7 +16,12 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 abstract class EmptyHandMixin {
     @Inject(method="blockActionRestricted",at=@At("HEAD"),cancellable=true)
     private void bwr$enemyBed(Level level, BlockPos pos, GameType mode, CallbackInfoReturnable<Boolean> cir) {
-        if (mode==GameType.ADVENTURE && (Object)this instanceof ServerPlayer p && p.level()==level
-                && MatchRules.mayMine(p,pos)) cir.setReturnValue(false);
+        if (!((Object)this instanceof ServerPlayer p) || p.level()!=level) return;
+        // 原版开挖与最终拆除都检查这里，拒绝时由原版发送方块校正包。
+        if ((mode==GameType.ADVENTURE || mode==GameType.SURVIVAL) && Terrain.original(p.level(),pos)) {
+            cir.setReturnValue(true);
+        } else if (mode==GameType.ADVENTURE && MatchRules.mayMine(p,pos)) {
+            cir.setReturnValue(false);
+        }
     }
 }

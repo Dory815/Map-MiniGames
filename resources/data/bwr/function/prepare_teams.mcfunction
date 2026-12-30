@@ -17,6 +17,7 @@ team join bw.wait @a[tag=GLOBAL.SPEC,team=bw.orange]
 team join bw.wait @a[tag=GLOBAL.SPEC,team=bw.black]
 team join bw.wait @a[tag=GLOBAL.SPEC,team=bw.white]
 team join bw.wait @a[tag=GLOBAL.SPEC,team=bw.pink]
+tag @a[tag=GLOBAL.SPEC] remove bw.play
 gamemode spectator @a[tag=GLOBAL.SPEC,team=bw.wait]
 tag @a[team=bw.wait,tag=!GLOBAL.SPEC] add bw.play
 title @a[tag=bw.player] reset

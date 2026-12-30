@@ -53,6 +53,14 @@ public final class ItemCatalogTest {
                     assert xp ? product.levels() == 80 : product.gold() == 1 && product.iron() == 60;
                 }
                 switch (data.getIntOr("shop", 0)) {
+                    case -35 -> {
+                        assert item.is(Items.SHEEP_SPAWN_EGG);
+                        assert offer.rewards()[0].is(Items.SHEEP_SPAWN_EGG);
+                        assert "minecraft:sheep_spawn_egg".equals(item.get(DataComponents.ITEM_MODEL).toString());
+                        assert item.get(DataComponents.ITEM_MODEL).equals(offer.rewards()[0].get(DataComponents.ITEM_MODEL));
+                        assert offer.rewards()[0].has(DataComponents.ENTITY_DATA);
+                        assert xp ? product.levels()==160 : product.gold()==8;
+                    }
                     case -2 -> {
                         assert offer.rewards().length == 8;
                         assert BuiltInRegistries.ITEM.getKey(offer.rewards()[3].getItem()).getPath().equals("lime_wool") && offer.rewards()[3].getCount() == 16;

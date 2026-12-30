@@ -48,6 +48,7 @@ public final class ArenaRules {
         }
     }
     public static boolean guardDrop(ServerPlayer p,ItemStack stack){
+        if(bedwars.runtime.Lobby.token(stack)) return true;
         if(!stack.is(Items.DIAMOND) || !EndGuard.player(p) || !EndGuard.active(p.level())
             || !inArena(p.level(),p.position()))return false;
         // A normal jump over a base or bridge must still allow trading.

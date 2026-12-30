@@ -6,7 +6,7 @@ execute if score tmp.canplay board matches 0 run tellraw @s ["§c游戏仅管理
 execute if score tmp.canplay board matches 0 run playsound block.anvil.land player @s ~ ~ ~ 1 1 0
 execute if score tmp.canplay board matches 0 run return 0
 scoreboard players set wait.bw.player tick 0
-execute as @a[team=bw.wait,gamemode=adventure] run scoreboard players add wait.bw.player tick 1
+execute as @a[team=bw.wait,gamemode=adventure,tag=!GLOBAL.SPEC] run scoreboard players add wait.bw.player tick 1
 execute unless score bw.state state matches ..-1 unless score bw.state state matches 1.. if score wait.bw.player tick matches ..1 run title @a[team=bw.wait] subtitle ["\u00a7cWait for more players !"]
 execute unless score bw.state state matches ..-1 unless score bw.state state matches 1.. if score wait.bw.player tick matches ..1 run title @a[team=bw.wait] title ["\u00a7fBedwars"]
 execute unless score bw.state state matches ..-1 unless score bw.state state matches 1.. if score wait.bw.player tick matches 2.. run function minecraft:bedwars/before/start

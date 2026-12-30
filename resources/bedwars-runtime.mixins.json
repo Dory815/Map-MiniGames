@@ -5,6 +5,8 @@
   "mixins": [
     "CommandsMixin",
     "GeneratorText",
+    "TerrainChanges",
+    "LobbyUseMixin",
     "ServerLoop"
   ],
   "injectors": {

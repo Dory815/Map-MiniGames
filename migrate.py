@@ -93,7 +93,7 @@ def inspect(blob):
                                       for v in parts), "档案 UUID 格式错误")
         check(isinstance(profile, dict) and isinstance(profile["milli"], int), "缺少有效评分")
 
-    last_id = finished = zero_sum = entries = 0
+    last_id = finished = practice = zero_sum = entries = 0
     latest_scores = {}
     for match in history:
         mid = match["id"]
@@ -101,7 +101,9 @@ def inspect(blob):
         last_id = mid
         check(match["status"] in ("finished", "aborted"), "历史中存在未结束的对局")
         complete = match["status"] == "finished"
-        finished += complete
+        unranked = complete and not match.get("ranked", True)
+        finished += complete and not unranked
+        practice += unranked
         roster = match["players"]
         check(isinstance(roster, list), "参赛记录类型错误")
         entries += len(roster)
@@ -114,7 +116,10 @@ def inspect(blob):
             key = "_".join(map(str, uuid))
             check(key not in seen, "存在重复参赛记录")
             seen.add(key)
-            if complete:
+            if unranked:
+                check(not match.get("zeroSum") and player["beforeMilli"] == player["afterMilli"]
+                      and player["deltaMilli"] == 0, "练习局出现分数变化")
+            elif complete:
                 check(key in profiles, "已结算对局缺少对应档案")
                 latest_scores[key] = round(player["after"] * 1000)
             if match.get("zeroSum"):
@@ -129,7 +134,7 @@ def inspect(blob):
         check(live.get("status") in ("finished", "aborted"), "有未结算对局，请等结束后重新导出")
         check(history and history[-1] == live, "最后一局与历史末尾不一致，请重新导出")
     return {
-        "对局": len(history), "已结算": finished, "已中止": len(history) - finished,
+        "对局": len(history), "已结算": finished, "练习局": practice, "已中止": len(history) - finished - practice,
         "已验证零和": zero_sum, "参赛人次": entries, "档案": len(profiles),
         "未缓存名称": sum(not p.get("name") for p in profiles.values()),
         "当前分与末次历史原值不同（保留当前分）": sum(

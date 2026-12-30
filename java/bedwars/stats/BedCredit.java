@@ -11,7 +11,7 @@ public final class BedCredit {
     private BedCredit() {}
 
     static int pointsMilli(int defenders, int size) {
-        return Math.multiplyExact(500, Math.max(3 * defenders, size));
+        return Math.multiplyExact(750, Math.max(3 * defenders, size));
     }
 
     // The map invokes the break function at the same bed marker as the base trap.

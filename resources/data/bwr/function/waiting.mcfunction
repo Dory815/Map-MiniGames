@@ -3,6 +3,7 @@ setblock -302 126 1699 oak_wall_sign[facing=south]{is_waxed:1b,front_text:{messa
 execute if score bw.custom_team board matches 0 run data modify block -305 126 1718 front_text.messages[2] set value "§a启用 Enabled"
 execute if score bw.custom_team board matches 1 run data modify block -305 126 1718 front_text.messages[2] set value "§c禁用 Disabled"
 function bwr:sign/install
+function bwr:sign/ranked_render
 function bedwars/mapselector/show
 function bedwars/message/showmode
 bossbar set minigames:bedwars visible false

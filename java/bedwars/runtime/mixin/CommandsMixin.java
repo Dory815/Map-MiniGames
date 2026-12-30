@@ -1,6 +1,7 @@
 package bedwars.runtime.mixin;
 
 import bedwars.runtime.Game;
+import bedwars.runtime.Admin;
 import bedwars.runtime.Rounds;
 import com.mojang.brigadier.arguments.IntegerArgumentType;
 import net.minecraft.commands.Commands;
@@ -21,10 +22,11 @@ abstract class CommandsMixin {
             .then(Commands.literal("small").executes(c->bedwars.runtime.Blasts.blocks(c.getSource().getLevel(),c.getSource().getPosition(),true)))
             .then(Commands.literal("big").executes(c->bedwars.runtime.Blasts.blocks(c.getSource().getLevel(),c.getSource().getPosition(),false)))
             .then(Commands.literal("identity").executes(c->Rounds.of(c.getSource().getServer()).identity(c.getSource().getPlayerOrException())))
-            .then(Commands.literal("start").executes(c->Rounds.of(c.getSource().getServer()).start()))
+            .then(Commands.literal("start").executes(c->Admin.startEvent(c.getSource())))
             .then(Commands.literal("end").then(Commands.argument("winner",IntegerArgumentType.integer(-1,8))
-                .executes(c->Rounds.of(c.getSource().getServer()).finish(IntegerArgumentType.getInteger(c,"winner"))))));
+                .executes(c->Admin.finishEvent(c.getSource(),IntegerArgumentType.getInteger(c,"winner"))))));
         var root=Commands.literal("bw");
+        Admin.register(root);
         for(String option:new String[]{"start","spec","map","mode","teams"}) {
             root.then(Commands.literal(option).executes(ctx->{
                 var p=ctx.getSource().getPlayerOrException();

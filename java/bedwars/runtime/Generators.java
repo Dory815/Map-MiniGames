@@ -309,7 +309,8 @@ final class Generators {
             var section = chunk.getSection(index);
             if (section.hasOnlyAir()) continue;
             for (BlockPos p : area.positions()) {
-                if (section.getBlockState(p.getX() & 15, p.getY() & 15, p.getZ() & 15).is(BREAK))
+                if (section.getBlockState(p.getX() & 15, p.getY() & 15, p.getZ() & 15).is(BREAK)
+                        && !g.arena.terrain.contains(p))
                     g.level.setBlock(p, Blocks.AIR.defaultBlockState(), Block.UPDATE_ALL);
             }
         }

@@ -1,90 +1,195 @@
 package bedwars.stats;
-import java.util.*;
-import java.io.*;
+
+import java.io.File;
+import java.util.Arrays;
+import java.util.Map;
+import java.util.Random;
+import java.util.Scanner;
+import java.util.UUID;
+import net.minecraft.core.UUIDUtil;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.ListTag;
+
 public class BalanceTest {
-    static long brute(int[] points,int[] run,int[] last,int k,int i,int used,long[] sums,int[] pick,long target,int scale){
-        if(i==points.length){
-            if(used!=k)return Long.MAX_VALUE;
-            {
-                int[] count=new int[k];
-                for (int t:pick) count[t]++;
-                for (int c:count) if (c<i/k || c>(i+k-1)/k) return Long.MAX_VALUE;
+    private static long[] gaps(long[][] sums) {
+        long[] range=new long[4];
+        for (int d=0;d<4;d++) {
+            long min=Long.MAX_VALUE, max=0;
+            for (long[] team:sums) {
+                min=Math.min(min,team[d]);
+                max=Math.max(max,team[d]);
             }
-            long min=Long.MAX_VALUE,max=0;
-            for(long p:sums){min=Math.min(min,p);max=Math.max(max,p);}
-            if(target<0)return max-min;
-            int pairs=0;
-            for(int a=0;a<i;a++)for(int b=0;b<a;b++)if(last[a]>0&&last[a]==last[b]&&pick[a]==pick[b])pairs++;
-            return Math.abs(max-min-target)+Math.min(8,pairs)*1000L*scale;
+            range[d]=max-min;
+        }
+        return range;
+    }
+    private static long[][] vectors(int[] rating,int[] run,int[][] weights) {
+        long[][] result=new long[rating.length][4];
+        for (int i=0;i<rating.length;i++) {
+            result[i][0]=TeamBalance.power(rating[i],run[i]);
+            System.arraycopy(TeamBalance.split(rating[i],run[i],weights[i]),0,result[i],1,3);
+        }
+        return result;
+    }
+    private static int repeats(int[] last,int[] pick) {
+        int pairs=0;
+        for (int i=0;i<pick.length;i++) for (int j=0;j<i;j++)
+            if (last[i]>0 && last[i]==last[j] && pick[i]==pick[j]) pairs++;
+        return pairs;
+    }
+    // 独立穷举只在叶节点过滤不合规人数。比较两阶段的目标值，允许最优解并列。
+    private static long brute(long[][] values,int[] last,int i,int used,long[][] sums,int[] pick,long target) {
+        int k=sums.length;
+        if (i==values.length) {
+            if (used!=k) return Long.MAX_VALUE;
+            int[] count=new int[k];
+            for (int t:pick) count[t]++;
+            for (int c:count) if (c<i/k || c>(i+k-1)/k) return Long.MAX_VALUE;
+            long gap=Arrays.stream(gaps(sums)).sum();
+            return target<0 ? gap : Math.abs(gap-target)+Math.min(8,repeats(last,pick))*2000L*(i/k);
         }
         long best=Long.MAX_VALUE;
-        for(int j=0;j<Math.min(k,used+1);j++){
-            sums[j]+=TeamBalance.power(points[i],run[i]);
-            pick[i]=j;
-            best=Math.min(best,brute(points,run,last,k,i+1,Math.max(used,j+1),sums,pick,target,scale));
-            sums[j]-=TeamBalance.power(points[i],run[i]);
+        for (int t=0;t<Math.min(k,used+1);t++) {
+            for (int d=0;d<4;d++) sums[t][d]+=values[i][d];
+            pick[i]=t;
+            best=Math.min(best,brute(values,last,i+1,Math.max(used,t+1),sums,pick,target));
+            for (int d=0;d<4;d++) sums[t][d]-=values[i][d];
         }
         return best;
     }
-    static void verify(TeamBalance.Plan plan,int k) {
-        for (int[] picked : new int[][]{plan.team(),plan.baseline()}) {
-            int[] counts=new int[k];
-            for (int t:picked) counts[t-1]++;
-            for (int c:counts) assert c>=picked.length/k && c<=(picked.length+k-1)/k;
+    private static void verify(TeamBalance.Plan plan,int k,long[][] values,int[] last) {
+        int n=values.length, scale=n/k;
+        for (int[] pick:new int[][]{plan.team(),plan.baseline()}) {
+            int[] count=new int[k];
+            long[][] sums=new long[k][4];
+            for (int i=0;i<n;i++) {
+                int t=pick[i]-1;
+                count[t]++;
+                for (int d=0;d<4;d++) sums[t][d]+=values[i][d];
+            }
+            for (int c:count) assert c>=scale && c<=(n+k-1)/k;
+            long[] range=gaps(sums);
+            if (pick==plan.team()) {
+                for (int d=0;d<4;d++) assert Math.round(plan.gaps()[d]*1000*scale)==range[d];
+                assert Math.round(plan.actual()*2000*scale)==Arrays.stream(range).sum();
+                assert repeats(last,pick)==plan.repeats();
+            } else assert Math.round(plan.minimum()*2000*scale)==Arrays.stream(range).sum();
         }
+        assert plan.drawn()>=0 && plan.drawn()<=24;
     }
-    public static void main(String[] args)throws Exception{
+    private static CompoundTag match(Boolean ranked,int winner,int team,UUID... ids) {
+        var match=new CompoundTag();
+        if (ranked!=null) match.putBoolean("ranked",ranked);
+        match.putString("status","finished");
+        match.putInt("winner",winner);
+        var roster=new ListTag();
+        for (UUID id:ids) {
+            var player=new CompoundTag();
+            player.putIntArray("uuid",UUIDUtil.uuidToIntArray(id));
+            player.putInt("team",team);
+            roster.add(player);
+        }
+        match.put("players",roster);
+        return match;
+    }
+    private static void history() {
+        var a=new UUID(0,1); var b=new UUID(0,2);
+        var ids=Map.of(a,0,b,1);
+        var history=new ListTag();
+        for (int i=0;i<8;i++) history.add(match(null,1,2,b));
+        history.add(match(null,1,1,a));
+        history.add(match(false,2,1,a));
+        history.add(match(true,3,3,a));
+        history.add(match(false,0,4,a,b));
+        var aborted=match(true,2,2,b);
+        aborted.putString("status","aborted");
+        history.add(aborted);
+        int[] run=new int[2], last=new int[2];
+        TeamCommands.readHistory(history,ids,run,last);
+        assert Arrays.equals(run,new int[]{2,-6});
+        assert Arrays.equals(last,new int[]{3,0});
+        history.add(match(true,0,1,a,b));
+        Arrays.fill(run,0); Arrays.fill(last,0);
+        TeamCommands.readHistory(history,ids,run,last);
+        assert Arrays.equals(run,new int[]{0,0});
+        assert Arrays.equals(last,new int[]{1,1});
+    }
+    public static void main(String[] args) throws Exception {
+        history();
         Random rand=new Random(1220);
         assert TeamBalance.next(3,-1)==-1 && TeamBalance.next(-3,0)==0;
-        for(int i=1;i<=8;i++)System.out.print(TeamBalance.adjustment(i)/1000.0+" ");
-        System.out.println();
-        for(int t=0;t<250;t++){
+        assert Arrays.equals(TeamBalance.split(450000,0,new int[]{0,2,1}),new long[]{0,300000,150000});
+        assert Arrays.equals(TeamBalance.split(450000,2,new int[]{0,2,1}),new long[]{0,305600,152800});
+        assert Arrays.equals(TeamBalance.split(450000,-2,new int[]{0,2,1}),new long[]{0,294400,147200});
+        assert Arrays.equals(TeamBalance.split(200000,0,new int[3]),new long[]{66667,66667,66666});
+        assert Arrays.equals(TeamBalance.split(50000,-8,new int[]{0,0,1}),new long[]{0,0,1});
+        for (int i=0;i<10000;i++) {
+            int rating=rand.nextInt(Integer.MAX_VALUE), run=rand.nextInt(-10,11);
+            int[] weights=rand.ints(3,0,11).toArray();
+            long[] split=TeamBalance.split(rating,run,weights);
+            long total=TeamBalance.power(rating,run)-TeamBalance.HEAD;
+            assert Arrays.stream(split).sum()==total;
+            int sum=Arrays.stream(weights).sum();
+            if (sum>0) for (int d=0;d<3;d++) assert Math.abs(sum*split[d]-weights[d]*total)<sum;
+        }
+        for (int t=0;t<250;t++) {
             int n=2+rand.nextInt(8),k=1+rand.nextInt(Math.min(8,n)),s=n/k;
             int[] r=rand.ints(n,50000,720000).toArray(),p=rand.ints(n,0,5).toArray(),w=rand.ints(n,-10,11).toArray();
-            var out=TeamBalance.solve(r,w,p,k,rand);
-            long min=brute(r,w,p,k,0,0,new long[k],new int[n],-1,s);
-            verify(out,k);assert Math.round(out.minimum()*s*1000)==min;
-            long target=min+s*Math.round(out.drawn()*1000);
-            long cost=brute(r,w,p,k,0,0,new long[k],new int[n],target,s);
-            assert Math.abs(Math.round(out.actual()*s*1000)-target)+1000L*s*Math.min(8,out.repeats())==cost;
+            int[][] weights=new int[n][3];
+            if (t%4!=0) for (int i=0;i<n;i++) weights[i]=rand.ints(3,0,4).toArray();
+            long[][] v=vectors(r,w,weights);
+            var out=TeamBalance.solve(r,w,p,weights,k,rand);
+            verify(out,k,v,p);
+            assert out.exact() && out.sampledAll();
+            long min=brute(v,p,0,0,new long[k][4],new int[n],-1);
+            assert Math.round(out.minimum()*s*2000)==min;
+            long target=min+2*s*Math.round(out.drawn()*1000);
+            long cost=brute(v,p,0,0,new long[k][4],new int[n],target);
+            assert Math.abs(Math.round(out.actual()*s*2000)-target)+2000L*s*Math.min(8,out.repeats())==cost;
         }
-        for(int k=2;k<=8;k++)for(int n=1;n<=12;n++){
-            int[] pts=new int[n];Arrays.fill(pts,30000);pts[0]=2000000;
-            verify(TeamBalance.solve(pts,new int[n],new int[n],k,rand),k);
+        for (int k=2;k<=8;k++) for (int n=1;n<=12;n++) {
+            int[] pts=new int[n]; Arrays.fill(pts,30000); pts[0]=2000000;
+            var out=TeamBalance.solve(pts,new int[n],new int[n],k,rand);
+            verify(out,Math.min(k,n),vectors(pts,new int[n],new int[n][3]),new int[n]);
         }
-        System.out.println("250 exhaustive comparisons and 84 extreme cases passed");
-        int rounds=0,unproven=0,atLimit=0,diff=0,maxDiff=0;
-        long slow=0;
-        if(args.length>0)try(Scanner sc=new Scanner(new File(args[0]))){
-            while(sc.hasNextInt()){
+        // 总分完全相同的队伍，仍要拆分集中在同一模块的玩家。
+        for (int k:new int[]{2,4,8}) for (int n:new int[]{3*k,4*k,6*k}) {
+            int[] rating=new int[n]; Arrays.fill(rating,450000);
+            int[][] weights=new int[n][3];
+            for (int i=0;i<n;i++) weights[i][(i/k)%3]=1;
+            var plan=TeamBalance.solve(rating,new int[n],new int[n],weights,k,rand);
+            assert plan.actual()==0 && plan.minimum()==0;
+        }
+        // 人数不能整除时，八支队各放一名资源、一名战斗，另四名拆家各入一队。
+        int[] points=new int[20]; Arrays.fill(points,450000);
+        int[][] roles=new int[20][3];
+        for (int i=0;i<20;i++) roles[i][i/8]=1;
+        var uneven=TeamBalance.solve(points,new int[20],new int[20],roles,8,rand);
+        assert Arrays.equals(uneven.gaps(),new double[]{265,0,0,225});
+        System.out.println("Ranked history, 10000 splits, 250 exhaustive comparisons and 84 extreme cases passed");
+        if (args.length>0) try (Scanner sc=new Scanner(new File(args[0]))) {
+            while (sc.hasNextInt()) {
                 int id=sc.nextInt(),k=sc.nextInt(),n=sc.nextInt();
                 int[] r=new int[n],w=new int[n],p=new int[n];
-                for(int i=0;i<n;i++){r[i]=sc.nextInt();w[i]=sc.nextInt();p[i]=sc.nextInt();}
-                long begin=System.nanoTime();
-                var out=TeamBalance.solve(r,w,p,k,rand);
-                long time=System.nanoTime()-begin;
-                slow=Math.max(slow,time);
-                int[] count=new int[Math.min(k,n)];
-                for(int c:out.team())count[c-1]++;
-                Arrays.sort(count);assert count[0]>=1;
-                verify(out,k);int delta=count[count.length-1]-count[0];
-                if(delta>1)diff++;
-                maxDiff=Math.max(delta,maxDiff);
-                if(!out.exact())unproven++;
-                if(!out.sampledAll())atLimit++;
-                rounds++;
-                if(!out.exact()||!out.sampledAll()||id==202||id==196||id==199)System.out.printf("#%d n=%d k=%d sizes=%s raw=%.3f selected=%.3f exact=%s all=%s %.2fms%n",id,n,k,Arrays.toString(count),out.minimum(),out.actual(),out.exact(),out.sampledAll(),time/1e6);
+                for (int i=0;i<n;i++) { r[i]=sc.nextInt(); w[i]=sc.nextInt(); p[i]=sc.nextInt(); }
+                var result=TeamBalance.solve(r,w,p,k,rand);
+                verify(result,Math.min(n,k),vectors(r,w,new int[n][3]),p);
+                System.out.printf("#%d n=%d k=%d baseline=%.3f chosen=%.3f%n",id,n,k,result.minimum(),result.actual());
             }
         }
-        System.out.printf("Replay %d / exact misses %d / secondary bounded %d / size diff>1 %d / max diff %d / slowest %.3f ms%n",rounds,unproven,atLimit,diff,maxDiff,slow/1e6);
-        for(int n:new int[]{20,24,32,48,64}){
-            int[] r=rand.ints(n,50000,720000).toArray();
-            for(int k:new int[]{2,4,8}){
+        for (int n:new int[]{20,24,32,48,64}) for (int k:new int[]{2,4,8}) {
+            long[] times=new long[10];
+            for (int round=0;round<times.length;round++) {
+                int[] r=rand.ints(n,50000,720000).toArray(),w=rand.ints(n,-6,7).toArray(),p=rand.ints(n,0,9).toArray();
+                int[][] weights=new int[n][3];
+                for (int i=0;i<n;i++) weights[i]=rand.ints(3,0,4).toArray();
                 long start=System.nanoTime();
-                var o=TeamBalance.solve(r,new int[n],new int[n],k,rand);
-                verify(o,k);assert Arrays.stream(o.team()).distinct().count()==k;
-                System.out.printf("%d/%d exact=%s best=%.1f gap=%.1f %.1f ms%n",n,k,o.exact(),o.minimum(),o.actual(),(System.nanoTime()-start)/1e6);
+                var plan=TeamBalance.solve(r,w,p,weights,k,rand);
+                times[round]=System.nanoTime()-start;
+                verify(plan,k,vectors(r,w,weights),p);
             }
+            Arrays.sort(times);
+            System.out.printf("%d players/%d teams median %.2f ms max %.2f ms%n",n,k,times[5]/1e6,times[9]/1e6);
         }
     }
 }

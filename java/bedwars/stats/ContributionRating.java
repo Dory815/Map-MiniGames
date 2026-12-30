@@ -104,7 +104,7 @@ public final class ContributionRating {
         ListTag history = storage.get(HISTORY).getListOrEmpty("matches");
         for (int i = 0; i < history.size(); i++) {
             CompoundTag match = history.getCompoundOrEmpty(i);
-            if (!"finished".equals(match.getStringOr("status", ""))) continue;
+            if (!"finished".equals(match.getStringOr("status", "")) || !match.getBooleanOr("ranked",true)) continue;
             ListTag roster = match.getListOrEmpty("players");
             String fingerprint = useTeamSize ? LegacyBeds.fingerprint(roster) : "";
             for (int slot = 0; slot < roster.size(); slot++) {
@@ -147,7 +147,7 @@ public final class ContributionRating {
     public static int settle(CommandStorage storage) {
         CompoundTag live = storage.get(MatchStats.LIVE).copy();
         CompoundTag match = live.getCompoundOrEmpty("match");
-        if (!"settling".equals(match.getStringOr("status", ""))) return 0;
+        if (!"settling".equals(match.getStringOr("status", "")) || !match.getBooleanOr("ranked",true)) return 0;
         if (match.getBooleanOr("contributionSettled", false)) return 1;
         migrate(storage);
         CompoundTag db = storage.get(DB).copy();

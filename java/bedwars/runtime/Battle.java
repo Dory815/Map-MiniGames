@@ -303,7 +303,7 @@ final class Battle {
         if(mode==6) g.event("special/zombie_wave");
         if(mode==7) g.event("special/lives_bar");
         events();
-        for(var pos:protectedBlocks) if(level.getBlockState(pos).is(BUILD))
+        for(var pos:protectedBlocks) if(level.getBlockState(pos).is(BUILD) && !Terrain.original(level,pos))
             g.at(BW+"protect/remove",Vec3.atBottomCenterOf(pos));
     }
 }
