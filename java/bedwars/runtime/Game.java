@@ -19,6 +19,8 @@ import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.scores.*;
 
 public final class Game {
+    public static final String VERSION = net.fabricmc.loader.api.FabricLoader.getInstance()
+            .getModContainer("bedwars_server").orElseThrow().getMetadata().getVersion().getFriendlyString();
     static final String[] COLORS={"red","blue","yellow","green","orange","black","white","pink"};
     static final String[] LABEL={"§c红","§9蓝","§e黄","§a绿","§6橙","§0黑","§f白","§d粉"};
     static final String BW="minecraft:bedwars/";
@@ -104,6 +106,9 @@ public final class Game {
         var matches=server.getCommandStorage().get(Identifier.parse("bwr:history")).getListOrEmpty("matches");
         for(int i=0;i<matches.size();i++) last=Math.max(last,matches.getCompoundOrEmpty(i).getIntOr("id",i+1));
         var live=server.getCommandStorage().get(bedwars.stats.MatchStats.LIVE);
+        // Both the rules and the Java runtime ship in this server mod.
+        live.putString("packVersion", VERSION);
+        server.getCommandStorage().set(bedwars.stats.MatchStats.LIVE,live);
         var interrupted=live.getCompoundOrEmpty("match");
         int pending=interrupted.getIntOr("id",0);
         if(pending>0 && "playing".equals(interrupted.getStringOr("status","")) &&
@@ -126,7 +131,7 @@ public final class Game {
         run("bwr:waiting",null);
         Lobby.setup(this);
         initialized=true;
-        LogUtils.getLogger().info("[BedWars] 2.1.0 ready, {} arenas, {} archived games, next id {}",list.size(),matches.size(),last+1);
+        LogUtils.getLogger().info("[BedWars] {} ready, {} arenas, {} archived games, next id {}",VERSION,list.size(),matches.size(),last+1);
     }
     private void join(ServerPlayer p,int state) {
         rounds.identity(p);

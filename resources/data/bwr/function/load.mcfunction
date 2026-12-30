@@ -36,5 +36,4 @@ execute unless data storage bwr:history matches run data modify storage bwr:hist
 execute if score #active br.calc matches 1 unless data storage bwr:live match{schema:2} run function bwr:round/upgrade_abort
 bwrating migrate
 execute as @a run function bwr:identity
-data modify storage bwr:live packVersion set value "2.0.0"
 function minecraft:bedwars/maps/config
