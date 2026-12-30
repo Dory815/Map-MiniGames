@@ -74,7 +74,7 @@ public final class TeamBalance {
         final int n,k,scale;
         final RandomGenerator rng;
         final long[] weight,sums;
-        final int[] old,choice,best,counts;
+        final int[] old,choice,best,counts,sizes;
         final int[][] order;
         long total, target, bestGap=Long.MAX_VALUE, cost;
         int repeats,nodes,ties;
@@ -82,7 +82,7 @@ public final class TeamBalance {
         Search(int n,int k,RandomGenerator rng) {
             this.n=n; this.k=k; this.rng=rng; scale=n/k;
             old=new int[n]; weight=new long[n]; sums=new long[k];
-            choice=new int[n]; best=new int[n]; counts=new int[9*k]; order=new int[n][k];
+            choice=new int[n]; best=new int[n]; counts=new int[9*k]; sizes=new int[k]; order=new int[n][k];
         }
         long penalty(int pairs) { return 1000L * scale * Math.min(pairs,8); }
         // Canonical team openings eliminate color permutations. Visit the
@@ -105,11 +105,15 @@ public final class TeamBalance {
                 bestGap=gap; repeats=pairs;
                 return;
             }
-            // At least one player per active team. There is no size-difference cap.
+            // Every team needs scale players. Only n % k players can occupy
+            // an extra seat. Apply this in both the optimum and sampling passes.
+            int extras = 0;
+            for (int size : sizes) if (size > scale) extras++;
             int first=(n-i==k-used)?used:0, last=Math.min(used+1,k);
             int[] list=order[i];
             int m=0;
             for(int t=first;t<last;t++){
+                if (sizes[t] > scale || (sizes[t] == scale && extras == n%k)) continue;
                 int j=m++;
                 while(j>0 && sums[list[j-1]]>sums[t]) {list[j]=list[j-1];j--;}
                 list[j]=t;
@@ -122,9 +126,9 @@ public final class TeamBalance {
                 long w=sums[t]+weight[i];
                 // For final maximum M and spread D: total >= k*M - (k-1)*D.
                 if(maxGap!=Long.MAX_VALUE && k*w>total+(k-1)*maxGap) continue;
-                choice[i]=t; sums[t]=w; counts[slot]++;
+                choice[i]=t; sums[t]=w; counts[slot]++; sizes[t]++;
                 search(i+1,Math.max(used,t+1),repeat);
-                counts[slot]--; sums[t]-=weight[i];
+                sizes[t]--; counts[slot]--; sums[t]-=weight[i];
             }
         }
     }

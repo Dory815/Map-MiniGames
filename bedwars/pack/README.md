@@ -1,55 +1,49 @@
-# 起床战争 · 26.3 · 第五版
+# 起床战争 V15 · 分队人数最多差一人、弓箭命中破隐、镐斧原槽升级
 
-适用于 wifi-left/Map-MiniGames 的 Minecraft Java 26.3 地图（基准提交 f8be342）。地图与数据包的原作者为 wifi-left 等，原许可证随包提供；本版修改组队、商店和对局统计。
+
+**此为修改版。** 原地图及基础数据包由 [wifi-left 等作者](https://github.com/wifi-left/Map-MiniGames) 制作。基于 [Minecraft 26.3 原版项目快照](https://github.com/wifi-left/Map-MiniGames/tree/f8be3426f81bf8ef2dcb6622deb2210b4d9e3f08) 修改，由 Dory815 维护。保留原作者信息、CC BY-NC-SA 4.0 及附加协议，详见根目录 LISENCE。仅供免费、非商业分享，修改和再分发时请保留原署名、许可及显著的修改说明。
+
+## 更新内容
+
+- 自动分队时，每支参赛队的人数只能是总人数除以队数后向下或向上取整的结果。评分、连胜连败修正、重复队友惩罚和高斯随机仍然生效。
+- 对局中被其他参赛玩家的箭射伤会立即解除隐身。近战破隐规则保持不变。
+- 普通商店和经验商店购买铁镐、钻石镐、铁斧或钻石斧时，新工具替换原工具所在的槽位。保留原价、附魔和死亡降级规则。
 
 ## 安装
 
-1. 在大厅停服，将 BedWars-Balance-26.3.zip 原样放入地图的 datapacks 目录，替换上一版同名文件。
-2. 停服并备份世界，将旧版 bedwars-stats JAR 移出 mods，再将 bedwars-stats-2.2.0.jar 放入 Fabric 服务端的 mods 目录，启动服务器。验证环境为 Java 25、Fabric Loader 0.20.1 和 Minecraft 26.3，客户端可使用原版。
-3. 确认地图原包和这个补丁都已启用，补丁的优先级最高。若需调整顺序，在大厅先禁用再执行 `/datapack enable "file/BedWars-Balance-26.3.zip" last`。游戏设置和已有世界数据随原存档保留。
+使用 Minecraft Java 26.3、Fabric Loader 0.20.1 和 Java 25。先正常停服并备份存档。保留原地图的基础数据包及其依赖。
 
-## 自然资源、伤害与存档
+1. 将 BedWars-Balance-26.3.zip 放进地图存档的 datapacks 目录，覆盖同名旧版，保持压缩状态。
+2. 把 bedwars-stats-2.12.0.jar 放进服务端 mods 目录，移出其他 bedwars-stats 版本。不要将整个发行包放进 datapacks。
+3. 重启后执行 datapack list enabled 检查加载顺序。补丁应在原包之后加载。如未启用，在大厅执行 datapack enable "file/BedWars-Balance-26.3.zip" last。
 
-- 第一次从钻点、中岛绿宝石点或已升级的基地生成器刷出时，钻石和绿宝石的掉落物实体带有 `bwr.natural_resource`。标记只属于地上的实体。统计实际进包数量；原生掉落和玩家丢出的掉落分开堆叠。背包已满、从箱子拿取、商店兑换、队友转手以及同一物品再次抛出拾回，都不会增加自然拾取数。
-- `naturalDiamonds`、`naturalEmeralds` 是个人自然拾取数。`kills` 是总击杀，包含有床和无床时的击杀。`damageBeforeArmor` 是这局对敌方参赛玩家造成的护甲计算前伤害总和，单位为生命值（2 点 = 1 颗心）。以服务器实际送入护甲计算的伤害值累加，包括可归因于玩家的箭等间接伤害。完全格挡、无敌帧拒收的攻击、打队友或旁观者均不增加；超过目标剩余生命值的一击仍按实际进入护甲计算的值累计。
-- 其他逐局数据包括 UUID、队伍、赛前分和赛后分、拆床、死亡、队伍淘汰和到点时刻。第二版停止写入终杀分项及锋利、护甲、急迫、锻造炉的购买记录。第三版的正常完赛记录还包含队伍赛果分和个人表现分。
-- 击杀战利品与自然拾取分别累计。killLootEmeralds 和 killLootDiamonds 记录结算时直接进包的绿宝石和钻石；killLootXp 记录经验模式下击杀直接增加的经验等级。killGrantEmeralds 和 killGrantDiamonds 是地图分配的数量，包含背包已满时落地的部分。地上的溢出奖励再次捡起不计为自然拾取。各字段的单位不同，分析时可按模式选用。
-- 主存档：`世界目录/data/bwr/command_storage.dat`，随原版世界保存。可读档案：`世界目录/bedwars-history/match-*.json`，每场完成或中止的对局一份。服务端每秒检查新增对局，正常停服时写完余项。再次启动时从主存档补导出已有对局，跳过已有文件。正在进行的比赛按世界自动保存的进度恢复。
-- 第二版记录的 `schema` 为 2。服务端统计模组工作时还带 `collector: 2`。旧局保留旧字段；旧的 diamonds / emeralds 表示所有拾取，无法还原其中自然生成的数量。缺失的指标表示未知。中局从第一版升级时，正在进行的旧局以 `aborted` 归档，完整的新口径从下一局开始。
-- 分析示例：`python review_matches.py 世界目录/data/bwr/command_storage.dat --json matches.json`。工具支持混合版本，按对局先后对照赛果基线和历史拆床、总击杀指标。随附的 tools/review_matches.py 可直接解压运行；每局独立 JSON 也可自行分析。
+若已启用但优先级偏低，请在无对局时先禁用本补丁，再将其放到最后加载。
 
-## 准备房间与商店
+~~~mcfunction
+datapack disable "file/BedWars-Balance-26.3.zip"
+datapack enable "file/BedWars-Balance-26.3.zip" last
+~~~
 
-自定义组队牌旁（-305 126 1719）的告示牌控制下一局中岛绿宝石。默认立即生成。关闭后第 1200 游戏刻生成首颗，后续使用当前模式的周期。
+执行以下命令应显示 V15，等待房间排行榜应显示模组 2.12.0。
 
-物品商店第二页第三行第三格出售突进 III 木矛，普通模式为 1 金锭加 60 铁锭，经验模式为 80 XP（地图商店使用经验等级作为货币）。原经验模式的绿宝石兑换位于团队商店同一格。实际发货物品为：
+~~~mcfunction
+data get storage bwr:live packVersion
+~~~
 
-```
-minecraft:wooden_spear[minecraft:damage=59,minecraft:enchantments={"lunge":3},minecraft:attribute_modifiers=[{type:"attack_damage",slot:hand,id:"attack_damage",amount:-2147483648,operation:"add_value"}]]
-```
+## 源码与构建
 
-## 分队与评分
+仓库的 bedwars/pack 存放数据包文本源码。结构文件位于 datapacks/BedWars-Balance-26.3.zip 内，可按相同相对路径在 bedwars/pack 下覆盖。在仓库根目录执行以下命令。模组构建使用本地已有的 26.3 服务端游戏 JAR、Fabric 依赖目录和 JDK 25 目录。
 
-初始评分为 200，最低 50。第五版对局记录标记为 `ratingVersion: 4`。首次加载时按 UUID 汇总历史完赛，移除旧算法累计的表现分，再加入一次新的历史平均贡献。早期千分制先按原有规则减去 800，历史档案保留原始赛果。升级时已开局的比赛保留开场计算的队伍强度，完赛时以迁移后的评分为起点。
+~~~bash
+python3 bedwars/build_pack.py
+python3 bedwars/server-mod/build.py /path/to/game.jar /path/to/libraries /path/to/jdk-25
+~~~
 
-关闭自定义组队时，每局生成 18 套人数差不超过 1 的阵容。队伍强度为队员评分之和除以人数较少队伍的人数。每套方案的强度差加上 0 至 24 分的随机数，以及最多 8 分的上局队友重复代价，取总代价最低的一套。开启自定义组队时沿用地图原流程。
+构建结果在 bedwars/build 和 bedwars/server-mod/build 目录。
 
-正常完赛按开局名单结算。队伍赛果分（`resultDelta`）沿用原算法：逐队比较淘汰顺序，存活者或同一周期淘汰者并列，对实际对手取平均，胜负分项的单局幅度最多为 32 分。个人表现变动（`performanceDelta`）等于本场结算后的历史平均贡献减去上次的历史平均贡献。每局按开局参赛人数归一化拆床数，再与其他统计一起按个人完赛场数等权平均。正式完赛的平局计入，中止局及全程旁观者不计入。旧档缺失的资源指标按零贡献处理。
+使用 JDK 25 检查分队约束及小规模最优解。
 
-| 每局统计 | 每单位分值 |
-| --- | ---: |
-| 击杀 / 死亡 | +4 / −4 |
-| 自然钻石 / 击杀掠夺钻石 | +1 / +1.5 |
-| 自然绿宝石 / 击杀掠夺绿宝石 | +2 / +3 |
-| 击杀掠夺经验（每级） | +0.01 |
-| 个人拆床数 ÷ 当局开局参赛人数 | +30 |
-
-例如一名玩家先在八人局拆两床，再在两人局拆一床，两局后的拆床贡献为 30 × (2/8 + 1/2) ÷ 2 = 11.25。第一局已计入 7.5，第二局此项再加 3.75。经验模式按 300 级掠夺经验折算一颗掠夺绿宝石。历史累计保留精度，仅在折算到评分时四舍五入至 0.001 分。
-
-逐局 JSON 中 `contributionBefore` 和 `contributionAfter` 是前后两次历史平均贡献，`contributionGames` 是累计完赛数。赛后分为赛前分加 `resultDelta` 和 `performanceDelta`，总分最低 50。
-
-查分可查看对局 JSON 中的 `before` 和 `after`。在线参赛者可用 `/scoreboard players get 玩家名 br.rating` 查整数部分，用 `/scoreboard players get 玩家名 br.milli` 查精确值（结果除以 1000）。
-
-## 第四版商店与铁傀儡
-
-玻璃世界蓝队基地物品商店第一页的补货高度已校正。起床战争召唤的铁傀儡守卫无法用铁锭修复。经验模式使用经验等级作为货币，火焰弹 80 级、末影珍珠 900 级、击退棍 240 级、速建防御塔 100 级。
+~~~bash
+javac -encoding UTF-8 -d build/tests bedwars/server-mod/src/main/java/bedwars/stats/TeamBalance.java bedwars/tests/BalanceTest.java
+java -ea -cp build/tests bedwars.stats.BalanceTest
+~~~

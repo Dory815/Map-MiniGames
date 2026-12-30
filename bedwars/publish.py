@@ -1,11 +1,12 @@
-"""Publish the archived BedWars builds using Git and an authenticated GitHub CLI."""
+"""Publish the current BedWars build using Git and an authenticated GitHub CLI."""
 import hashlib
 import io
 import json
+import re
 import subprocess
 import tempfile
 from pathlib import Path
-from zipfile import ZipFile, ZIP_STORED
+from zipfile import ZipFile, ZipInfo, ZIP_STORED
 
 REPO = "Dory815/Map-MiniGames"
 PACK = "BedWars-Balance-26.3.zip"
@@ -37,11 +38,12 @@ def publish(version, commit, description):
     with tempfile.TemporaryDirectory() as td:
         package = Path(td) / f"BedWars-{tag}-26.3.zip"
         with ZipFile(package, "w", ZIP_STORED) as z:
+            files.update({"LISENCE": read("LISENCE"), "README.md": read("bedwars/README.md"),
+                          "SHA256SUMS": sums})
             for name, data in files.items():
-                z.writestr(name, data)
-            z.writestr("LISENCE", read("LISENCE"))
-            z.writestr("README.md", read("bedwars/README.md"))
-            z.writestr("SHA256SUMS", sums)
+                info = ZipInfo(name)
+                info.create_system = 3
+                z.writestr(info, data)
         link = f"https://github.com/{REPO}/tree/{tag}"
         notes = (f"**{description}**\n\n适用 Minecraft Java 26.3、Fabric 服务端和 Java 25。"
                  f"下载 {package.name}，解压后按 README.md 安装数据包和模组。"
@@ -50,22 +52,19 @@ def publish(version, commit, description):
                  f"遵循 CC BY-NC-SA 4.0 及[附加协议](https://github.com/{REPO}/blob/{tag}/LISENCE)。")
         subprocess.run(["gh", "release", "create", tag, str(package), "-R", REPO,
                         "--title", f"起床战争 {tag} · Minecraft 26.3", "--target", commit,
-                        "--notes", notes, "--latest" if version == 14 else "--latest=false"], check=True)
+                        "--notes", notes, "--latest"], check=True)
 
 def main():
-    history = run("git", "log", "--first-parent", "--format=%H %s", "-n", "30").decode()
-    versions = {}
-    for line in history.splitlines():
-        commit, message = line.split(" ", 1)
-        if message.startswith("BedWars V") and " · " in message:
-            tag, description = message.split(" · ", 1)
-            versions[int(tag[9:])] = (commit, description)
-    if set(versions) != set(range(2, 15)):
-        raise RuntimeError("Check out master with full version history first")
+    commit = run("git", "rev-parse", "HEAD").decode().strip()
+    subject = run("git", "log", "-1", "--format=%s").decode("utf-8").strip()
+    match = re.fullmatch(r"BedWars V([1-9][0-9]*) · (.+)", subject)
+    if not match:
+        print("No BedWars release in this commit.")
+        return
+    version, description = match.groups()
     existing = json.loads(run("gh", "release", "list", "-R", REPO, "--limit", "100", "--json", "tagName"))
-    for v in sorted(versions):
-        if not any(r["tagName"] == f"V{v}" for r in existing):
-            publish(v, *versions[v])
+    if not any(r["tagName"] == f"V{version}" for r in existing):
+        publish(int(version), commit, description)
 
 if __name__ == "__main__":
     main()
