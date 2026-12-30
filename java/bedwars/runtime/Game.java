@@ -7,6 +7,7 @@ import java.util.*;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.numbers.BlankFormat;
 import net.minecraft.network.protocol.game.*;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.MinecraftServer;
@@ -17,6 +18,7 @@ import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.storage.LevelData;
 import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.scores.*;
+import net.minecraft.world.scores.criteria.ObjectiveCriteria;
 
 public final class Game {
     public static final String VERSION = net.fabricmc.loader.api.FabricLoader.getInstance()
@@ -102,6 +104,15 @@ public final class Game {
         for(int i=0;i<8;i++) team("bw."+COLORS[i],LABEL[i]);
         team("bw.wait","§b等待");
         run("bwr:bootstrap",null);
+        // These two display slots used to live in the original world's scoreboard.dat.
+        var health=board.getObjective("health");
+        if(health==null) health=board.addObjective("health",ObjectiveCriteria.HEALTH,
+                Component.literal("§c❤"),ObjectiveCriteria.RenderType.HEARTS,false,null);
+        board.setDisplayObjective(DisplaySlot.BELOW_NAME,health);
+        board.setDisplayObjective(DisplaySlot.LIST,health);
+        // The Bed Wars sidebar scores order its rows. Only the row text is visible.
+        var info=Objects.requireNonNull(board.getObjective("bw.info"));
+        if(!(info.numberFormat() instanceof BlankFormat)) info.setNumberFormat(BlankFormat.INSTANCE);
         int last=score("#round","br.calc");
         var matches=server.getCommandStorage().get(Identifier.parse("bwr:history")).getListOrEmpty("matches");
         for(int i=0;i<matches.size();i++) last=Math.max(last,matches.getCompoundOrEmpty(i).getIntOr("id",i+1));
@@ -183,7 +194,16 @@ public final class Game {
             int choice=score(p,"bw.team");
             if(choice>0 && choice<=8) p.sendSystemMessage(Component.literal("§b§l您选择的队伍："+LABEL[choice-1]+"队"),true);
         }
-        if(state>=1 && state<=5 && !respawn.equals(p.getRespawnConfig())) p.setRespawnPosition(respawn,false);
+        if(state>=1 && state<=5) {
+            if(!respawn.equals(p.getRespawnConfig())) p.setRespawnPosition(respawn,false);
+            // map_main used @s[y=-70,dy=-100]. Match the vanilla box intersection,
+            // then use the same kill path before this tick's death / loot processing.
+            var box=p.getBoundingBox();
+            if(box.minY < -69 && box.maxY > -170 && p.isAlive()) {
+                if(p.isSpectator()) p.teleportTo(p.getX(),-64,p.getZ());
+                else if(p.gameMode()==GameType.ADVENTURE) p.kill(level);
+            }
+        }
     }
     private int participants() {
         int n=0;
