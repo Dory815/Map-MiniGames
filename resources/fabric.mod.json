@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "bedwars_server",
-  "version": "2.1.1",
+  "version": "2.1.2",
   "name": "Bed Wars Server",
   "environment": "server",
   "license": "LicenseRef-Map-MiniGames",

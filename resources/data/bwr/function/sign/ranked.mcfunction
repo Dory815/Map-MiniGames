@@ -1,5 +1,5 @@
 execute unless entity @s[type=player,team=bw.wait] run return 0
-execute unless function minecraft:admin/setting/canset run return run tellraw @s "§c仅在等待房间参赛时可切换计分。"
+execute unless function minecraft:admin/setting/canset run return 0
 scoreboard players add #unranked br.calc 1
 execute if score #unranked br.calc matches 2.. run scoreboard players set #unranked br.calc 0
 function bwr:sign/ranked_render

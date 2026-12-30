@@ -1,6 +1,7 @@
 package bedwars.runtime;
 
 import bedwars.stats.MatchStats;
+import bedwars.stats.RankingBoard;
 import com.mojang.brigadier.arguments.DoubleArgumentType;
 import com.mojang.brigadier.arguments.StringArgumentType;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
@@ -21,8 +22,13 @@ public final class Admin {
     public static void register(LiteralArgumentBuilder<CommandSourceStack> root) {
         root.then(Commands.literal("stop").requires(Commands.hasPermission(Commands.LEVEL_ADMINS))
             .executes(c->stop(c.getSource())));
-        root.then(Commands.literal("score").requires(Commands.hasPermission(Commands.LEVEL_OWNERS))
-            .then(Commands.literal("set")
+        root.then(Commands.literal("score")
+            .executes(c -> {
+                var player=c.getSource().getPlayerOrException();
+                player.sendSystemMessage(RankingBoard.personalScore(player));
+                return 1;
+            })
+            .then(Commands.literal("set").requires(Commands.hasPermission(Commands.LEVEL_OWNERS))
                 .then(Commands.argument("player",StringArgumentType.word())
                     .suggests((ctx,b)->SharedSuggestionProvider.suggest(ctx.getSource().getOnlinePlayerNames(),b))
                     .then(Commands.argument("points",DoubleArgumentType.doubleArg(50,1_000_000))

@@ -37,7 +37,7 @@ public final class Game {
     final Battle battle;
     final Rounds rounds;
     private int stage;
-    private final ServerPlayer.RespawnConfig respawn;
+    private final ServerPlayer.RespawnConfig lobbyRespawn, matchRespawn;
     private final Timing timing=new Timing();
     private int elapsed;
     private boolean waiting;
@@ -53,7 +53,8 @@ public final class Game {
         board=server.getScoreboard();
         arena=new Arena(level);
         archive=new Archive(server);
-        respawn=new ServerPlayer.RespawnConfig(LevelData.RespawnData.of(level.dimension(),new BlockPos(-302,154,1710),0,0),true);
+        lobbyRespawn=new ServerPlayer.RespawnConfig(LevelData.RespawnData.of(level.dimension(),new BlockPos(-302,125,1710),0,0),true);
+        matchRespawn=new ServerPlayer.RespawnConfig(LevelData.RespawnData.of(level.dimension(),new BlockPos(-302,154,1710),0,0),true);
         battle=new Battle(this);
         rounds=new Rounds(this);
     }
@@ -177,6 +178,15 @@ public final class Game {
     }
     private void player(ServerPlayer p,int state) {
         if(online.add(p.connection)) join(p,state);
+        boolean playing=state>=1 && state<=5;
+        var spawn=playing ? matchRespawn : lobbyRespawn;
+        if(!spawn.equals(p.getRespawnConfig())) p.setRespawnPosition(spawn,false);
+        if(!playing) {
+            // A lobby death must not award loot or count as the first death of the next round.
+            if(score(p,"die")>0) clear(p,"die");
+            if(score(p,"bw.kill")>0) clear(p,"bw.kill");
+            if(!p.isAlive()) return;
+        }
         if(state==0 && p.isSpectator()) p.setGameMode(GameType.ADVENTURE);
         if(elapsed%20==8) p.addEffect(new MobEffectInstance(MobEffects.SATURATION,20,25,false,false));
         if(elapsed%80==0 && !p.entityTags().contains("no_health"))
@@ -186,7 +196,7 @@ public final class Game {
             if(spec.get()!=0) { spectate(p);spec.set(0); }
             spec.unlock();
             Lobby.tick(this,p);
-            if(p.getY()<120 || p.distanceToSqr(-302,125,1710)>40*40) {
+            if(p.getY()<120 || p.getY()>=150 || p.distanceToSqr(-302,125,1710)>40*40) {
                 p.teleportTo(-302.5,125,1710.5);
             }
         }
@@ -194,8 +204,7 @@ public final class Game {
             int choice=score(p,"bw.team");
             if(choice>0 && choice<=8) p.sendSystemMessage(Component.literal("§b§l您选择的队伍："+LABEL[choice-1]+"队"),true);
         }
-        if(state>=1 && state<=5) {
-            if(!respawn.equals(p.getRespawnConfig())) p.setRespawnPosition(respawn,false);
+        if(playing) {
             // map_main used @s[y=-70,dy=-100]. Match the vanilla box intersection,
             // then use the same kill path before this tick's death / loot processing.
             var box=p.getBoundingBox();

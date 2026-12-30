@@ -32,3 +32,27 @@ class LobbySignTest(unittest.TestCase):
         self.assertNotIn("packVersion set value", load.read_text("utf8"))
         board = ROOT / "java/bedwars/stats/RankingBoard.java"
         self.assertNotRegex(board.read_text("utf8"), r'MOD_VERSION\s*=\s*"')
+
+    def test_spectators_get_a_join_hint_before_settings_change(self):
+        data = ROOT / "resources/data"
+        signs = data / "bwr/function/sign"
+        vanilla = data / "minecraft/function"
+        lobby = vanilla / "bedwars"
+        def body(path):
+            return path.read_text("utf8").splitlines()
+        guard = "execute if entity @s[tag=GLOBAL.SPEC] run return run function bwr:sign/join_tip"
+        gate = "execute unless function minecraft:admin/setting/canset run return 0"
+        self.assertEqual(body(vanilla / "admin/setting/canset.mcfunction")[0], guard)
+        tip = body(signs / "join_tip.mcfunction")
+        self.assertIn("请先加入对局", tip[0])
+        self.assertIn("/bw spec", tip[0])
+        self.assertEqual(tip[-1], "return 0")
+        controls = ["custom_team", "last", "next", "mode/lastmode", "mode/nextmode", "teamcount/last", "teamcount/next"]
+        for name in controls:
+            self.assertEqual(body(lobby / f"mapselector/{name}.mcfunction")[1], gate)
+        for name in ("ranked", "toggle"):
+            self.assertEqual(body(signs / f"{name}.mcfunction")[1], gate)
+        for path in (lobby / "before/team").glob("*.mcfunction"):
+            self.assertEqual(body(path)[1], guard)
+        self.assertEqual(body(lobby / "before/trystart.mcfunction")[1], gate.replace("setting/canset", "play/canplay"))
+        self.assertEqual(body(vanilla / "admin/play/canplay.mcfunction"), ["return run function minecraft:admin/setting/canset"])

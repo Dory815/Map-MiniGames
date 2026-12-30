@@ -6,6 +6,9 @@ import java.util.random.RandomGenerator;
 /** Pure matchmaker. All arithmetic inside the search uses thousandths of a point. */
 public final class TeamBalance {
     private TeamBalance() {}
+    // Keep the on-disk order stable: resources, combat, beds, defense.
+    public static final int ROLES = 4;
+    private static final int DIMENSIONS = 1 + ROLES;
     public static final int HEAD = 80_000, SIGMA = 8_000, MAX_SHIFT = 96_000;
     public record Plan(int[] team, int[] baseline, double minimum, double drawn, double actual,
                        int repeats, boolean exact, boolean sampledAll, double[] gaps) {}
@@ -24,23 +27,27 @@ public final class TeamBalance {
     }
 
     // 先修正玩家总分，再按实际投入分配。80 分人数补偿只参与总战力比较。
-    // 最大余数法保留每个千分位。未投入时三项均分，不消耗未分配的铁粒。
+    // 最大余数法保留每个千分位。未投入时四项均分，不消耗未分配的铁粒。
     public static long[] split(int rating, int run, int[] weights) {
-        if (weights.length != 3 || weights[0]<0 || weights[1]<0 || weights[2]<0)
-            throw new IllegalArgumentException("Expected nonnegative resource, combat and bed weights");
-        long slots = (long)weights[0] + weights[1] + weights[2];
-        if (slots == 0) { weights = new int[]{1,1,1}; slots=3; }
+        if (weights.length != ROLES) throw new IllegalArgumentException("Expected four role weights");
+        long slots=0;
+        for (int weight:weights) {
+            if (weight<0) throw new IllegalArgumentException("Negative role weight");
+            slots+=weight;
+        }
+        boolean uniform=slots==0;
+        if (uniform) slots=ROLES;
         long points=power(rating,run)-HEAD, left=points;
-        long[] parts=new long[3], remainder=new long[3];
-        for (int d=0;d<3;d++) {
-            long product=points*weights[d];
+        long[] parts=new long[ROLES], remainder=new long[ROLES];
+        for (int d=0;d<ROLES;d++) {
+            long product=points*(uniform?1:weights[d]);
             parts[d]=product/slots;
             remainder[d]=product%slots;
             left-=parts[d];
         }
         while (left-- > 0) {
-            int d=remainder[1]>remainder[0]?1:0;
-            if (remainder[2]>remainder[d]) d=2;
+            int d=0;
+            for (int j=1;j<ROLES;j++) if (remainder[j]>remainder[d]) d=j;
             parts[d]++;
             remainder[d]=-1;
         }
@@ -48,7 +55,7 @@ public final class TeamBalance {
     }
 
     public static Plan solve(int[] rating, int[] streak, int[] previous, int teams, RandomGenerator rng) {
-        return solve(rating,streak,previous,new int[rating.length][3],teams,rng);
+        return solve(rating,streak,previous,new int[rating.length][ROLES],teams,rng);
     }
     public static Plan solve(int[] rating, int[] streak, int[] previous, int[][] weights, int teams,
                              RandomGenerator rng) {
@@ -59,7 +66,7 @@ public final class TeamBalance {
         Search s=new Search(n,k,rng);
         for (int i=0;i<n;i++) {
             s.value[i][0]=power(rating[i],streak[i]);
-            System.arraycopy(split(rating[i],streak[i],weights[i]),0,s.value[i],1,3);
+            System.arraycopy(split(rating[i],streak[i],weights[i]),0,s.value[i],1,ROLES);
             s.old[i]=previous[i]>=1 && previous[i]<=8 ? previous[i] : 0;
         }
 
@@ -81,8 +88,8 @@ public final class TeamBalance {
         for (int i=0;i<k;i++) colors[i]=i+1;
         shuffle(colors,rng);
         s.load(s.best);
-        double[] gaps=new double[4];
-        for (int d=0;d<4;d++) gaps[d]=s.range(d)/(1000.0*s.scale);
+        double[] gaps=new double[DIMENSIONS];
+        for (int d=0;d<DIMENSIONS;d++) gaps[d]=s.range(d)/(1000.0*s.scale);
         int[] team=new int[n];
         for (int i=0;i<n;i++) {
             team[i]=colors[s.best[i]];
@@ -109,7 +116,7 @@ public final class TeamBalance {
         boolean second;
         Search(int n,int k,RandomGenerator rng) {
             this.n=n; this.k=k; this.rng=rng; scale=n/k;
-            old=new int[n]; value=new long[n][4]; sums=new long[k][4];
+            old=new int[n]; value=new long[n][DIMENSIONS]; sums=new long[k][DIMENSIONS];
             choice=new int[n]; best=new int[n]; counts=new int[9*k]; sizes=new int[k];
         }
         long range(int d) {
@@ -120,9 +127,13 @@ public final class TeamBalance {
             }
             return high-low;
         }
-        // 总战力和三个模块各自取最大队与最小队之差。存双倍值，避免半千分位舍入；
-        // 当人数、分配比例均相同时，忽略千分位舍入后四项极差之和为原总分差的两倍。
-        long gap() { return range(0)+range(1)+range(2)+range(3); }
+        // 总战力和四个模块各自取最大队与最小队之差。存双倍值，避免半千分位舍入；
+        // 当人数、分配比例均相同时，忽略千分位舍入后五项极差之和为原总分差的两倍。
+        long gap() {
+            long sum=0;
+            for(int d=0;d<DIMENSIONS;d++) sum+=range(d);
+            return sum;
+        }
         long cost(long gap,int repeats) {
             return second ? Math.abs(gap-target)+2000L*scale*Math.min(repeats,8) : gap;
         }
@@ -138,12 +149,12 @@ public final class TeamBalance {
             choice[i]=t;
             sizes[t]++;
             if (old[i]!=0) pairs+=counts[9*t+old[i]]++;
-            for (int d=0;d<4;d++) sums[t][d]+=value[i][d];
+            for (int d=0;d<DIMENSIONS;d++) sums[t][d]+=value[i][d];
         }
         void remove(int i,int t) {
             sizes[t]--;
             if (old[i]!=0) pairs-=--counts[9*t+old[i]];
-            for (int d=0;d<4;d++) sums[t][d]-=value[i][d];
+            for (int d=0;d<DIMENSIONS;d++) sums[t][d]-=value[i][d];
         }
         void load(int[] assignment) {
             Arrays.fill(sizes,0);

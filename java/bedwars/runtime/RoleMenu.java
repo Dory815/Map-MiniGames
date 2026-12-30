@@ -20,13 +20,13 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.item.component.BundleContents;
 import net.minecraft.world.item.component.ItemLore;
 
-/** 独立的 9×3 末影箱界面。唯一可持久化的状态是三项投入数量。 */
+/** 独立的 9×3 末影箱界面。唯一可持久化的状态是四项投入数量。 */
 public final class RoleMenu extends ChestMenu {
-    private static final int TOTAL=10, POOL=4;
-    private static final int[] BAGS={11,13,15};
-    private static final String[] NAMES={"资源","战斗","拆家"};
-    private static final DyeColor[] COLORS={DyeColor.LIME,DyeColor.RED,DyeColor.PURPLE};
-    private static final ChatFormatting[] TEXT={ChatFormatting.GREEN,ChatFormatting.RED,ChatFormatting.LIGHT_PURPLE};
+    private static final int TOTAL=Lobby.TOTAL, POOL=4;
+    private static final int[] BAGS={10,12,14,16};
+    private static final String[] NAMES={"资源","战斗","拆家","守家"};
+    private static final DyeColor[] COLORS={DyeColor.LIME,DyeColor.RED,DyeColor.PURPLE,DyeColor.LIGHT_BLUE};
+    private static final ChatFormatting[] TEXT={ChatFormatting.GREEN,ChatFormatting.RED,ChatFormatting.LIGHT_PURPLE,ChatFormatting.AQUA};
     private static final Component HELP=Component.literal("左键整叠，右键 1 粒").withStyle(ChatFormatting.YELLOW);
 
     private final ServerPlayer owner;
@@ -46,12 +46,15 @@ public final class RoleMenu extends ChestMenu {
     private RoleMenu(int id, Inventory inventory, ServerPlayer player) {
         super(MenuType.GENERIC_9x3,id,inventory,new SimpleContainer(27),3);
         owner=player;
-        weights=Lobby.weights(player).clone();
-        if (Arrays.stream(weights).anyMatch(v -> v<0 || v>TOTAL) || allocated()>TOTAL) Arrays.fill(weights,0);
+        weights=Lobby.weights(player);
         render();
     }
 
-    private int allocated() { return weights[0]+weights[1]+weights[2]; }
+    private int allocated() {
+        int total=0;
+        for (int weight:weights) total+=weight;
+        return total;
+    }
 
     private void render() {
         int used=allocated(), free=TOTAL-used-held;
@@ -72,7 +75,7 @@ public final class RoleMenu extends ChestMenu {
             getContainer().setItem(BAGS[i],bag);
         }
         var note=new ItemStack(Items.PAPER);
-        note.set(DataComponents.ITEM_NAME,Component.literal("资源 "+weights[0]+"  战斗 "+weights[1]+"  拆家 "+weights[2]));
+        note.set(DataComponents.ITEM_NAME,Component.literal("资源 "+weights[0]+"  战斗 "+weights[1]+"  拆家 "+weights[2]+"  守家 "+weights[3]));
         note.set(DataComponents.LORE,new ItemLore(List.of(Component.literal("按袋内铁粒的比例分配评分"),
                 Component.literal("未分配的铁粒不参与计算，全部取出则均分"))));
         getContainer().setItem(22,note);
@@ -80,7 +83,7 @@ public final class RoleMenu extends ChestMenu {
     }
 
     @Override public void clicked(int slot,int button,ContainerInput input,Player player) {
-        // 只处理四个虚拟槽的普通点击。忽略背包、数字键、拖动、丢弃和所有快捷转移。
+        // 只处理铁粒池与四个收纳袋的普通点击。忽略背包、数字键、拖动、丢弃和所有快捷转移。
         if (player!=owner || owner.containerMenu!=this) return;
         transfer(slot,button,input);
     }
@@ -96,7 +99,7 @@ public final class RoleMenu extends ChestMenu {
         held-=change;
         if (role>=0) {
             weights[role]+=change;
-            Lobby.save(owner,weights.clone());
+            Lobby.save(owner,weights);
         }
         render();
     }

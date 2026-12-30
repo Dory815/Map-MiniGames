@@ -58,6 +58,7 @@ public final class TeamCommands {
         out.putDouble("resourceGap",plan.gaps()[1]);
         out.putDouble("combatGap",plan.gaps()[2]);
         out.putDouble("bedGap",plan.gaps()[3]);
+        out.putDouble("defenseGap",plan.gaps()[4]);
         out.putInt("repeatPairs",plan.repeats());
         out.putBoolean("exact",plan.exact());
         out.putBoolean("sampledAll",plan.sampledAll());
@@ -75,6 +76,7 @@ public final class TeamCommands {
             row.putLong("resourceMilli",split[0]);
             row.putLong("combatMilli",split[1]);
             row.putLong("bedMilli",split[2]);
+            row.putLong("defenseMilli",split[3]);
             row.putInt("team",plan.team()[i]);
             row.putInt("minimumTeam",plan.baseline()[i]);
             roster.add(row);

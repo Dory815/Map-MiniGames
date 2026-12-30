@@ -1,5 +1,7 @@
 package bedwars.runtime;
 
+import bedwars.stats.TeamBalance;
+import java.util.Arrays;
 import java.util.Map;
 import java.util.WeakHashMap;
 import net.minecraft.core.BlockPos;
@@ -25,15 +27,29 @@ public final class Lobby {
 
     static void setup(Game g) {g.run("bwr:sign/role_chest",null);}
 
+    static final int TOTAL=10;
+
+    private static boolean valid(int[] a) {
+        int free=TOTAL;
+        for (int count:a) {
+            if (count<0 || count>free) return false;
+            free-=count;
+        }
+        return true;
+    }
+
+    // Read legacy preferences without rewriting historical rounds or redistributing iron.
+    static int[] readWeights(int[] a) {
+        if(a==null || (a.length!=3 && a.length!=TeamBalance.ROLES) || !valid(a))
+            return new int[TeamBalance.ROLES];
+        return Arrays.copyOf(a,TeamBalance.ROLES);
+    }
     public static int[] weights(ServerPlayer p) {
         var table=p.level().getServer().getCommandStorage().get(PREFS);
-        int[] a=table.getIntArray(p.getStringUUID()).orElse(null);
-        if(a==null || a.length!=3 || a[0]<0 || a[1]<0 || a[2]<0 || (long)a[0]+a[1]+a[2]>10)
-            return new int[3];
-        return a.clone();
+        return readWeights(table.getIntArray(p.getStringUUID()).orElse(null));
     }
     public static void save(ServerPlayer p,int[] a) {
-        if(a.length!=3 || a[0]<0 || a[1]<0 || a[2]<0 || (long)a[0]+a[1]+a[2]>10)
+        if(a.length!=TeamBalance.ROLES || !valid(a))
             throw new IllegalArgumentException("Invalid role weights");
         var storage=p.level().getServer().getCommandStorage();
         var table=storage.get(PREFS);

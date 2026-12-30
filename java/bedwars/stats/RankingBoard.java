@@ -97,6 +97,25 @@ public final class RankingBoard {
         int[] a = UUIDUtil.uuidToIntArray(id);
         return a[0]+"_"+a[1]+"_"+a[2]+"_"+a[3];
     }
+    /** Private, read-only view. Uses the same settled profile and GPA curve as the lobby. */
+    public static Component personalScore(ServerPlayer player) {
+        var profiles=player.level().getServer().getCommandStorage().get(DB).getCompoundOrEmpty("players");
+        String id=key(player.getUUID());
+        var profile=profiles.getCompoundOrEmpty(id);
+        int milli=profiles.contains(id) ? profile.getIntOr("milli",(profiles.getIntOr(id,1000)-800)*1000)
+                : ContributionRating.median(profiles);
+        Integer delta=profile.contains("lastDelta") ? profile.getIntOr("lastDelta",0) : null;
+        int gpa=LobbyGpa.hundredths(milli);
+        var color=delta==null || delta==0 ? ChatFormatting.GRAY : delta>0 ? GREEN : ChatFormatting.RED;
+        return Component.literal("起床战争  ").withStyle(GOLD)
+                .append(Component.literal("当前分数 ").withStyle(WHITE))
+                .append(Component.literal(points(milli)).withStyle(AQUA))
+                .append(Component.literal("  上局增减 ").withStyle(WHITE))
+                .append(Component.literal(delta==null ? "—" : signed(delta)).withStyle(color))
+                .append(Component.literal("  GPA ").withStyle(WHITE))
+                .append(Component.literal(LobbyGpa.format(gpa)).withStyle(AQUA));
+    }
+
     private static UUID decode(String key) {
         String[] parts = key.split("_");
         if (parts.length != 4) return null;
