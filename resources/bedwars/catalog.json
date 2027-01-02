@@ -205,7 +205,7 @@
         "minecraft:bow[minecraft:enchantments={\"minecraft:power\":1s},minecraft:item_name=\"好弓 §8- §a20 §6金锭\",minecraft:lore=[\"§7附魔 力量 I 的弓\",\"\",\"§7价格：\",\"§6 - §a20 §6金锭\",\"\",\"§7鼠标左键以购买1次\"],minecraft:tooltip_display={hidden_components:[\"minecraft:attribute_modifiers\",\"minecraft:can_place_on\",\"minecraft:can_break\"]},minecraft:custom_data={shop:-37,bwshopitem:1}] 1",
         "minecraft:bow[minecraft:enchantments={\"minecraft:power\":2s,\"minecraft:punch\":1s},minecraft:item_name=\"优质弓 §8- §a6 §2绿宝石\",minecraft:lore=[\"§7附魔 力量 II 与 冲击 I 的弓\",\"\",\"§7价格：\",\"§6 - §a6 §2绿宝石\",\"\",\"§7鼠标左键以购买1次\"],minecraft:tooltip_display={hidden_components:[\"minecraft:attribute_modifiers\",\"minecraft:can_place_on\",\"minecraft:can_break\"]},minecraft:custom_data={shop:-31,bwshopitem:1}] 1",
         "minecraft:arrow[minecraft:item_name=\"箭 ×4 §8- §a1 §6金锭\",minecraft:lore=[\"§7弓的弹药\",\"\",\"§7价格：\",\"§6 - §a1 §6金锭\",\"\",\"§7鼠标左键以购买1次\"],minecraft:tooltip_display={hidden_components:[\"minecraft:attribute_modifiers\",\"minecraft:enchantments\",\"minecraft:can_place_on\",\"minecraft:can_break\"]},minecraft:custom_data={shop:-24,bwshopitem:1}] 4",
-        "minecraft:tipped_arrow[minecraft:item_name=\"中毒箭 ×4 §8- §a2 §6金锭\",minecraft:potion_contents={custom_effects:[{id:\"minecraft:poison\",amplifier:0,duration:200}]},minecraft:lore=[\"§7附着后使用，命中让敌人中毒\",\"\",\"§7价格：\",\"§6 - §a2 §6金锭\",\"\",\"§7鼠标左键以购买1次\"],minecraft:tooltip_display={hidden_components:[\"minecraft:attribute_modifiers\",\"minecraft:enchantments\",\"minecraft:can_place_on\",\"minecraft:can_break\"]},minecraft:custom_data={shop:-49,bwshopitem:1}] 4",
+        "minecraft:gray_stained_glass_pane[minecraft:item_name=\"\",minecraft:custom_data={shop:1}] 1",
         "minecraft:wooden_spear[minecraft:damage=59,minecraft:enchantments={\"minecraft:lunge\":3},minecraft:item_name=\"突进 III 木矛\",minecraft:lore=[\"§7价格：1 金锭 + 60 铁锭\",\"§7突进 III · 左键购买\"],minecraft:custom_data={bwshopitem:1,shop:\"bwr_spear\"}]",
         "minecraft:wooden_pickaxe[minecraft:attribute_modifiers=[],minecraft:item_name=\"木镐 §8- §a10 §f铁锭\",minecraft:lore=[\"§7永久采集工具\",\"\",\"§7价格：\",\"§6 - §a10 §f铁锭\",\"\",\"§7鼠标左键以购买1次\"],minecraft:tooltip_display={hidden_components:[\"minecraft:attribute_modifiers\",\"minecraft:enchantments\",\"minecraft:can_place_on\",\"minecraft:can_break\"]},minecraft:custom_data={shop:-15,bwshopitem:1}] 1",
         "minecraft:wooden_axe[minecraft:attribute_modifiers=[],minecraft:item_name=\"木斧 §8- §a10 §f铁锭\",minecraft:lore=[\"§7永久砍伐工具\",\"\",\"§7价格：\",\"§6 - §a10 §f铁锭\",\"\",\"§7鼠标左键以购买1次\"],minecraft:tooltip_display={hidden_components:[\"minecraft:attribute_modifiers\",\"minecraft:enchantments\",\"minecraft:can_place_on\",\"minecraft:can_break\"]},minecraft:custom_data={shop:-16,bwshopitem:1}] 1",
@@ -234,7 +234,7 @@
         "-37",
         "-31",
         "-24",
-        "-49",
+        "",
         "bwr_spear",
         "-15",
         "-16",
@@ -262,15 +262,15 @@
         "minecraft:sheep_spawn_egg[minecraft:item_model=\"minecraft:sheep_spawn_egg\",minecraft:item_name=\"TNT羊 §8- §a8 §6金锭\",minecraft:lore=[\"§7放置后自动爆炸，破坏附近方块\",\"§7无击退且带冷却\",\"\",\"§7价格：\",\"§6 - §a8 §6金锭\",\"\",\"§7鼠标左键以购买1次\"],minecraft:tooltip_display={hidden_components:[\"minecraft:attribute_modifiers\",\"minecraft:enchantments\",\"minecraft:can_place_on\",\"minecraft:can_break\"]},minecraft:custom_data={shop:-35,bwshopitem:1}] 1",
         "minecraft:wind_charge[minecraft:item_name=\"风弹 §8- §a40 §f铁锭\",minecraft:lore=[\"§7投掷后产生风爆，击飞敌人与自身\",\"\",\"§7价格：\",\"§6 - §a40 §f铁锭\",\"\",\"§7鼠标左键以购买1次\"],minecraft:tooltip_display={hidden_components:[\"minecraft:attribute_modifiers\",\"minecraft:enchantments\",\"minecraft:can_place_on\",\"minecraft:can_break\"]},minecraft:custom_data={shop:-40,bwshopitem:1}] 1",
         "minecraft:ender_pearl[minecraft:item_name=\"末影珍珠 §8- §a4 §2绿宝石\",minecraft:lore=[\"§7投掷后传送到落点，会受摔落伤害\",\"\",\"§7价格：\",\"§6 - §a4 §2绿宝石\",\"\",\"§7鼠标左键以购买1次\"],minecraft:tooltip_display={hidden_components:[\"minecraft:attribute_modifiers\",\"minecraft:enchantments\",\"minecraft:can_place_on\",\"minecraft:can_break\"]},minecraft:custom_data={shop:-34,bwshopitem:1}] 1",
-        "minecraft:blaze_powder[minecraft:item_model=\"fire_charge\",minecraft:item_name=\"火焰弹 §8- §a40 §f铁锭\",minecraft:lore=[\"§7右键发射一发火球，半径 3 格内仅破坏羊毛，防爆玻璃可阻挡爆炸\",\"\",\"§7价格：\",\"§6 - §a40 §f铁锭\",\"\",\"§7鼠标左键以购买1次\"],minecraft:tooltip_display={hidden_components:[\"minecraft:attribute_modifiers\",\"minecraft:enchantments\",\"minecraft:can_place_on\",\"minecraft:can_break\"]},minecraft:custom_data={shop:-44,bwshopitem:1}] 1",
-        "minecraft:sponge[minecraft:item_name=\"海绵 §8- §a40 §f铁锭\",minecraft:lore=[\"§7可吸收附近的水\",\"\",\"§7价格：\",\"§6 - §a40 §f铁锭\",\"\",\"§7鼠标左键以购买1次\"],minecraft:tooltip_display={hidden_components:[\"minecraft:attribute_modifiers\",\"minecraft:enchantments\",\"minecraft:can_place_on\",\"minecraft:can_break\"]},minecraft:custom_data={shop:-42,bwshopitem:1}] 1",
+        "minecraft:blaze_powder[minecraft:item_model=\"fire_charge\",minecraft:item_name=\"火焰弹 §8- §a40 §f铁锭\",minecraft:lore=[\"§7右键发射一发火球，可炸开羊毛及小范围切制砂岩，防爆玻璃可阻挡爆炸\",\"\",\"§7价格：\",\"§6 - §a40 §f铁锭\",\"\",\"§7鼠标左键以购买1次\"],minecraft:tooltip_display={hidden_components:[\"minecraft:attribute_modifiers\",\"minecraft:enchantments\",\"minecraft:can_place_on\",\"minecraft:can_break\"]},minecraft:custom_data={shop:-44,bwshopitem:1}] 1",
+        "minecraft:gray_stained_glass_pane[minecraft:item_name=\"\",minecraft:custom_data={shop:1}] 1",
         "minecraft:shield[minecraft:item_name=\"盾 §8- §a2 §2绿宝石\",minecraft:lore=[\"§7举起时可格挡正面伤害\",\"\",\"§7价格：\",\"§6 - §a2 §2绿宝石\",\"\",\"§7鼠标左键以购买1次\"],minecraft:tooltip_display={hidden_components:[\"minecraft:attribute_modifiers\",\"minecraft:enchantments\",\"minecraft:can_place_on\",\"minecraft:can_break\"]},minecraft:custom_data={shop:-43,bwshopitem:1}] 1",
         "minecraft:mace[minecraft:item_name=\"重锤 §8- §a4 §b钻石 §7+ §a6 §2绿宝石\",minecraft:lore=[\"§7高伤害武器，下落攻击造成额外伤害与击退\",\"\",\"§7价格：\",\"§6 - §a4 §b钻石\",\"§6 - §a6 §2绿宝石\",\"\",\"§7鼠标左键以购买1次\"],minecraft:tooltip_display={hidden_components:[\"minecraft:attribute_modifiers\",\"minecraft:enchantments\",\"minecraft:can_place_on\",\"minecraft:can_break\"]},minecraft:custom_data={shop:-41,bwshopitem:1}] 1",
         "minecraft:stick[minecraft:item_name=\"击退棍 §8- §a8 §6金锭\",minecraft:lore=[\"§7攻击可大幅击退敌人（击退 II）\",\"§c死亡后掉落\",\"\",\"§7价格：\",\"§6 - §a8 §6金锭\",\"\",\"§7鼠标左键以购买1次\"],minecraft:tooltip_display={hidden_components:[\"minecraft:attribute_modifiers\",\"minecraft:enchantments\",\"minecraft:can_place_on\",\"minecraft:can_break\"]},minecraft:custom_data={shop:-22,bwshopitem:1}] 1",
-        "minecraft:gray_stained_glass_pane[minecraft:item_name=\"\",minecraft:custom_data={shop:1}] 1",
+        "minecraft:fishing_rod[minecraft:item_name=\"钓竿 §8- §a6 §6金锭\",minecraft:lore=[\"§7原版钓竿，剩余耐久 1\",\"\",\"§7价格：\",\"§6 - §a6 §6金锭\",\"\",\"§7鼠标左键以购买1次\"],minecraft:custom_data={shop:-60,bwshopitem:1}] 1",
         "minecraft:recovery_compass[minecraft:max_stack_size=1,minecraft:item_name=[{text:\"追踪指南针\",color:\"aqua\",italic:false},{text:\" - 右键选择追踪对象\",color:\"gray\",italic:false}],minecraft:lore=[\"§7右键选择要追踪的队伍\",\"§7选中后变成对应队伍的追踪指南针\",\"§7拿在手上时，行动栏显示最近的一名该队玩家的距离\",\"\",\"§7价格：\",\"§6 - §a2 §2绿宝石\",\"\",\"§7鼠标左键以购买1次\"],minecraft:tooltip_display={hidden_components:[\"minecraft:attribute_modifiers\",\"minecraft:enchantments\",\"minecraft:can_place_on\",\"minecraft:can_break\"]},minecraft:custom_data={shop:-59,bwshopitem:1}] 1",
         "minecraft:gray_stained_glass_pane[minecraft:item_name=\"\",minecraft:custom_data={shop:1}] 1",
-        "minecraft:feather[minecraft:item_name=\"漂浮羽毛 §8- §a6 §6金锭\",minecraft:lore=[\"§7长按右键 1 秒：获得 1 秒漂浮 15 级，并附带 5 秒缓降\",\"§7冷却：§f15 秒\",\"\",\"§7价格：\",\"§6 - §a6 §6金锭\",\"\",\"§7鼠标左键以购买1次\"],minecraft:tooltip_display={hidden_components:[\"minecraft:attribute_modifiers\",\"minecraft:enchantments\",\"minecraft:can_place_on\",\"minecraft:can_break\"]},minecraft:custom_data={shop:-58,bwshopitem:1}] 1",
+        "minecraft:feather[minecraft:item_name=\"漂浮羽毛 §8- §a6 §6金锭\",minecraft:lore=[\"§7长按右键 1 秒：获得 1 秒漂浮 21 级，缓降至落地\",\"§7冷却：§f15 秒\",\"\",\"§7价格：\",\"§6 - §a6 §6金锭\",\"\",\"§7鼠标左键以购买1次\"],minecraft:tooltip_display={hidden_components:[\"minecraft:attribute_modifiers\",\"minecraft:enchantments\",\"minecraft:can_place_on\",\"minecraft:can_break\"]},minecraft:custom_data={shop:-58,bwshopitem:1}] 1",
         "minecraft:zombie_spawn_egg[minecraft:item_model=\"chest\",minecraft:item_name=\"速建防御塔 §8- §a48 §f铁锭\",minecraft:lore=[\"§7放下后 1 秒内搭起一座 5×5 的 7 层防御塔\",\"§7羊毛按你的队伍染色，不会替换已有方块\",\"\",\"§7价格：\",\"§6 - §a48 §f铁锭\",\"\",\"§7鼠标左键以购买1次\"],minecraft:tooltip_display={hidden_components:[\"minecraft:attribute_modifiers\",\"minecraft:enchantments\",\"minecraft:can_place_on\",\"minecraft:can_break\"]},minecraft:custom_data={shop:-47,bwshopitem:1}] 1",
         "minecraft:iron_golem_spawn_egg[minecraft:item_name=\"铁傀儡守卫 §8- §a240 §f铁锭\",minecraft:lore=[\"§7放下后召唤一只铁傀儡守卫基地（血量 20），120 秒后离开\",\"§7会主动追打敌人\",\"§c无法用铁锭修复\",\"\",\"§7价格：\",\"§6 - §a240 §f铁锭\",\"\",\"§7鼠标左键以购买1次\"],minecraft:tooltip_display={hidden_components:[\"minecraft:attribute_modifiers\",\"minecraft:enchantments\",\"minecraft:can_place_on\",\"minecraft:can_break\"]},minecraft:custom_data={shop:-52,bwshopitem:1}] 1",
         "minecraft:snowball[minecraft:item_name=\"蠹虫雪球 ×2 §8- §a24 §f铁锭\",minecraft:lore=[\"§7投出后落地召唤一只蠹虫，主动冲向最近的敌人\",\"§7归属你的队伍：不会攻击队友，30 秒后消失\",\"\",\"§7价格：\",\"§6 - §a24 §f铁锭\",\"\",\"§7鼠标左键以购买1次\"],minecraft:tooltip_display={hidden_components:[\"minecraft:attribute_modifiers\",\"minecraft:enchantments\",\"minecraft:can_place_on\",\"minecraft:can_break\"]},minecraft:custom_data={shop:-53,bwshopitem:1}] 2",
@@ -292,11 +292,11 @@
         "-40",
         "-34",
         "-44",
-        "-42",
+        "",
         "-43",
         "-41",
         "-22",
-        "",
+        "-60",
         "-59",
         "",
         "-58",
@@ -317,7 +317,7 @@
         "minecraft:obsidian[minecraft:item_name=\"黑曜石 ×4 §8- §a1200 §d经验\",minecraft:lore=[\"§7极难破坏，可用于保护床\",\"\",\"§7价格：\",\"§6 - §a1200 §d经验\",\"\",\"§7鼠标左键以购买1次\"],minecraft:tooltip_display={hidden_components:[\"minecraft:attribute_modifiers\",\"minecraft:enchantments\",\"minecraft:can_place_on\",\"minecraft:can_break\"]},minecraft:custom_data={shop:-7,bwshopitem:1}] 4",
         "minecraft:ladder[minecraft:item_name=\"梯子 ×16 §8- §a4 §d经验\",minecraft:lore=[\"§7可快速上下移动\",\"\",\"§7价格：\",\"§6 - §a4 §d经验\",\"\",\"§7鼠标左键以购买1次\"],minecraft:tooltip_display={hidden_components:[\"minecraft:attribute_modifiers\",\"minecraft:enchantments\",\"minecraft:can_place_on\",\"minecraft:can_break\"]},minecraft:custom_data={shop:-5,bwshopitem:1}] 16",
         "minecraft:shears[minecraft:item_name=\"剪刀 §8- §a20 §d经验\",minecraft:lore=[\"§7永久道具，可快速剪除敌方羊毛\",\"\",\"§7价格：\",\"§6 - §a20 §d经验\",\"\",\"§7鼠标左键以购买1次\"],minecraft:tooltip_display={hidden_components:[\"minecraft:attribute_modifiers\",\"minecraft:enchantments\",\"minecraft:can_place_on\",\"minecraft:can_break\"]},minecraft:custom_data={shop:-4,bwshopitem:1}] 1",
-        "minecraft:egg[minecraft:item_name=\"搭桥蛋 §8- §a300 §d经验\",minecraft:lore=[\"§7投掷后自动生成一座桥\",\"\",\"§7价格：\",\"§6 - §a300 §d经验\",\"\",\"§7鼠标左键以购买1次\"],minecraft:tooltip_display={hidden_components:[\"minecraft:attribute_modifiers\",\"minecraft:enchantments\",\"minecraft:can_place_on\",\"minecraft:can_break\"]},minecraft:custom_data={shop:-23,bwshopitem:1}] 1",
+        "minecraft:egg[minecraft:item_name=\"搭桥蛋 §8- §a240 §d经验\",minecraft:lore=[\"§7投掷后自动生成一座桥\",\"\",\"§7价格：\",\"§6 - §a240 §d经验\",\"\",\"§7鼠标左键以购买1次\"],minecraft:tooltip_display={hidden_components:[\"minecraft:attribute_modifiers\",\"minecraft:enchantments\",\"minecraft:can_place_on\",\"minecraft:can_break\"]},minecraft:custom_data={shop:-23,bwshopitem:1}] 1",
         "minecraft:stone_sword[minecraft:attribute_modifiers=[],minecraft:item_name=\"石剑 §8- §a10 §d经验\",minecraft:lore=[\"§7基础近战武器。购买时自动附带队伍已拥有的锋利等级\",\"\",\"§7价格：\",\"§6 - §a10 §d经验\",\"\",\"§7鼠标左键以购买1次\"],minecraft:tooltip_display={hidden_components:[\"minecraft:attribute_modifiers\",\"minecraft:enchantments\",\"minecraft:can_place_on\",\"minecraft:can_break\"]},minecraft:custom_data={shop:-25,bwshopitem:1}] 1",
         "minecraft:iron_sword[minecraft:attribute_modifiers=[],minecraft:item_name=\"铁剑 §8- §a140 §d经验\",minecraft:lore=[\"§7比石剑造成更高伤害。购买时自动附带队伍已拥有的锋利等级\",\"\",\"§7价格：\",\"§6 - §a140 §d经验\",\"\",\"§7鼠标左键以购买1次\"],minecraft:tooltip_display={hidden_components:[\"minecraft:attribute_modifiers\",\"minecraft:enchantments\",\"minecraft:can_place_on\",\"minecraft:can_break\"]},minecraft:custom_data={shop:-26,bwshopitem:1}] 1",
         "minecraft:diamond_sword[minecraft:attribute_modifiers=[],minecraft:item_name=\"钻石剑 §8- §a900 §d经验\",minecraft:lore=[\"§7高伤害近战武器。购买时自动附带队伍已拥有的锋利等级\",\"\",\"§7价格：\",\"§6 - §a900 §d经验\",\"\",\"§7鼠标左键以购买1次\"],minecraft:tooltip_display={hidden_components:[\"minecraft:attribute_modifiers\",\"minecraft:enchantments\",\"minecraft:can_place_on\",\"minecraft:can_break\"]},minecraft:custom_data={shop:-27,bwshopitem:1}] 1",
@@ -325,7 +325,7 @@
         "minecraft:bow[minecraft:enchantments={\"minecraft:power\":1s},minecraft:item_name=\"好弓 §8- §a400 §d经验\",minecraft:lore=[\"§7附魔 力量 I 的弓\",\"\",\"§7价格：\",\"§6 - §a400 §d经验\",\"\",\"§7鼠标左键以购买1次\"],minecraft:tooltip_display={hidden_components:[\"minecraft:attribute_modifiers\",\"minecraft:can_place_on\",\"minecraft:can_break\"]},minecraft:custom_data={shop:-37,bwshopitem:1}] 1",
         "minecraft:bow[minecraft:enchantments={\"minecraft:power\":2s,\"minecraft:punch\":1s},minecraft:item_name=\"优质弓 §8- §a1800 §d经验\",minecraft:lore=[\"§7附魔 力量 II 与 冲击 I 的弓\",\"\",\"§7价格：\",\"§6 - §a1800 §d经验\",\"\",\"§7鼠标左键以购买1次\"],minecraft:tooltip_display={hidden_components:[\"minecraft:attribute_modifiers\",\"minecraft:can_place_on\",\"minecraft:can_break\"]},minecraft:custom_data={shop:-31,bwshopitem:1}] 1",
         "minecraft:arrow[minecraft:item_name=\"箭 ×4 §8- §a20 §d经验\",minecraft:lore=[\"§7弓的弹药\",\"\",\"§7价格：\",\"§6 - §a20 §d经验\",\"\",\"§7鼠标左键以购买1次\"],minecraft:tooltip_display={hidden_components:[\"minecraft:attribute_modifiers\",\"minecraft:enchantments\",\"minecraft:can_place_on\",\"minecraft:can_break\"]},minecraft:custom_data={shop:-24,bwshopitem:1}] 4",
-        "minecraft:tipped_arrow[minecraft:item_name=\"中毒箭 ×4 §8- §a40 §d经验\",minecraft:potion_contents={custom_effects:[{id:\"minecraft:poison\",amplifier:0,duration:200}]},minecraft:lore=[\"§7附着后使用，命中让敌人中毒\",\"\",\"§7价格：\",\"§6 - §a40 §d经验\",\"\",\"§7鼠标左键以购买1次\"],minecraft:tooltip_display={hidden_components:[\"minecraft:attribute_modifiers\",\"minecraft:enchantments\",\"minecraft:can_place_on\",\"minecraft:can_break\"]},minecraft:custom_data={shop:-49,bwshopitem:1}] 4",
+        "minecraft:gray_stained_glass_pane[minecraft:item_name=\"\",minecraft:custom_data={shop:1}] 1",
         "minecraft:wooden_spear[minecraft:damage=59,minecraft:enchantments={\"minecraft:lunge\":3},minecraft:item_name=\"突进 III 木矛\",minecraft:lore=[\"§7价格：80 XP\",\"§7突进 III · 左键购买\"],minecraft:custom_data={bwshopitem:1,shop:\"bwr_spear\"}]",
         "minecraft:wooden_pickaxe[minecraft:attribute_modifiers=[],minecraft:item_name=\"木镐 §8- §a10 §d经验\",minecraft:lore=[\"§7永久采集工具\",\"\",\"§7价格：\",\"§6 - §a10 §d经验\",\"\",\"§7鼠标左键以购买1次\"],minecraft:tooltip_display={hidden_components:[\"minecraft:attribute_modifiers\",\"minecraft:enchantments\",\"minecraft:can_place_on\",\"minecraft:can_break\"]},minecraft:custom_data={shop:-15,bwshopitem:1}] 1",
         "minecraft:wooden_axe[minecraft:attribute_modifiers=[],minecraft:item_name=\"木斧 §8- §a10 §d经验\",minecraft:lore=[\"§7永久砍伐工具\",\"\",\"§7价格：\",\"§6 - §a10 §d经验\",\"\",\"§7鼠标左键以购买1次\"],minecraft:tooltip_display={hidden_components:[\"minecraft:attribute_modifiers\",\"minecraft:enchantments\",\"minecraft:can_place_on\",\"minecraft:can_break\"]},minecraft:custom_data={shop:-16,bwshopitem:1}] 1",
@@ -354,7 +354,7 @@
         "xp.-37",
         "xp.-31",
         "xp.-24",
-        "xp.-49",
+        "",
         "xp.bwr_spear",
         "xp.-15",
         "xp.-16",
@@ -382,15 +382,15 @@
         "minecraft:sheep_spawn_egg[minecraft:item_model=\"minecraft:sheep_spawn_egg\",minecraft:item_name=\"TNT羊 §8- §a160 §d经验\",minecraft:lore=[\"§7放置后自动爆炸，破坏附近方块\",\"§7无击退且带冷却\",\"\",\"§7价格：\",\"§6 - §a160 §d经验\",\"\",\"§7鼠标左键以购买1次\"],minecraft:tooltip_display={hidden_components:[\"minecraft:attribute_modifiers\",\"minecraft:enchantments\",\"minecraft:can_place_on\",\"minecraft:can_break\"]},minecraft:custom_data={shop:-35,bwshopitem:1}] 1",
         "minecraft:wind_charge[minecraft:item_name=\"风弹 §8- §a40 §d经验\",minecraft:lore=[\"§7投掷后产生风爆，击飞敌人与自身\",\"\",\"§7价格：\",\"§6 - §a40 §d经验\",\"\",\"§7鼠标左键以购买1次\"],minecraft:tooltip_display={hidden_components:[\"minecraft:attribute_modifiers\",\"minecraft:enchantments\",\"minecraft:can_place_on\",\"minecraft:can_break\"]},minecraft:custom_data={shop:-40,bwshopitem:1}] 1",
         "minecraft:ender_pearl[minecraft:item_name=\"末影珍珠 §8- §a900 §d经验\",minecraft:lore=[\"§7投掷后传送到落点，会受摔落伤害\",\"\",\"§7价格：\",\"§6 - §a900 §d经验\",\"\",\"§7鼠标左键以购买1次\"],minecraft:tooltip_display={hidden_components:[\"minecraft:attribute_modifiers\",\"minecraft:enchantments\",\"minecraft:can_place_on\",\"minecraft:can_break\"]},minecraft:custom_data={shop:-34,bwshopitem:1}] 1",
-        "minecraft:blaze_powder[minecraft:item_model=\"fire_charge\",minecraft:item_name=\"火焰弹 §8- §a60 §d经验\",minecraft:lore=[\"§7右键发射一发火球，半径 3 格内仅破坏羊毛，防爆玻璃可阻挡爆炸\",\"\",\"§7价格：\",\"§6 - §a60 §d经验\",\"\",\"§7鼠标左键以购买1次\"],minecraft:tooltip_display={hidden_components:[\"minecraft:attribute_modifiers\",\"minecraft:enchantments\",\"minecraft:can_place_on\",\"minecraft:can_break\"]},minecraft:custom_data={shop:-44,bwshopitem:1}] 1",
-        "minecraft:sponge[minecraft:item_name=\"海绵 §8- §a40 §d经验\",minecraft:lore=[\"§7可吸收附近的水\",\"\",\"§7价格：\",\"§6 - §a40 §d经验\",\"\",\"§7鼠标左键以购买1次\"],minecraft:tooltip_display={hidden_components:[\"minecraft:attribute_modifiers\",\"minecraft:enchantments\",\"minecraft:can_place_on\",\"minecraft:can_break\"]},minecraft:custom_data={shop:-42,bwshopitem:1}] 1",
+        "minecraft:blaze_powder[minecraft:item_model=\"fire_charge\",minecraft:item_name=\"火焰弹 §8- §a80 §d经验\",minecraft:lore=[\"§7右键发射一发火球，可炸开羊毛及小范围切制砂岩，防爆玻璃可阻挡爆炸\",\"\",\"§7价格：\",\"§6 - §a80 §d经验\",\"\",\"§7鼠标左键以购买1次\"],minecraft:tooltip_display={hidden_components:[\"minecraft:attribute_modifiers\",\"minecraft:enchantments\",\"minecraft:can_place_on\",\"minecraft:can_break\"]},minecraft:custom_data={shop:-44,bwshopitem:1}] 1",
+        "minecraft:fishing_rod[minecraft:item_name=\"钓竿 §8- §a120 §d经验\",minecraft:lore=[\"§7原版钓竿，剩余耐久 1\",\"\",\"§7价格：\",\"§6 - §a120 §d经验\",\"\",\"§7鼠标左键以购买1次\"],minecraft:custom_data={shop:-60,bwshopitem:1}] 1",
         "minecraft:shield[minecraft:item_name=\"盾 §8- §a600 §d经验\",minecraft:lore=[\"§7举起时可格挡正面伤害\",\"\",\"§7价格：\",\"§6 - §a600 §d经验\",\"\",\"§7鼠标左键以购买1次\"],minecraft:tooltip_display={hidden_components:[\"minecraft:attribute_modifiers\",\"minecraft:enchantments\",\"minecraft:can_place_on\",\"minecraft:can_break\"]},minecraft:custom_data={shop:-43,bwshopitem:1}] 1",
         "minecraft:mace[minecraft:item_name=\"重锤 §8- §a4 §b钻石 §7+ §a1800 §d经验\",minecraft:lore=[\"§7高伤害武器，下落攻击造成额外伤害与击退\",\"\",\"§7价格：\",\"§6 - §a4 §b钻石\",\"§6 - §a1800 §d经验\",\"\",\"§7鼠标左键以购买1次\"],minecraft:tooltip_display={hidden_components:[\"minecraft:attribute_modifiers\",\"minecraft:enchantments\",\"minecraft:can_place_on\",\"minecraft:can_break\"]},minecraft:custom_data={shop:-41,bwshopitem:1}] 1",
         "minecraft:stick[minecraft:item_name=\"击退棍 §8- §a240 §d经验\",minecraft:lore=[\"§7攻击可大幅击退敌人（击退 II）\",\"§c死亡后掉落\",\"\",\"§7价格：\",\"§6 - §a240 §d经验\",\"\",\"§7鼠标左键以购买1次\"],minecraft:tooltip_display={hidden_components:[\"minecraft:attribute_modifiers\",\"minecraft:enchantments\",\"minecraft:can_place_on\",\"minecraft:can_break\"]},minecraft:custom_data={shop:-22,bwshopitem:1}] 1",
         "minecraft:iron_ingot[minecraft:item_name=\"铁锭 ×4 §8- §a4 §d经验\",minecraft:lore=[\"§7花费经验兑换，可分享给队友\",\"\",\"§7价格：\",\"§6 - §a4 §d经验\",\"\",\"§7鼠标左键以购买1次\"],minecraft:tooltip_display={hidden_components:[\"minecraft:attribute_modifiers\",\"minecraft:enchantments\",\"minecraft:can_place_on\",\"minecraft:can_break\"]},minecraft:custom_data={shop:iron_ingot,bwshopitem:1}] 4",
         "minecraft:gold_ingot[minecraft:item_name=\"金锭 §8- §a20 §d经验\",minecraft:lore=[\"§7花费经验兑换，可分享给队友\",\"\",\"§7价格：\",\"§6 - §a20 §d经验\",\"\",\"§7鼠标左键以购买1次\"],minecraft:tooltip_display={hidden_components:[\"minecraft:attribute_modifiers\",\"minecraft:enchantments\",\"minecraft:can_place_on\",\"minecraft:can_break\"]},minecraft:custom_data={shop:gold_ingot,bwshopitem:1}] 1",
         "minecraft:emerald[minecraft:item_name=\"绿宝石 §8- §a300 §d经验\",minecraft:lore=[\"§7花费经验兑换，可分享给队友\",\"\",\"§7价格：\",\"§6 - §a300 §d经验\",\"\",\"§7鼠标左键以购买1次\"],minecraft:tooltip_display={hidden_components:[\"minecraft:attribute_modifiers\",\"minecraft:enchantments\",\"minecraft:can_place_on\",\"minecraft:can_break\"]},minecraft:custom_data={shop:emerald,bwshopitem:1}] 1",
-        "minecraft:feather[minecraft:item_name=\"漂浮羽毛 §8- §a120 §d经验\",minecraft:lore=[\"§7长按右键 1 秒：获得 1 秒漂浮 15 级，并附带 5 秒缓降\",\"§7冷却：§f15 秒\",\"\",\"§7价格：\",\"§6 - §a120 §d经验\",\"\",\"§7鼠标左键以购买1次\"],minecraft:tooltip_display={hidden_components:[\"minecraft:attribute_modifiers\",\"minecraft:enchantments\",\"minecraft:can_place_on\",\"minecraft:can_break\"]},minecraft:custom_data={shop:-58,bwshopitem:1}] 1",
+        "minecraft:feather[minecraft:item_name=\"漂浮羽毛 §8- §a120 §d经验\",minecraft:lore=[\"§7长按右键 1 秒：获得 1 秒漂浮 21 级，缓降至落地\",\"§7冷却：§f15 秒\",\"\",\"§7价格：\",\"§6 - §a120 §d经验\",\"\",\"§7鼠标左键以购买1次\"],minecraft:tooltip_display={hidden_components:[\"minecraft:attribute_modifiers\",\"minecraft:enchantments\",\"minecraft:can_place_on\",\"minecraft:can_break\"]},minecraft:custom_data={shop:-58,bwshopitem:1}] 1",
         "minecraft:zombie_spawn_egg[minecraft:item_model=\"chest\",minecraft:item_name=\"速建防御塔 §8- §a100 §d经验\",minecraft:lore=[\"§7放下后 1 秒内搭起一座 5×5 的 7 层防御塔\",\"§7羊毛按你的队伍染色，不会替换已有方块\",\"\",\"§7价格：\",\"§6 - §a100 §d经验\",\"\",\"§7鼠标左键以购买1次\"],minecraft:tooltip_display={hidden_components:[\"minecraft:attribute_modifiers\",\"minecraft:enchantments\",\"minecraft:can_place_on\",\"minecraft:can_break\"]},minecraft:custom_data={shop:-47,bwshopitem:1}] 1",
         "minecraft:iron_golem_spawn_egg[minecraft:item_name=\"铁傀儡守卫 §8- §a240 §d经验\",minecraft:lore=[\"§7放下后召唤一只铁傀儡守卫基地（血量 20），120 秒后离开\",\"§7会主动追打敌人\",\"§c无法用铁锭修复\",\"\",\"§7价格：\",\"§6 - §a240 §d经验\",\"\",\"§7鼠标左键以购买1次\"],minecraft:tooltip_display={hidden_components:[\"minecraft:attribute_modifiers\",\"minecraft:enchantments\",\"minecraft:can_place_on\",\"minecraft:can_break\"]},minecraft:custom_data={shop:-52,bwshopitem:1}] 1",
         "minecraft:snowball[minecraft:item_name=\"蠹虫雪球 ×1 §8- §a24 §d经验\",minecraft:lore=[\"§7投出后落地召唤一只蠹虫，主动冲向最近的敌人\",\"§7归属你的队伍：不会攻击队友，30 秒后消失\",\"\",\"§7价格：\",\"§6 - §a24 §d经验\",\"\",\"§7鼠标左键以购买1次\"],minecraft:tooltip_display={hidden_components:[\"minecraft:attribute_modifiers\",\"minecraft:enchantments\",\"minecraft:can_place_on\",\"minecraft:can_break\"]},minecraft:custom_data={shop:-53,bwshopitem:1}] 1",
@@ -412,7 +412,7 @@
         "xp.-40",
         "xp.-34",
         "xp.-44",
-        "xp.-42",
+        "xp.-60",
         "xp.-43",
         "xp.-41",
         "xp.-22",
@@ -779,20 +779,6 @@
       "message": "§a你购买了 §f箭 §7× 4",
       "failure": "§c你的资源不够买这个东西！"
     },
-    "-49": {
-      "action": "give",
-      "tier": 0,
-      "gifts": [
-        "tipped_arrow[item_name=\"中毒箭\",lore=[\"§7命中后使敌人中毒\"],potion_contents={custom_effects:[{id:\"minecraft:poison\",amplifier:0,duration:200}]}] 4"
-      ],
-      "iron": 0,
-      "gold": 2,
-      "emerald": 0,
-      "diamond": 0,
-      "levels": 0,
-      "message": "§a你购买了 §f中毒箭 §7× 4",
-      "failure": "§c你的资源不够买这个东西！"
-    },
     "bwr_spear": {
       "action": "give",
       "tier": 0,
@@ -1111,20 +1097,6 @@
       "message": "§a你购买了 §f火焰弹 §7× 1",
       "failure": "§c你的资源不够买这个东西！"
     },
-    "-42": {
-      "action": "give",
-      "tier": 0,
-      "gifts": [
-        "sponge[item_name=\"海绵\",can_place_on=[{blocks:\"#minecraft:bwplace\"}],tooltip_display={hidden_components:[\"minecraft:can_place_on\",\"minecraft:can_break\"]},can_break=[{blocks:\"#minecraft:bedblocks\"}]]"
-      ],
-      "iron": 40,
-      "gold": 0,
-      "emerald": 0,
-      "diamond": 0,
-      "levels": 0,
-      "message": "§a你购买了 §f海绵 §7× 1",
-      "failure": "§c你的资源不够买这个东西！"
-    },
     "-43": {
       "action": "give",
       "tier": 0,
@@ -1185,7 +1157,7 @@
       "action": "give",
       "tier": 0,
       "gifts": [
-        "feather[item_name=\"漂浮羽毛\",lore=[\"§7长按右键 §f1 秒§7：获得 §f1 秒漂浮 §f15 级§7，并附带 §f5 秒缓降\",\"§7冷却：§f15 秒\"],consumable={consume_seconds:1,animation:\"bow\",has_consume_particles:false,on_consume_effects:[],sound:\"minecraft:entity.ender_pearl.throw\"},use_cooldown={seconds:15,cooldown_group:\"bw_levitation\"},custom_data={bw_levi:true}] 1"
+        "feather[item_name=\"漂浮羽毛\",lore=[\"§7长按右键 §f1 秒§7：获得 §f1 秒漂浮 §f21 级§7，缓降至落地\",\"§7冷却：§f15 秒\"],consumable={consume_seconds:1,animation:\"bow\",has_consume_particles:false,on_consume_effects:[],sound:\"minecraft:entity.ender_pearl.throw\"},use_cooldown={seconds:15,cooldown_group:\"bw_levitation\"},custom_data={bw_levi:true}] 1"
       ],
       "iron": 0,
       "gold": 6,
@@ -1399,7 +1371,7 @@
       "gold": 0,
       "emerald": 0,
       "diamond": 0,
-      "levels": 300,
+      "levels": 240,
       "message": "§a你购买了 §f搭桥蛋 §7× 1",
       "failure": "§c你的资源不够买这个东西！"
     },
@@ -1493,20 +1465,6 @@
       "diamond": 0,
       "levels": 20,
       "message": "§a你购买了 §f箭 §7× 4",
-      "failure": "§c你的资源不够买这个东西！"
-    },
-    "xp.-49": {
-      "action": "give",
-      "tier": 0,
-      "gifts": [
-        "tipped_arrow[item_name=\"中毒箭\",lore=[\"§7命中后使敌人中毒\"],potion_contents={custom_effects:[{id:\"minecraft:poison\",amplifier:0,duration:200}]}] 4"
-      ],
-      "iron": 0,
-      "gold": 0,
-      "emerald": 0,
-      "diamond": 0,
-      "levels": 40,
-      "message": "§a你购买了 §f中毒箭 §7× 4",
       "failure": "§c你的资源不够买这个东西！"
     },
     "xp.bwr_spear": {
@@ -1823,22 +1781,8 @@
       "gold": 0,
       "emerald": 0,
       "diamond": 0,
-      "levels": 60,
+      "levels": 80,
       "message": "§a你购买了 §f火焰弹 §7× 1",
-      "failure": "§c你的资源不够买这个东西！"
-    },
-    "xp.-42": {
-      "action": "give",
-      "tier": 0,
-      "gifts": [
-        "sponge[item_name=\"海绵\",can_place_on=[{blocks:\"#minecraft:bwplace\"}],tooltip_display={hidden_components:[\"minecraft:can_place_on\",\"minecraft:can_break\"]},can_break=[{blocks:\"#minecraft:bedblocks\"}]]"
-      ],
-      "iron": 0,
-      "gold": 0,
-      "emerald": 0,
-      "diamond": 0,
-      "levels": 40,
-      "message": "§a你购买了 §f海绵 §7× 1",
       "failure": "§c你的资源不够买这个东西！"
     },
     "xp.-43": {
@@ -1929,7 +1873,7 @@
       "action": "give",
       "tier": 0,
       "gifts": [
-        "feather[item_name=\"漂浮羽毛\",lore=[\"§7长按右键 §f1 秒§7：获得 §f1 秒漂浮 §f15 级§7，并附带 §f5 秒缓降\",\"§7冷却：§f15 秒\"],consumable={consume_seconds:1,animation:\"bow\",has_consume_particles:false,on_consume_effects:[],sound:\"minecraft:entity.ender_pearl.throw\"},use_cooldown={seconds:15,cooldown_group:\"bw_levitation\"},custom_data={bw_levi:true}] 1"
+        "feather[item_name=\"漂浮羽毛\",lore=[\"§7长按右键 §f1 秒§7：获得 §f1 秒漂浮 §f21 级§7，缓降至落地\",\"§7冷却：§f15 秒\"],consumable={consume_seconds:1,animation:\"bow\",has_consume_particles:false,on_consume_effects:[],sound:\"minecraft:entity.ender_pearl.throw\"},use_cooldown={seconds:15,cooldown_group:\"bw_levitation\"},custom_data={bw_levi:true}] 1"
       ],
       "iron": 0,
       "gold": 0,
@@ -2174,6 +2118,34 @@
         2,
         4
       ]
+    },
+    "-60": {
+      "action": "give",
+      "tier": 0,
+      "gifts": [
+        "fishing_rod[damage=63] 1"
+      ],
+      "iron": 0,
+      "gold": 6,
+      "emerald": 0,
+      "diamond": 0,
+      "levels": 0,
+      "message": "§a你购买了 §f钓竿",
+      "failure": "§c你的资源不够买这个东西！"
+    },
+    "xp.-60": {
+      "action": "give",
+      "tier": 0,
+      "gifts": [
+        "fishing_rod[damage=63] 1"
+      ],
+      "iron": 0,
+      "gold": 0,
+      "emerald": 0,
+      "diamond": 0,
+      "levels": 120,
+      "message": "§a你购买了 §f钓竿",
+      "failure": "§c你的资源不够买这个东西！"
     }
   }
 }

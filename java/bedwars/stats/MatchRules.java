@@ -2,7 +2,6 @@ package bedwars.stats;
 
 import java.util.*;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.protocol.game.ClientboundGameEventPacket;
@@ -50,26 +49,31 @@ public final class MatchRules {
             p.connection.send(new ClientboundGameEventPacket(ClientboundGameEventPacket.CHANGE_GAME_MODE,type.getId()));
         }
     }
+    private static final Map<ServerLevel,Optional<FinalZone.Target>> targets = new WeakHashMap<>();
+
     public static double side(int initial, int ticks) {
-        int step=ticks/600;
-        if (step==0) return initial;
-        // Clamp both endpoints before interpolation. Even the short last
-        // reduction (e.g. 21.1 to 20 on Ancient City) takes the full ten seconds.
-        double from=Math.max(20.0,initial*(11.0-step)/10.0);
-        double to=Math.max(20.0,initial*(10.0-step)/10.0);
-        return from+(to-from)*Math.min(1.0,(ticks%600)/200.0);
+        return FinalZone.side(initial,ticks);
     }
-    private static void wall(ServerPlayer p,boolean alongX,double fixed,double center,double half) {
-        double distance=Math.abs((alongX ? p.getZ() : p.getX())-fixed);
-        if (distance>32) return;
-        double closest=Math.clamp(alongX ? p.getX() : p.getZ(),center-half,center+half);
-        for (int i=-12;i<=12;i+=2) {
-            double v=closest+i;
-            if (Math.abs(v-center)>half) continue;
-            p.level().sendParticles(p,ParticleTypes.END_ROD,true,true,alongX?v:fixed,p.getY()+1.4,
-                    alongX?fixed:v,3,alongX?0.55:0.02,1.5,alongX?0.02:0.55,0.0);
+
+    private static String status(FinalZone.Box box,FinalZone.Target target,int elapsed,int last) {
+        int width=(int)Math.ceil(box.side());
+        String phase;
+        if (elapsed >= last+FinalZone.LAST) phase="§6最终安全区";
+        else if (elapsed >= last) phase="§6终圈收缩 "+((last+FinalZone.LAST-elapsed+19)/20)+"s";
+        else if (elapsed>=FinalZone.PERIOD && elapsed%FinalZone.PERIOD<FinalZone.NORMAL) phase="§6正在缩圈";
+        else phase="§e"+((FinalZone.PERIOD-elapsed%FinalZone.PERIOD+19)/20)+" 秒后缩圈";
+        String size=" §f"+width+"×"+width;
+        String center=" §7中心 "+(int)Math.floor(box.x())+", "+(int)Math.floor(box.z());
+        if (box.vertical()) {
+            size+="×"+(int)Math.ceil(box.top()-box.bottom());
+            center+=" §6Y "+(int)Math.ceil(box.bottom())+"§7~§b"+((int)Math.ceil(box.top())-1);
         }
+        if (target!=null && elapsed<last+FinalZone.LAST) {
+            center+=" §e终点 "+(int)Math.floor(target.x())+" "+target.floor()+" "+(int)Math.floor(target.z());
+        }
+        return phase+size+center;
     }
+
     public static void tick(MinecraftServer server) {
         if (!server.tickRateManager().runsNormally()) return;
         var level=server.overworld();
@@ -79,43 +83,45 @@ public final class MatchRules {
             predict(p,active && p.level()==level && EndGuard.player(p));
         }
         int elapsed=score(level,"br.calc","#zone");
-        if (elapsed<=0) return;
+        if (elapsed<=0) {
+            targets.remove(level);
+            return;
+        }
         var board=level.getScoreboard();
         var clock=board.getOrCreatePlayerScore(ScoreHolder.forNameOnly("#zone"),board.getObjective("br.calc"));
         int event=score(level,"state","bw.event");
         if (!active || event<7 || event>8 || score(level,"state","bw.mode")==7) {
             clock.set(0);
+            targets.remove(level);
             return;
         }
         clock.set(elapsed+1);
         if (elapsed%5!=0) return;
         int initial=score(level,"br.calc","#zoneSize");
-        if (initial<20) return;
-        double size=side(initial,elapsed);
-        double half=size/2;
-        // Standard maps all share the same central block. Boundaries are visual
-        // only, so there is no server collision or damage to other minigames.
-        double cx=-303.5,cz=1710.5;
-        String phase=size<=20 ? "§6最终安全区" : elapsed>=600 && elapsed%600<200
-                ? "§6正在缩圈" : "§e"+((600-elapsed%600+19)/20)+" 秒后缩圈";
+        if (initial<FinalZone.WIDTH) return;
+        int last=FinalZone.start(initial);
+        // Select once, 30 seconds before the last move. Event 7 -> 8 must not
+        // reroll the centre, even when that switch coincides with the last move.
+        FinalZone.Target target=null;
+        if (elapsed>=last-FinalZone.PERIOD) {
+            target=targets.computeIfAbsent(level,l -> Optional.ofNullable(FinalZone.choose(l))).orElse(null);
+        }
+        var box=FinalZone.at(initial,elapsed,target);
+        String label=elapsed%10==0 ? status(box,target,elapsed,last) : null;
+        DamageSource damage=null;
         for (var p:level.players()) {
-            if (ArenaRules.observer(p)) {
-                if(elapsed%10==0) ArenaRules.outline(p,cx,cz,half);
-                continue;
-            }
-            if (!EndGuard.player(p)) continue;
-            boolean outside=p.getX()<cx-half || p.getX()>=cx+half || p.getZ()<cz-half || p.getZ()>=cz+half;
-            wall(p,true,cz-half,cx,half);
-            wall(p,true,cz+half,cx,half);
-            wall(p,false,cx-half,cz,half);
-            wall(p,false,cx+half,cz,half);
-            if (elapsed%10==0) {
-                int width=(int)Math.ceil(size);
-                p.sendSystemMessage(Component.literal((outside?"§c圈外！向中心移动  ":"")+phase+
-                    " §f"+width+"×"+width+" §7中心 -304, 1710"),true);
+            boolean observer=ArenaRules.observer(p);
+            if (!observer && !EndGuard.player(p)) continue;
+            ZoneParticles.draw(p,box,elapsed,observer);
+            if (observer) continue;
+            boolean outside=box.outside(p.getX(),p.getY(),p.getZ());
+            if (label!=null) {
+                String warning=!outside ? "" : box.vertical() && p.getY()<box.bottom() ? "§c圈外！向上移动  "
+                        : box.vertical() && p.getY()>=box.top() ? "§c圈外！向下移动  " : "§c圈外！向中心移动  ";
+                p.sendSystemMessage(Component.literal(warning+label),true);
             }
             if (outside && elapsed%20==0) {
-                var damage=new DamageSource(level.registryAccess().lookupOrThrow(Registries.DAMAGE_TYPE).getOrThrow(ZONE));
+                if (damage==null) damage=new DamageSource(level.registryAccess().lookupOrThrow(Registries.DAMAGE_TYPE).getOrThrow(ZONE));
                 p.hurtServer(level,damage,2.0f);
             }
         }

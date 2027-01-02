@@ -1,6 +1,7 @@
 package bedwars.stats.mixin;
 
 import bedwars.runtime.Terrain;
+import bedwars.runtime.Blasts;
 import java.util.List;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.ServerExplosion;
@@ -27,6 +28,17 @@ abstract class FireballMixin {
             keep.removeIf(block -> Terrain.original(blast.level(),block)
                     || inArena && bedwars.stats.ArenaRules.blocked(blast.level(),blast.center(),block));
             result.setReturnValue(keep);
+        }
+    }
+
+    // Use the real impact coordinates only after vanilla finishes entity damage and knockback.
+    // Move the origin a hair to the incoming side of the face for symmetric glass and wool rays.
+    @Inject(method="explode",at=@At("RETURN"))
+    private void bwr$fireballBlocks(CallbackInfoReturnable<Integer> result) {
+        ServerExplosion blast=(ServerExplosion)(Object)this;
+        if (blast.getDirectSourceEntity() instanceof LargeFireball shot && shot.entityTags().contains("bw.fb")) {
+            var center=blast.center().subtract(shot.getDeltaMovement().normalize().scale(1.0e-5));
+            Blasts.blocks(blast.level(),center,true);
         }
     }
 }

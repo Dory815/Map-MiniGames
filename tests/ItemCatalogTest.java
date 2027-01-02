@@ -23,7 +23,15 @@ public final class ItemCatalogTest {
         var catalog = new ItemCatalog(registries);
         var enchantments = registries.lookupOrThrow(Registries.ENCHANTMENT);
         assert catalog.shelves.size() == 6;
-        assert catalog.normal.size() == 64 && catalog.xp.size() == 66;
+        assert catalog.normal.size() == 63 && catalog.xp.size() == 65;
+        for (String mode : new String[]{"","xp"}) {
+            var one=catalog.shelves.get(mode+"shop1");
+            var two=catalog.shelves.get(mode+"shop2");
+            assert one[16].is(Items.STAINED_GLASS_PANE.gray());
+            assert two[mode.isEmpty()?18:14].is(Items.FISHING_ROD);
+            if (mode.isEmpty()) assert two[14].is(Items.STAINED_GLASS_PANE.gray());
+            else assert two[18].is(Items.IRON_INGOT) && two[19].is(Items.GOLD_INGOT) && two[20].is(Items.EMERALD);
+        }
         for (var entry : catalog.shelves.entrySet()) {
             boolean xp = entry.getKey().startsWith("xp");
             var table = xp ? catalog.xp : catalog.normal;
@@ -74,7 +82,15 @@ public final class ItemCatalogTest {
                         assert product.diamond() == 4;
                         assert xp ? product.levels() == 1800 : product.emerald() == 6;
                     }
-                    case -44 -> { assert xp ? product.levels() == 60 : product.iron() == 40; }
+                    case -60 -> {
+                        var rod = offer.rewards()[0];
+                        assert item.is(Items.FISHING_ROD) && rod.is(Items.FISHING_ROD);
+                        assert rod.getMaxDamage()-rod.getDamageValue()==1;
+                        assert xp ? product.levels()==120 : product.gold()==6;
+                    }
+                    case -42, -49 -> throw new AssertionError("Removed offer still purchasable");
+                    case -23 -> { assert xp ? product.levels()==240 : product.emerald()==1; }
+                    case -44 -> { assert xp ? product.levels() == 80 : product.iron() == 40; }
                     case -53 -> { assert offer.rewards()[0].getCount() == (xp ? 1 : 2); }
                 }
             }
@@ -84,6 +100,6 @@ public final class ItemCatalogTest {
                 for (int tier = 0; tier < 4; tier++)
                     for (var armor : catalog.armor[team][level][tier])
                         assert armor.getEnchantments().getLevel(enchantments.getOrThrow(Enchantments.PROTECTION)) == level;
-        System.out.println("BedWars 26.3 catalog verified: 6 menus, 64 normal / 66 XP offers, 128 armor sets.");
+        System.out.println("BedWars 26.3 catalog verified: 6 menus, 63 normal / 65 XP offers, 128 armor sets.");
     }
 }

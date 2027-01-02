@@ -12,4 +12,4 @@ execute if data storage bedwars:maps current{id:"arena_lectus"} run scoreboard p
 execute if data storage bedwars:maps current{id:"arena_picnic"} run scoreboard players set #zoneSize br.calc 165
 execute if data storage bedwars:maps current{id:"arena_swashbuckle"} run scoreboard players set #zoneSize br.calc 191
 scoreboard players set #zone br.calc 1
-tellraw @a[tag=bw.player] ["§630 秒后开始缩圈！§e每 30 秒一轮，边界移动 10 秒。§c圈外每秒损失 1 颗心，§f最终安全区 20×20。"]
+tellraw @a[tag=bw.player] ["§630 秒后开始缩圈！§e每 30 秒一轮，通常持续 10 秒。§c圈外每秒损失 1 颗心。\n§6最后一轮持续 20 秒，移向随机地表并上下收缩至 20×20×10。§6橙色为下界，§b蓝色为上界。"]

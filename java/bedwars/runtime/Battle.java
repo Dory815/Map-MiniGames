@@ -24,6 +24,7 @@ final class Battle {
     private final ServerLevel level;
     private final Generators generators;
     private final InventorySystem inventory;
+    final MapAccess access=new MapAccess();
     private final List<Entity> entities=new ArrayList<>();
     private final Entity[] beds=new Entity[8];
     private final List<BlockPos> protectedBlocks=new ArrayList<>();
@@ -45,6 +46,7 @@ final class Battle {
         generators.reset();
         inventory.reset();
         protectedBlocks.clear();
+        access.clear();
         Arrays.fill(beds,null);
         entities.clear();
     }
@@ -74,6 +76,7 @@ final class Battle {
             }
             boolean spawn=tags.contains("bw.spawn");
             if(!spawn && !shop(tags)) continue;
+            access.index(e.blockPosition(),spawn);
             for(int x=-1;x<=1;x++) for(int z=-1;z<=1;z++) for(int y=-1;y<=1;y++) {
                 if(!spawn && x==0 && z==0 && y==-1) continue;
                 protectedBlocks.add(e.blockPosition().offset(x,y+(spawn?1:0),z));
@@ -106,7 +109,6 @@ final class Battle {
     }
     private void player(ServerPlayer p,boolean attacked) {
         var t=p.entityTags();
-        trigger(p,"use.egg","playeruseegg");
         trigger(p,"use.snowball","playersnowball");
         trigger(p,"bw.tower.use","tower_owner");
         trigger(p,"bw.golem.use","golem_owner");
@@ -136,7 +138,6 @@ final class Battle {
             return;
         }
         if(e.getY()>=117 && e.getY()<121 && e.getType().builtInRegistryHolder().is(PROJECTILES)) { e.discard(); return; }
-        if(e.getType()==EntityTypes.EGG && e.getY()<=120) g.event("item/eggtick",e);
         if(e.getType()==EntityTypes.CHICKEN && e.getY()<=128) e.discard();
         if(tags.isEmpty()) return;
         if(shop(tags)) inventory.shop(e);
@@ -145,16 +146,13 @@ final class Battle {
         if(tags.contains("bw.tower.building")) g.event("item/tower_build",e);
         if(tags.contains("bw.tower.spawn")) g.event("item/tower_place",e);
         if(tags.contains("bw.golem.spawn")) g.event("item/golem_place",e);
-        if(tags.contains("bw.fb.shadow") || tags.contains("bw.bug.shadow")) {
-            boolean fb=tags.contains("bw.fb.shadow");
-            String prefix=fb?"bw.fb":"bw.bug";
+        if(tags.contains("bw.bug.shadow")) {
             Entity vehicle=e.getVehicle();
-            if(vehicle!=null && vehicle.entityTags().contains(prefix)) e.addTag(prefix+".riding");
+            if(vehicle!=null && vehicle.entityTags().contains("bw.bug")) e.addTag("bw.bug.riding");
             else {
-                e.removeTag(prefix+".riding");
-                g.event(fb?"item/fire_charge_shadow":"item/bug_shadow",e);
+                e.removeTag("bw.bug.riding");
+                g.event("item/bug_shadow",e);
             }
-            if(fb && !e.isRemoved()) age(e,"cmdtnt.age",600);
         }
         if(tags.contains("bw.pf")) {
             for(int x=-1;x<=1;x++) for(int z=-1;z<=1;z++) {

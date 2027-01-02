@@ -179,6 +179,7 @@ public final class Game {
     private void player(ServerPlayer p,int state) {
         if(online.add(p.connection)) join(p,state);
         boolean playing=state>=1 && state<=5;
+        FeatherFlight.tick(p,playing);
         var spawn=playing ? matchRespawn : lobbyRespawn;
         if(!spawn.equals(p.getRespawnConfig())) p.setRespawnPosition(spawn,false);
         if(!playing) {

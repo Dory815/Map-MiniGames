@@ -5,7 +5,7 @@ scoreboard objectives add temp dummy
 scoreboard objectives add player.board dummy
 scoreboard objectives add globle.game dummy
 scoreboard objectives add use.snowball minecraft.used:minecraft.snowball
-scoreboard objectives add use.egg minecraft.used:minecraft.egg
+scoreboard objectives remove use.egg
 scoreboard objectives add attack.1 minecraft.custom:minecraft.damage_dealt
 scoreboard objectives add hurt.1 minecraft.custom:minecraft.damage_taken
 scoreboard objectives add die deathCount

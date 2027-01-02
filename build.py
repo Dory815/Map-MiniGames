@@ -11,7 +11,7 @@ from pathlib import Path
 
 HERE=Path(__file__).resolve().parent
 DIST=HERE/'build'
-VERSION="2.1.2"
+VERSION="2.2.0"
 
 
 def compile_mod(server, jdk, check):
@@ -64,7 +64,8 @@ def compile_mod(server, jdk, check):
         if check:
             test_cp=os.pathsep.join((str(tmp),str(jar),cp))
             compile_to((HERE/'tests').glob('*.java'),tmp,test_cp)
-            for cls in ['bedwars.stats.BalanceTest','bedwars.runtime.ItemCatalogTest','bedwars.stats.BedCreditTest','bedwars.runtime.TerrainTest','bedwars.runtime.RoleWeightsTest']:
+            for cls in ['bedwars.stats.BalanceTest','bedwars.runtime.ItemCatalogTest','bedwars.stats.BedCreditTest','bedwars.runtime.TerrainTest','bedwars.runtime.RoleWeightsTest',
+                        'bedwars.runtime.BaseLayoutTest','bedwars.stats.ZoneTest','bedwars.runtime.ProjectileTest']:
                 subprocess.run([str(java),'-ea','-cp',test_cp,cls],check=True,cwd=tmp)
             import sys
             subprocess.run([sys.executable,'-m','unittest','discover','-s',str(HERE/'tests')],check=True)

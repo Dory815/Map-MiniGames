@@ -7,7 +7,9 @@
     "GeneratorText",
     "TerrainChanges",
     "LobbyUseMixin",
-    "ServerLoop"
+    "ServerLoop",
+    "BridgeEggMixin",
+    "CraftingMixin"
   ],
   "injectors": {
     "defaultRequire": 1

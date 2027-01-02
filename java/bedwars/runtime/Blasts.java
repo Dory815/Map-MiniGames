@@ -2,6 +2,7 @@ package bedwars.runtime;
 
 import bedwars.stats.ArenaRules;
 import java.util.*;
+import java.util.function.Consumer;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
@@ -9,8 +10,6 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.tags.TagKey;
-import net.minecraft.world.entity.EntityTypes;
-import net.minecraft.world.entity.Marker;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.projectile.hurtingprojectile.LargeFireball;
 import net.minecraft.world.level.block.Block;
@@ -41,19 +40,25 @@ public final class Blasts {
         shot.setDeltaMovement(velocity);
         shot.accelerationPower=.075;
         shot.addTag("bw.fb");
-        if(!level.addFreshEntity(shot)) return 0;
-        var shadow=new Marker(EntityTypes.MARKER,level);
-        shadow.setPos(p.getEyePosition().add(velocity.scale(.5)));
-        shadow.addTag("bw.fb.shadow");
-        shadow.addTag("bw.fb.attached");
-        level.addFreshEntity(shadow);
-        shadow.startRiding(shot,true,false);
-        return 1;
+        return level.addFreshEntity(shot)?1:0;
+    }
+
+    // The eight nearest block centers form a 2x2 opening on any directly struck face,
+    // with no extra penetration into the next layer of a sandstone wall.
+    static void sandstoneCells(Vec3 center,Consumer<BlockPos> check) {
+        BlockPos first=BlockPos.containing(center.x-.5,center.y-.5,center.z-.5);
+        for(int i=0;i<8;i++) check.accept(first.offset(i&1,(i>>1)&1,i>>2));
     }
 
     public static int blocks(ServerLevel level,Vec3 center,boolean small) {
         if(!ArenaRules.inArena(level,center)) return 0;
         var targets=new LinkedHashSet<BlockPos>();
+        if(small) sandstoneCells(center,pos -> {
+            var state=level.getBlockState(pos);
+            if((state.is(Blocks.CUT_SANDSTONE) || state.is(Blocks.SANDSTONE))
+                    && !Terrain.original(level,pos) && !ArenaRules.blocked(level,center,pos))
+                targets.add(pos);
+        });
         var cursor=new BlockPos.MutableBlockPos();
         // 同一个方块可能被射线采样两次，V15 每半格均扣除穿透预算。
         for(var step:STEPS) {

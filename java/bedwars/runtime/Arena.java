@@ -27,11 +27,48 @@ final class Arena {
                 && p.getY()>=-64 && p.getY()<=120;
     }
 
+    private final Map<String,Map<BlockPos,BlockState>> chestEdits;
     private final Map<String,Template> maps = new HashMap<>();
     private final List<ChunkPos> chunks = new ArrayList<>();
     private int requested, ready, section, index, cell;
     private Template current;
     private String mapId;
+    String mapId() { return mapId; }
+
+    // V15 使用对角出生点。只校正基地装饰羊毛，保留床、商店和资源点的相对位置。
+    // 坐标来自对应地图的 spawns，半径覆盖本岛的旗帜，避免给中岛羊毛染色。
+    private record Trim(Block from, Block to, int x, int z, int radius) {
+        boolean matches(BlockPos p, BlockState state) {
+            if (!state.is(from)) return false;
+            int dx=p.getX()-x, dz=p.getZ()-z;
+            return dx*dx+dz*dz <= radius*radius;
+        }
+    }
+    private static List<Trim> blueGreen(int bx, int bz, int gx, int gz, int r) {
+        return List.of(new Trim(Blocks.WOOL.lime(),Blocks.WOOL.blue(),bx,bz,r),
+                       new Trim(Blocks.WOOL.blue(),Blocks.WOOL.lime(),gx,gz,r));
+    }
+    private static List<Trim> redYellow(int rx, int rz, int yx, int yz, int r) {
+        return List.of(new Trim(Blocks.WOOL.yellow(),Blocks.WOOL.red(),rx,rz,r),
+                       new Trim(Blocks.WOOL.red(),Blocks.WOOL.yellow(),yx,yz,r));
+    }
+    private static final Map<String,List<Trim>> TRIM = Map.of(
+        "arena_aquarium", blueGreen(-304,1767,-247,1710,33),
+        "arena_katsu", blueGreen(-304,1796,-218,1710,16),
+        "arena_lectus", blueGreen(-259,1758,-256,1665,8),
+        "arena_swashbuckle", blueGreen(-304,1792,-222,1710,14),
+        "arena_dreamgrove_v2", redYellow(-358,1666,-260,1656,11),
+        "arena_holmgang", redYellow(-347,1640,-261,1640,13));
+
+    static void alignBaseColors(String id, BlockPos[] pos, BlockState[] states) {
+        var trim=TRIM.get(id);
+        if (trim==null) return;
+        for (var patch:trim) {
+            for (int i=0;i<pos.length;i++) {
+                if (patch.matches(pos[i],states[i])) states[i]=patch.to().defaultBlockState();
+            }
+        }
+    }
     private final List<ChunkPos> owned=new ArrayList<>();
     private int biomeIndex;
     private static final Map<String,Box> BIOMES=Map.of(
@@ -75,6 +112,7 @@ final class Arena {
 
     Arena(ServerLevel level) {
         this.level=level;
+        chestEdits=LegacyChests.load(level);
         for(int x=MIN_X>>4;x<=MAX_X>>4;x++)
             for(int z=MIN_Z>>4;z<=MAX_Z>>4;z++) chunks.add(new ChunkPos(x,z));
         chunks.sort(Comparator.comparingInt(p->Math.abs(p.x()+19)+Math.abs(p.z()-106)));
@@ -102,6 +140,7 @@ final class Arena {
                     tiles.put(p,NbtIo.read(in));
                 }
                 if(in.read()!=-1) throw new IOException("Trailing map data");
+                alignBaseColors(name,pos,states);
                 return new Template(pos,states,tiles);
             } catch(Exception ex) { throw new IllegalStateException("Cannot read arena "+name,ex); }
         });
@@ -183,6 +222,8 @@ final class Arena {
         }
         if(!paint(until)) return false;
         tiles(current);
+        var overrides=chestEdits.get(mapId);
+        if (overrides!=null) overrides.forEach((pos,state)->level.setBlock(pos,state,FLAGS));
         current=null;
         return true;
     }
