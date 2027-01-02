@@ -7,7 +7,7 @@
 1. 准备独立目录、JDK 25、Minecraft 26.3 和 Fabric Loader 0.20.1。服务器管理员须自行阅读并同意 Minecraft EULA。使用新目录保留旧服作为回退。
 2. **第一次启动前**将本项目的 `server.properties` 放在服务端根目录，确保使用全新的虚空超平坦世界。默认世界目录为 `world`。模组会改写比赛区域，启动时会检查生成器。已有普通世界的目录不能直接使用。
 3. 把 `bedwars-server-2.2.0.jar` 与 Fabric API 0.169.0+26.3 放入服务端 `mods`。本地部署压缩包已附带这两个文件。使用 GitHub 源码包时需另装 Fabric API。移除旧小游戏数据包和旧 bedwars_stats 模组。无需 Carpet、客户端模组或额外资源包。
-4. 按部署环境核对端口、白名单和认证方式，保留原服的 UUID 来源。示例配置开启正版验证，视距 6，模拟距离 5，人数上限 24。通过 Fabric 启动器启动，例如 `java -Xms1G -Xmx4G -jar fabric-server-launch.jar nogui`。
+4. 按部署环境核对端口、白名单和认证方式，保留原服的 UUID 来源。示例配置开启正版验证，视距 20，模拟距离 5，人数上限 24。通过 Fabric 启动器启动，例如 `java -Xms1G -Xmx4G -jar fabric-server-launch.jar nogui`。
 5. 确认启动日志中的 `[BedWars] 2.2.0 ready, 17 arenas`、存档数量与下一局编号。进服后应直接出现在等待房间。中途加入的玩家默认旁观，原参赛者按重连规则处理。
 
 ## 等待房间
